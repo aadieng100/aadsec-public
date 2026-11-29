@@ -157,6 +157,18 @@ aadsec-agent dependency-verify --findings security-output/findings.json --source
   --consent auto --runner-image ghcr.io/aadieng100/aadsec-runner:0.2.0
 ```
 
+### Self-update (1-click in Desktop or CLI)
+
+Keep `aadsec` and `aadsec-agent` up to date while preserving your license key (`~/.config/aadsec/credentials` and `license.sig` are never modified):
+
+- **Desktop (`AADSec Local`)**: click **Update** in the top-right bar (an emerald dot appears when a newer build is detected in `SHA256SUMS`).
+- **CLI**: run `aadsec-agent update` (downloads `SHA256SUMS` and checks every binary digest in fail-closed mode before atomic replacement; pass `--check` to inspect without modifying binaries).
+
+```bash
+aadsec-agent update           # check SHA256SUMS and atomically update aadsec + aadsec-agent
+aadsec-agent update --check   # check availability only
+```
+
 ### Shell autocompletion
 
 Both binaries generate completion scripts natively:

@@ -172,10 +172,13 @@ aadsec doctor      # verifies the CLI and runner image are aligned
 ```bash
 aadsec-agent app                       # launch AADSec Local (runs locally on 127.0.0.1)
 aadsec-agent app --install-desktop     # install/refresh OS Desktop icon & launcher
+aadsec-agent update                    # 1-command self-update (SHA256SUMS checked, preserves license key)
 aadsec doctor                          # check Docker, Git, and the runner image
 aadsec scan .                          # scan the current directory
 open security-output/report.html       # macOS — on Linux: xdg-open
 ```
+
+> **1-Click Update (License Key Preserved)**: Click **Update** in the `AADSec Local` Desktop app header, run `aadsec-agent update` in your terminal, or re-run the 1-line installer. Every downloaded binary is checked against `SHA256SUMS` (fail-closed) before atomic replacement, and `~/.config/aadsec/credentials` + `license.sig` are never modified.
 
 Common options:
 
