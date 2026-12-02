@@ -1,5 +1,7 @@
 # AADSec Local MCP Server (`aadsec-agent mcp`)
 
+> **In plain English (30 seconds)**: Your coding assistant (**Claude Code**, **Cursor**, or **Codex**) writes code and proposes fixes. AADSec runs locally on your machine to scan for vulnerabilities and verify that each fix actually removes the issue without cheating (no `#nosec` shortcuts, no deleted code) — with zero cloud upload, no account, and no credit card.
+
 Run free, unlimited, offline 6-engine security scans (`checkov`, `opengrep`, `gosec`, `bandit`, `trivy`, `gitleaks`) and isolated patch verification directly from **Claude Code**, **Cursor**, or **Codex** over stdio MCP (JSON-RPC 2.0) — with no account, no license key, and no network calls.
 
 Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).

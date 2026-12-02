@@ -77,7 +77,7 @@ While scanners only detect issues and generic AI assistants only *claim* a patch
 
 ### Plans & Availability
 
-- **Scanner CLI (`aadsec`)**: **free and unlimited local scanner** — no account, no license key, and no payment card required. Run `aadsec scan .` (or use `aadsec-agent app`) before purchasing an agent credit pack to inspect coverage on your stack; missing a language or framework, or need license support? Write to [support@aadsec.xyz](mailto:support@aadsec.xyz) (general inquiries: [contact@aadsec.xyz](mailto:contact@aadsec.xyz)).
+- **Scanner CLI (`aadsec`) & Local MCP (`aadsec-agent mcp`)**: **free and unlimited local scanner** — no account, no license key, and no payment card required (`0` network imports in `aadsec`). In **`AADSec Local` (`aadsec-agent app`)**, your **first full local scan requires no account**; a free email sign-in (6-digit code, no payment card) unlocks unlimited Desktop scans, exports, 1-click updates, and free local Gitleaks secret fixes (`0` credit). Missing a language or framework, or need license support? Write to [support@aadsec.xyz](mailto:support@aadsec.xyz) (general inquiries: [contact@aadsec.xyz](mailto:contact@aadsec.xyz)).
 - **AADSec Remediation Agent (`aadsec-agent`) — Prepaid Non-Expiring Credit Packs**: exclusively prepaid packs with **no expiration** (no recurring subscription required):
   - **Starter (`$15`)**: `5` non-expiring credits (`30` attempts/month, individual key)
   - **Developer (`$29`)**: `12` non-expiring credits (`60` attempts/month, individual key)
