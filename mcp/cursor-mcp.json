@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "aadsec": {
+      "command": "aadsec-agent",
+      "args": [
+        "mcp",
+        "--workspace",
+        "${workspaceFolder}"
+      ]
+    }
+  }
+}
