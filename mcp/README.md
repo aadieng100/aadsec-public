@@ -10,16 +10,17 @@ Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).
 
 ## 30-Second Setup
 
-1. **Install `aadsec` and `aadsec-agent`** (requires Docker running locally with `ghcr.io/aadieng100/aadsec-runner:0.2.0`):
+1. **Install `aadsec` and `aadsec-agent`** (the installer fetches both binaries and checks `SHA256SUMS`; requires Docker running locally with `ghcr.io/aadieng100/aadsec-runner:0.2.0`):
    ```bash
    curl -fsSL https://github.com/aadieng100/aadsec-public/releases/download/v0.2.0/install.sh | sh
+   aadsec-agent --version
    ```
    *(Or see [Download & Install](../README.md#download--install) for Windows / checksum verification.)*
 
-2. **Add the MCP server to your coding agent** (`--workspace` is mandatory and never falls back implicitly to the current directory; sensitive roots such as `/`, `/etc`, `$HOME`, `~/.ssh`, `~/.aws`, `~/.gnupg`, and `~/.config/aadsec` are refused):
+2. **Add the MCP server to your coding agent** (`--workspace` is mandatory, must be an absolute path, and never falls back implicitly to the current directory; sensitive roots such as `/`, `/etc`, `$HOME`, `~/.ssh`, `~/.aws`, `~/.gnupg`, and `~/.config/aadsec` are refused):
    - **CLI quick test** (inside a non-sensitive project directory):
      ```bash
-     aadsec-agent mcp --workspace .
+     aadsec-agent mcp --workspace "$(pwd)"
      ```
    - **Claude Code** (`.mcp.json`): copy [`claude-code.json`](claude-code.json) and replace `/path/to/your/workspace`.
    - **Cursor** (`.cursor/mcp.json`): copy [`cursor-mcp.json`](cursor-mcp.json) (uses `${workspaceFolder}`).
@@ -35,10 +36,10 @@ Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).
 
 | Tool | Purpose |
 |---|---|
-| `aadsec_doctor` | Checks local `aadsec` CLI, Docker daemon, configured `--runner-image`, and `git` availability (offline, reads no credentials). |
-| `aadsec_scan` | Runs `aadsec scan --offline` on an isolated, symlink-checked snapshot into a private `0700` server temp directory (writes nothing inside your project). |
-| `aadsec_get_findings` | Queries bounded, redacted, allowlisted findings from a server-indexed scan (`P0..P3`, tool, file, limit `1..50`). |
-| `aadsec_verify_patch` | Tests a single-file unified diff (`<= 64 KiB`) against a server-indexed finding via anti-Goodhart checks, `git apply` round-trip, and isolated `--network none` double scan. |
+| `aadsec_doctor` | Checks local `aadsec` CLI, Docker daemon, configured `--runner-image`, `git` availability, and `mcp_temp_mount` (verifies that an ephemeral leaf directory under the MCP temp base can be mounted and written by the runner container; offline, reads no credentials). |
+| `aadsec_scan` | Accepts `project_dir` (absolute path inside `--workspace`, or workspace-relative such as `"."` or a subfolder without `..`) and runs `aadsec scan --offline` on an isolated, symlink-checked `0700` snapshot. Uses temporary container-writable permissions only on the single random `/output` leaf during the container run, then immediately restores `0700` (`0600` files) before retaining scan results under private `0700` parent directories (writes nothing inside your project). |
+| `aadsec_get_findings` | Queries bounded, redacted, allowlisted findings from a server-indexed scan (`project_dir` accepts workspace-relative `"."`/subfolders without `..` or absolute paths matching `aadsec_scan`; `P0..P3`, tool, file, limit `1..50`). |
+| `aadsec_verify_patch` | Tests a single-file unified diff (`<= 64 KiB`) against a server-indexed finding (`project_dir` accepts workspace-relative `"."`/subfolders without `..` or absolute paths) via anti-Goodhart checks, `git apply` round-trip, and isolated `--network none` double scan. |
 
 ---
 
