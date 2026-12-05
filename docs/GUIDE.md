@@ -21,7 +21,8 @@ open-source scanners, prioritizes the results, and produces a readable report.
 
 - **Outputs:** `findings.json` (normalized, prioritized P0–P3) + `report.html`
   (executive + developer views, self-contained).
-- **Roadmap (not yet delivered):** SARIF export, SBOM export from a scan (planned for a future release), PDF export, DAST/ZAP.
+- **Additional Desktop exports:** SARIF 2.1.0 and executive PDF.
+- **Roadmap (not yet delivered):** SBOM export from a scan and DAST/ZAP.
 
 > AADSec **never** promises "zero vulnerabilities" or "secure". It's an automated
 > detection + triage layer, and it **does not replace** a manual penetration test.
@@ -49,7 +50,7 @@ open-source scanners, prioritizes the results, and produces a readable report.
 
 ## Download & install
 
-The current build is `v0.2.0` on the [**Releases**](https://github.com/aadieng100/aadsec-public/releases) page.
+The current build is `v0.3.0` on the [**Releases**](https://github.com/aadieng100/aadsec-public/releases) page.
 The installer checks `SHA256SUMS` in fail-closed mode before writing anything to disk and installs both **`aadsec` and `aadsec-agent`** into `~/.local/bin` (or `%LOCALAPPDATA%\aadsec` on Windows):
 
 - **macOS / Linux (`install.sh`)**: automatically configures `PATH` and loads shell completions (`bash`, `zsh`, `fish`) via `~/.aadsec/completions/` (disable with `AADSEC_NO_MODIFY_PATH=1` / `AADSEC_NO_COMPLETION=1`).
@@ -60,10 +61,10 @@ The installer checks `SHA256SUMS` in fail-closed mode before writing anything to
 
 ```bash
 # Option A — One-liner install (installs aadsec + aadsec-agent, configures PATH & completions)
-curl -fsSL https://github.com/aadieng100/aadsec-public/releases/download/v0.2.0/install.sh | sh
+curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh | sh
 
 # Option B — Download and inspect first
-curl -fsSLO https://github.com/aadieng100/aadsec-public/releases/download/v0.2.0/install.sh
+curl -fsSLO https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh
 sh install.sh
 
 aadsec --version
@@ -76,11 +77,11 @@ See [Known limitations](KNOWN_LIMITATIONS.md) for Windows platform constraints.
 
 ```powershell
 # Option A — One-liner install
-irm https://github.com/aadieng100/aadsec-public/releases/download/v0.2.0/install.ps1 | iex
+irm https://github.com/aadieng100/aadsec-public/releases/latest/download/install.ps1 | iex
 
 # Option B — Download and inspect first
 Invoke-WebRequest -UseBasicParsing `
-  -Uri https://github.com/aadieng100/aadsec-public/releases/download/v0.2.0/install.ps1 `
+  -Uri https://github.com/aadieng100/aadsec-public/releases/latest/download/install.ps1 `
   -OutFile install.ps1
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 
@@ -116,13 +117,13 @@ Output is English by default; add `--lang fr` for French (or toggle `EN | FR` in
 
 ## Evaluation & licensing
 
-- **Scanner CLI (`aadsec`), Local MCP (`aadsec-agent mcp`) & `AADSec Local`**: `aadsec scan .` and `aadsec-agent mcp` are **free and unlimited** with no account, no license key, and no payment card required. In `AADSec Local` (`aadsec-agent app`), your **first full local scan requires no account**; a free email sign-in (6-digit code, no payment card) unlocks unlimited Desktop scans, exports (JSON/CSV/Markdown/HTML), 1-click updates, and free local Gitleaks secret fixes (`0` credit). If a technology is not yet covered or you need license support, write to `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`).
+- **Scanner CLI (`aadsec`), Local MCP (`aadsec-agent mcp`) & `AADSec Local`**: `aadsec scan .` and `aadsec-agent mcp` are **free and unlimited** with no account, no license key, and no payment card required. In `AADSec Local` (`aadsec-agent app`), your **first full local scan requires no account**; a free email sign-in (6-digit code, no payment card) unlocks unlimited Desktop scans, exports (JSON/CSV/Markdown/HTML, SARIF 2.1.0 and executive PDF), 1-click updates, and free local Gitleaks secret fixes (`0` credit). If a technology is not yet covered or you need license support, write to `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`).
 - **AADSec Remediation Agent (`aadsec-agent`) — Prepaid Non-Expiring Credit Packs**: available at **[https://aadsec.xyz](https://aadsec.xyz)** with **no expiration**:
   - **Starter (`$15`)**: `5` credits (`30` attempts/month, individual key)
   - **Developer (`$29`)**: `12` credits (`60` attempts/month, individual key)
   - **Agency (`$49`)**: `30` credits (`120` attempts/month, **one shareable key** across multiple team workstations on a shared wallet)
   - **Key-preserving top-ups**: `+5` credits (`$9`), `+10` credits (`$16`), `+25` credits (`$35`) without changing your key.
-  - **Accounting & connectivity rule**: **Offline (`0 credit`)**: local scans, exports, and Gitleaks secrets (`0 credit — local`) run entirely offline. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back to AI models when needed (Internet required, zero code retention), before local verification inside `--network none` Docker (`0 credit` on failure or `discard`). Supports all 6 engines (`checkov`, `opengrep`, `gosec`, `bandit`, `trivy`, `gitleaks`) with `ghcr.io/aadieng100/aadsec-runner:0.2.0` as the default runner image (see [Known limitations](KNOWN_LIMITATIONS.md) for Trivy `DoubleScan` manifest scope vs. lockfile `dependency-verify` and the 26-rule published `0.2.0` image vs. `B-07`/`github_actions` runner rebuild note). Activate and run verified remediation locally:
+  - **Accounting & connectivity rule**: **Offline (`0 credit`)**: local scans, exports, and Gitleaks secrets (`0 credit — local`) run entirely offline. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back to AI models when needed (Internet required, zero code retention), before local verification inside `--network none` Docker (`0 credit` on failure or `discard`). Supports all 6 engines (`checkov`, `opengrep`, `gosec`, `bandit`, `trivy`, `gitleaks`) with `ghcr.io/aadieng100/aadsec-runner:0.2.0` as the default runner image (see [Known limitations](KNOWN_LIMITATIONS.md) for Trivy `DoubleScan` manifest scope vs. lockfile `dependency-verify` and the 26-rule published `0.2.0` image vs. the host-mounted 156-rule set and `github_actions` runner rebuild note). Activate and run verified remediation locally:
   ```bash
   aadsec-agent app                    # graphical Desktop UI (uses deferred credit accounting)
   aadsec-agent activate               # or activate via CLI
@@ -175,4 +176,4 @@ The most useful things to tell us:
 4. **Useful** findings vs **false positives / noise** — triage quality matters
    most.
 5. Is the report clear for a CTO? for a developer?
-6. What you miss most (SARIF? SBOM? PDF? CI integration?).
+6. What you miss most (SBOM? CI integration?).

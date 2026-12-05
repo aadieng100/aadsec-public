@@ -57,7 +57,7 @@ Built by a DevSecOps engineer tired of exposing proprietary repositories to thir
 - `findings.json` schema `0.4`: deduplicated across scanners, prioritized `P0`–`P3`, and enriched offline with dated **CISA KEV** and **FIRST EPSS** exploitability feeds (with `14`-day and `30`-day freshness alerts).
 - `report.html`: single self-contained file with zero external assets, Executive and Developer views, FR/EN parity (`--lang en|fr`), and browser print styling (`Cmd+P` / `Ctrl+P`).
 
-**Not currently included:** SARIF export, scan-level CycloneDX SBOM export (planned for a future release), automated PDF binary export, or DAST.
+**Additional Desktop exports:** SARIF 2.1.0 and executive PDF. Scan-level CycloneDX SBOM export and DAST are not currently included.
 
 ---
 
@@ -65,14 +65,15 @@ Built by a DevSecOps engineer tired of exposing proprietary repositories to thir
 
 While scanners only detect issues and generic AI assistants only *claim* a patch works, **AADSec Verified Remediation Agent** confirms remediation by execution:
 
-- **Local Desktop UI (`AADSec Local` via `aadsec-agent app`)**: launch `aadsec-agent app` (or the OS desktop icon installed automatically by `install.sh` via `aadsec-agent app --install-desktop`) to open a folder, run unlimited free local scans, export JSON/CSV/Markdown/HTML reports, review verified diffs, and apply or discard patches (`aadsec-agent discard`).
+- **Local Desktop UI (`AADSec Local` via `aadsec-agent app`)**: launch `aadsec-agent app` (or the OS desktop icon installed automatically by `install.sh` via `aadsec-agent app --install-desktop`) to open a folder, run unlimited free local scans, export JSON/CSV/Markdown/HTML reports, SARIF 2.1.0 and executive PDF, review verified diffs, and apply or discard patches (`aadsec-agent discard`).
 - **Local stdio MCP server (`aadsec-agent mcp`)**: connect Claude Code, Cursor, or Codex locally over stdio with **no account, no license key, and no payment card**.
 - **Explicit human consent & local redaction**: `step` and `scoped` are the consent modes on the default gateway (`metadata` is reserved for `--provider custom`); secrets are redacted locally and only a bounded `+/- 120`-line window plus import header (`lines 1..60`, `<= 20 KiB` under the `32 KiB` gateway bound) is transmitted upon approval, with SHA-256 audit logging (`ai-consent-log.json`).
-- **Double scan in `--network none` isolation + optional `--test-cmd`**: every proposed patch is applied in an isolated workspace and re-scanned inside the `--network none` runner container against the baseline. Pass `--test-cmd` (presets `auto`, `go`, `pytest`, `npm`, `cargo` or a local command such as `go test ./...`, `pytest`, `npm test`) to verify that your project's tests also pass after the patch; if tests regress (`TESTS_REGRESSED`), the patch is blocked from `apply` and consumes **`0 credit`**.
+- **Double scan in `--network none` isolation + optional `--test-cmd`**: every proposed patch is applied in an isolated workspace and re-scanned inside the `--network none` runner container against the baseline. Pass `--test-cmd` (automatic detection with one-click consent, presets `auto`, `go`, `pytest`, `npm`, `cargo` or a local command such as `go test ./...`, `pytest`, `npm test`) to verify that your project's tests also pass after the patch; if tests regress (`TESTS_REGRESSED`), the patch is blocked from `apply` and consumes **`0 credit`**.
 - **8 honest statuses**: `NOT_DETECTED_AFTER_PATCH`, `STILL_DETECTED`, `NEW_FINDING_INTRODUCED`, `SUPPRESSED_NOT_FIXED`, `DESTRUCTIVE_CHANGE`, `PATCH_APPLY_ERROR`, `SCAN_NON_COMPARABLE`, and `TESTS_REGRESSED` — distinguishing security patch/re-scan failures (`STILL_DETECTED`, `NEW_FINDING_INTRODUCED`, `PATCH_APPLY_ERROR`) from application test suite regressions (`TESTS_REGRESSED`, `0 credit`) so failures and regressions are surfaced explicitly.
 - **Anti-Goodhart enforcement**: automatically detects and rejects fake fixes such as `#checkov:skip`, `nosec`, exclusion files (`.trivyignore`, `.gitleaksignore`, `.checkov.yaml`), commenting out active lines, or destructive resource deletion/replacement.
-- **Atomic `apply` / `discard` / `undo` & `--defer-result-report`**: source files stay untouched by default; when using `--defer-result-report` (default in `aadsec-agent app`), billable credit reporting waits until you explicitly `apply` (`1 credit`) or `discard` (`aadsec-agent discard`, `0 credit`), and out-of-tree backups with `undo` restore exact prior state and permissions.
-- **Secrets & dependencies verification**: offline `plan-rotation`, container-isolated `rotation-verify` (post-rotation Gitleaks double scan), and `dependency-verify` (post-upgrade Trivy double scan).
+- **Atomic `apply` / `discard` / `undo` & `--defer-result-report`**: source files stay untouched by default; when using `--defer-result-report` (default in `aadsec-agent app`), billable credit reporting waits until you explicitly `apply` (`1 credit`) or `discard` (`aadsec-agent discard`, `0 credit`), and out-of-tree backups with `undo` restore exact prior state and permissions. Coordinated patches can cover the target and up to three related files selected during review; apply, rollback and undo are atomic across the patch set.
+- **Secrets & dependencies verification**: offline `plan-rotation`, container-isolated `rotation-verify` (post-rotation Gitleaks double scan), and `dependency-verify` (post-upgrade Trivy double scan). Local deterministic SCA recipes cover `requirements.txt`, `go.mod` and `pom.xml` with `0` AI tokens; local `trivy.db.gz` seeding is supported.
+- **Unfixed-case feedback**: the **Report this unfixed case** button sends redacted metadata only, without source code or secret values.
 - **One-time activation & shell autocompletion**: activate your key interactively without terminal echo (`aadsec-agent activate`), via `AADSec Local` (`aadsec-agent app`), via `printf '%s\n' "$KEY" | aadsec-agent activate --stdin`, or pass `AADSEC_LICENSE_KEY` directly in CI/CD environments; built-in `completion <bash|zsh|fish|powershell>` support.
 - **Offline (`0 credit`) vs. Online (`1 credit` on verified `Apply`)**: Scanning (`aadsec scan` / `AADSec Local` scan), exports, and local Gitleaks secret fixes (`0 credit` forever — part of the `54` deterministic Go recipes: 52 SAST/IaC + Gitleaks + Trivy) run **entirely offline** with zero network transfers. `Fix with AADSec` (`1 credit` only after a passing re-scan and `Apply`) evaluates gateway SAST/IaC/Trivy deterministic recipes first and falls back transparently to AI models when needed (Internet connection required, `<= 20 KiB` redacted excerpt under the `32 KiB` bound, no server-side code storage), then verifies every patch locally inside offline Docker (`--network none`).
 
@@ -85,7 +86,7 @@ While scanners only detect issues and generic AI assistants only *claim* a patch
   - **Agency (`$49`)**: `30` non-expiring credits (`120` attempts/month, **one shareable key** across multiple team workstations on a shared wallet)
   - **Key-preserving top-ups**: `+5` credits (`$9`), `+10` credits (`$16`), `+25` credits (`$35`) — credit your active wallet directly without changing your key.
   - **Accounting rule**: **`1 credit = 1 verified, accepted, and applied fix`** (`NOT_DETECTED_AFTER_PATCH` without regression, accepted and applied via `aadsec-agent apply` or `AADSec Local`, for gateway SAST/IaC/Trivy recipes or AI fixes). Scans, exports (JSON/CSV/Markdown/HTML), failed attempts, `discard` (`aadsec-agent discard`), `TESTS_REGRESSED` (`--test-cmd`), and local Gitleaks secret fixes consume **`0 credit`**.
-  - Covers all 6 engines (`checkov` including `github_actions`, `opengrep`, `gosec`, `bandit`, `trivy`, `gitleaks`, with 54 deterministic Go recipes — 52 SAST/IaC + Gitleaks + Trivy — where local Gitleaks stays `0 credit` forever; automatic Trivy `DoubleScan` applies directly to `go.mod`, `requirements*.txt`, and `pom.xml`, while lockfile-backed ecosystems use local upgrade + `aadsec-agent dependency-verify`). At scan and re-scan time, the `aadsec` and `aadsec-agent` host binaries automatically mount the full `76` clean-room Opengrep rules from `rules/opengrep/aadsec-basic.yml` read-only (`:ro`) into the container (with `checkov` `github_actions` active in `ghcr.io/aadieng100/aadsec-runner:0.2.0`; the published `0.2.0` container image itself retains the initial `26`-rule baseline in its built-in rules file only if invoked directly without the host `:ro` mount).
+  - Covers all 6 engines (`checkov` including `github_actions`, `opengrep`, `gosec`, `bandit`, `trivy`, `gitleaks`, with 54 deterministic Go recipes — 52 SAST/IaC + Gitleaks + Trivy — where local Gitleaks stays `0 credit` forever; automatic Trivy `DoubleScan` applies directly to `go.mod`, `requirements*.txt`, and `pom.xml`, while lockfile-backed ecosystems use local upgrade + `aadsec-agent dependency-verify`). At scan and re-scan time, the `aadsec` and `aadsec-agent` host binaries automatically mount the full `156` clean-room Opengrep rules read-only (`:ro`) into the container; the CLI stages its ruleset under `$HOME/.aadsec/cache` (with `checkov` `github_actions` active in `ghcr.io/aadieng100/aadsec-runner:0.2.0`; the published `0.2.0` container image itself retains the initial `26`-rule baseline in its built-in rules file only if invoked directly without the host `:ro` mount).
 - **Human Triage & Audit**: **on quote** (voluntary sharing of `findings.json` / `report.html`, never source code).
 
 Learn more and obtain a key at **[https://aadsec.xyz](https://aadsec.xyz)**.
@@ -110,7 +111,7 @@ In the reference demo scan (Trivy / KEV / EPSS databases dated **2026-11-25**), 
 
 ## Download & Install
 
-Releases and checksums are published on the [**Releases**](https://github.com/aadieng100/aadsec-public/releases) page (current build: `v0.2.0`). The installer checks `SHA256SUMS` in fail-closed mode before writing anything to disk and installs both **`aadsec` and `aadsec-agent`** into `~/.local/bin` (or `%LOCALAPPDATA%\aadsec` on Windows):
+Releases and checksums are published on the [**Releases**](https://github.com/aadieng100/aadsec-public/releases) page (current build: `v0.3.0`). The installer checks `SHA256SUMS` in fail-closed mode before writing anything to disk and installs both **`aadsec` and `aadsec-agent`** into `~/.local/bin` (or `%LOCALAPPDATA%\aadsec` on Windows):
 
 - **macOS / Linux (`install.sh`)**: automatically updates `PATH` and loads shell autocompletion (`bash`, `zsh`, `fish`) via `~/.aadsec/completions/` (can be disabled via `AADSEC_NO_MODIFY_PATH=1` / `AADSEC_NO_COMPLETION=1`).
 - **Windows (`install.ps1`, experimental)**: automatically updates `User Path` and generates PowerShell completion scripts in `%LOCALAPPDATA%\aadsec\completions\` (`aadsec.ps1` and `aadsec-agent.ps1`).
@@ -129,10 +130,10 @@ Releases and checksums are published on the [**Releases**](https://github.com/aa
 
 ```bash
 # Option A — One-liner install (installs aadsec + aadsec-agent, configures PATH & completions)
-curl -fsSL https://github.com/aadieng100/aadsec-public/releases/download/v0.2.0/install.sh | sh
+curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh | sh
 
 # Option B — Download and inspect first
-curl -fsSLO https://github.com/aadieng100/aadsec-public/releases/download/v0.2.0/install.sh
+curl -fsSLO https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh
 sh install.sh
 
 aadsec --version
@@ -143,11 +144,11 @@ aadsec-agent --version
 
 ```powershell
 # Option A — One-liner install
-irm https://github.com/aadieng100/aadsec-public/releases/download/v0.2.0/install.ps1 | iex
+irm https://github.com/aadieng100/aadsec-public/releases/latest/download/install.ps1 | iex
 
 # Option B — Download and inspect first
 Invoke-WebRequest -UseBasicParsing `
-  -Uri https://github.com/aadieng100/aadsec-public/releases/download/v0.2.0/install.ps1 `
+  -Uri https://github.com/aadieng100/aadsec-public/releases/latest/download/install.ps1 `
   -OutFile install.ps1
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 

@@ -1,4 +1,38 @@
-# AADSec — release notes (template)
+# AADSec — release notes
+
+## v0.3.0 — 2026-12-05
+
+> **Proprietary software — all rights reserved.**
+> Provided under the terms published at https://aadsec.xyz/terms.
+
+### Main changes
+
+- **Opengrep:** 156 clean-room rules, with SQL false-positive reductions and PHP `escapeshellarg` handling refined on open-source projects.
+- **Reporting:** a shared report model, SARIF 2.1.0 export and executive PDF export.
+- **Remediation:** automatic `--test-cmd` detection with one-click consent; coordinated patches covering the target and up to three related files selected during review, with atomic apply, rollback and undo.
+- **SCA:** local deterministic recipes for `requirements.txt`, `go.mod` and `pom.xml` using `0` AI tokens, local `trivy.db.gz` seeding, and Terraform secret handling.
+- **Feedback:** the **Report this unfixed case** button sends redacted metadata only, without source code or secret values.
+- **Platform and MCP:** rules under `$HOME/.aadsec/cache`, Opengrep `stderr` diagnostics, Colima help in English and French, `aadsec version`, and MCP handling of Opengrep exit code `3`.
+
+### Install v0.3.0
+
+```bash
+curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh | sh
+```
+
+```powershell
+irm https://github.com/aadieng100/aadsec-public/releases/latest/download/install.ps1 | iex
+```
+
+The default published runner image remains `ghcr.io/aadieng100/aadsec-runner:0.2.0` until the multi-architecture `0.3.0` manifest is published on GHCR:
+
+```bash
+docker pull ghcr.io/aadieng100/aadsec-runner:0.2.0
+```
+
+---
+
+# GitHub Release description template
 
 Copy this into each GitHub Release description and replace the `<…>` placeholders.
 Keep the proprietary software notice at the top of every release.
@@ -31,10 +65,10 @@ macOS / Linux — run the one-liner or download and inspect `install.sh` first:
 
 ```bash
 # One-liner
-curl -fsSL https://github.com/aadieng100/aadsec-public/releases/download/v<version>/install.sh | sh
+curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh | sh
 
 # Or download and inspect first
-curl -fsSLO https://github.com/aadieng100/aadsec-public/releases/download/v<version>/install.sh
+curl -fsSLO https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh
 sh install.sh
 
 aadsec --version
@@ -44,13 +78,13 @@ aadsec-agent --version
 Windows (PowerShell — experimental):
 
 ```powershell
-irm https://github.com/aadieng100/aadsec-public/releases/download/v<version>/install.ps1 | iex
+irm https://github.com/aadieng100/aadsec-public/releases/latest/download/install.ps1 | iex
 ```
 
 If Docker was not running during install (or `AADSEC_SKIP_IMAGE_PULL=1` was set), pull the scanner runner image once (during scans, `aadsec` runs with `--pull=never`):
 
 ```bash
-docker pull ghcr.io/aadieng100/aadsec-runner:<version>
+docker pull ghcr.io/aadieng100/aadsec-runner:0.2.0
 aadsec doctor
 ```
 
@@ -76,7 +110,7 @@ Removes all local AADSec state (`aadsec`, `aadsec-agent`, local config, caches f
 ### Known limitations
 
 - Scanner CLI (`aadsec scan`): free and unlimited local scanner (no account, no license key, and no payment card required).
-- Not yet delivered: SARIF export, SBOM export, PDF export, DAST (OWASP ZAP).
+- Not yet delivered: scan-level CycloneDX SBOM export and DAST (OWASP ZAP).
 - Windows support is experimental (see above).
 - Full list: [KNOWN_LIMITATIONS.md](https://github.com/aadieng100/aadsec-public/blob/main/docs/KNOWN_LIMITATIONS.md).
 

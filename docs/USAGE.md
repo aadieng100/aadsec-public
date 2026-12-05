@@ -3,6 +3,20 @@
 A short, practical guide to running AADSec. For installation and setup,
 see the [Quickstart guide](GUIDE.md).
 
+## Current release & installation
+
+The current release is **v0.3.0**. Install `aadsec` and `aadsec-agent` from the latest release assets:
+
+```bash
+curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh | sh
+```
+
+```powershell
+irm https://github.com/aadieng100/aadsec-public/releases/latest/download/install.ps1 | iex
+```
+
+The installer uses the published runner image `ghcr.io/aadieng100/aadsec-runner:0.2.0` by default.
+
 ---
 
 ## Desktop App (`AADSec Local`) & CLI Quickstart
@@ -65,6 +79,8 @@ security-output/
   audit-metadata.json  scan metadata (runner version, scanner coverage, timestamps)
   raw/                 raw scanner outputs (kept local; never shared by AADSec)
 ```
+
+AADSec Local also provides SARIF 2.1.0 and executive PDF exports (`0` credit).
 
 ### Priorities
 
@@ -130,7 +146,9 @@ aadsec-agent --findings security-output/findings.json \
   --runner-image ghcr.io/aadieng100/aadsec-runner:0.2.0
 ```
 
-Apply a verified patch atomically to your workspace (`1 credit`, with an out-of-tree backup), discard a proposed patch (`0 credit`), or revert an applied patch with `undo`:
+Automatic `--test-cmd` detection asks for one-click consent before running the detected project test command. Coordinated patches can cover the target and up to three related files selected during review.
+
+Apply a verified patch atomically to your workspace (`1 credit`, with an out-of-tree backup), discard a proposed patch (`0 credit`), or revert an applied patch with `undo`. Apply, rollback and undo are atomic across the whole patch set:
 
 ```bash
 aadsec-agent apply --out ./aadsec-ai-output --source .

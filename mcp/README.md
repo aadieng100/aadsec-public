@@ -12,7 +12,7 @@ Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).
 
 1. **Install `aadsec` and `aadsec-agent`** (the installer fetches both binaries and checks `SHA256SUMS`; requires Docker running locally with `ghcr.io/aadieng100/aadsec-runner:0.2.0`):
    ```bash
-   curl -fsSL https://github.com/aadieng100/aadsec-public/releases/download/v0.2.0/install.sh | sh
+   curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh | sh
    aadsec-agent --version
    ```
    *(Or see [Download & Install](../README.md#download--install) for Windows / checksum verification.)*

@@ -34,8 +34,8 @@ remediation follow-up.
 
 **What does it actually scan today?**
 Secrets (Gitleaks), dependencies/SCA (Trivy), SAST (Opengrep, gosec, Bandit), IaC (Checkov), and
-container images (Trivy). DAST, SARIF export, SBOM export from a scan, and PDF
-export are on the roadmap, not delivered.
+container images (Trivy). AADSec Local provides SARIF 2.1.0 and executive PDF
+exports. DAST and SBOM export from a scan are on the roadmap, not delivered.
 
 **How do evaluation and licensing work?**
 The local scanner CLI (`aadsec scan .`) and local MCP server (`aadsec-agent mcp`) are free and unlimited — no account, no license key, and no payment card required. In `AADSec Local` (`aadsec-agent app`), your first full local scan runs with no account; a free email sign-in (6-digit code, no payment card) unlocks unlimited Desktop scans, exports, 1-click updates, and free local Gitleaks secret fixes (`0` credit). Run a scan on your repository before purchasing to check engine and stack coverage; if a language or framework is missing or you need license support, email `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`). For automated, container-verified remediation (`aadsec-agent`), non-expiring prepaid credit packs — **Starter (`$15`, `5` credits)**, **Developer (`$29`, `12` credits)**, and **Agency (`$49`, `30` credits on one shareable team key across multiple workstations)** — plus key-preserving top-ups (`+5` for `$9`, `+10` for `$16`, `+25` for `$35`) are available at [https://aadsec.xyz](https://aadsec.xyz) and activated locally via `aadsec-agent login` / `aadsec-agent activate` or inside `aadsec-agent app` — see the [Quickstart guide](GUIDE.md). Only a verified fix accepted and applied deducts `1` credit (`0` credit on scan, export, failure, or `discard`).
