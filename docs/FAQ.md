@@ -33,25 +33,28 @@ P0–P3 prioritization, business-impact framing, concrete fixes, and an optional
 remediation follow-up.
 
 **What does it actually scan today?**
-Secrets (Gitleaks), dependencies/SCA (Trivy), SAST (Opengrep, gosec, Bandit), IaC (Checkov), and
-container images (Trivy). AADSec Local provides SARIF 2.1.0 and executive PDF
-exports. DAST and SBOM export from a scan are on the roadmap, not delivered.
+Secrets (Gitleaks), dependencies/SCA (Trivy), SAST (Opengrep with **156 clean-room rules**, gosec, Bandit), IaC (Checkov), and
+container images (Trivy). AADSec Local provides SARIF 2.1.0, OpenVEX v0.2.0 and executive PDF
+exports; the agent CLI also provides Evidence Bundles and offline `deps-guard` inspection. DAST and CycloneDX SBOM export from a scan are on the roadmap, not delivered.
+
+**What does the v0.3.0 runner and remediation workflow include?**
+The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.3.0`, which supports `linux/amd64` and `linux/arm64`, measures **1.94 GB** (**-47 %** versus the previous runner), and embeds the 156-rule Opengrep set. Its Trivy database has `UpdatedAt` **2026-12-04** (downloaded **2026-12-06**), with KEV/EPSS snapshots dated **2026-12-04**. Agent/Desktop coordinated patches can cover the target and up to three reviewed related files. `--test-cmd auto` checks project tests; `TESTS_REGRESSED` blocks `apply` and consumes **`0` credit**. The MCP `aadsec_verify_patch` tool remains single-file. At the reference agent revision, the agent retains an earlier built-in runner default, so pass `--runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0` explicitly to agent/MCP commands that use the runner.
 
 **How do evaluation and licensing work?**
-The local scanner CLI (`aadsec scan .`) and local MCP server (`aadsec-agent mcp`) are free and unlimited — no account, no license key, and no payment card required. In `AADSec Local` (`aadsec-agent app`), your first full local scan runs with no account; a free email sign-in (6-digit code, no payment card) unlocks unlimited Desktop scans, exports, 1-click updates, and free local Gitleaks secret fixes (`0` credit). Run a scan on your repository before purchasing to check engine and stack coverage; if a language or framework is missing or you need license support, email `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`). For automated, container-verified remediation (`aadsec-agent`), non-expiring prepaid credit packs — **Starter (`$15`, `5` credits)**, **Developer (`$29`, `12` credits)**, and **Agency (`$49`, `30` credits on one shareable team key across multiple workstations)** — plus key-preserving top-ups (`+5` for `$9`, `+10` for `$16`, `+25` for `$35`) are available at [https://aadsec.xyz](https://aadsec.xyz) and activated locally via `aadsec-agent login` / `aadsec-agent activate` or inside `aadsec-agent app` — see the [Quickstart guide](GUIDE.md). Only a verified fix accepted and applied deducts `1` credit (`0` credit on scan, export, failure, or `discard`).
+The **Free (`$0`)** tier includes **`0` AI credit**, unlimited local scans, exports, and free local Gitleaks secret fixes (`0` credit). The local scanner CLI (`aadsec scan .`) and local MCP server (`aadsec-agent mcp`) require no account, license key, or payment card. In `AADSec Local` (`aadsec-agent app`), your first full local scan runs with no account; a free email sign-in (6-digit code, no payment card) unlocks unlimited Desktop scans, exports, 1-click updates, and free local Gitleaks secret fixes (`0` credit). Run a scan on your repository before purchasing to check engine and stack coverage; if a language or framework is missing or you need license support, email `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`). For automated, container-verified remediation (`aadsec-agent`), non-expiring prepaid credit packs — **Starter (`$15`, `5` credits)**, **Developer (`$29`, `12` credits)**, and **Agency (`$49`, `30` credits on one shareable team key across multiple workstations)** — plus key-preserving top-ups (`+5` for `$9`, `+10` for `$16`, `+25` for `$35`) are available at [https://aadsec.xyz](https://aadsec.xyz) and activated locally via `aadsec-agent login` / `aadsec-agent activate` or inside `aadsec-agent app` — see the [Quickstart guide](GUIDE.md). Only a verified fix accepted and applied deducts `1` credit (`0` credit on scan, export, failure, `discard`, or `TESTS_REGRESSED`).
 
 **Can I run scans in an air-gapped or offline environment?**
 Yes. You can scan projects with zero Internet connection using `aadsec scan --offline .`.
 The runner container embeds a pre-packaged vulnerability database and local rulesets,
 so no external network requests or database downloads are required.
-During the first online scan, AADSec downloads Trivy's vulnerability database into its local cache (about 1.6 GB measured on macOS); `--offline` uses the database from the image or the cache. The number of Trivy findings depends on the database in use: the totals in the sample report correspond to the database dated `2026-11-25` and may differ with a more recent database.
+During the first online scan, AADSec downloads Trivy's vulnerability database into its local cache (about 1.6 GB measured on macOS); `--offline` uses the database from the image or the cache. The number of Trivy findings depends on the database in use: the totals in the sample report correspond to the database dated `2026-12-04` and may differ with a more recent database.
 
 **Can I get help fixing the findings?**
 Yes. You can **voluntarily** share the results (never your code) with AADSec for
 remediation help — see [How sharing works](SHARING.md).
 
 **Which platforms are supported?**
-macOS (Intel, macOS 15): CLI and tests verified in 0.2.0 (full scan tested with 0.1.1). Apple Silicon (darwin_arm64, M1): CLI, native `linux/arm64` runner image, and offline demo scans tested on macOS 15 (M1) in 0.2.0 (CI install and `aadsec --version` also verified on a macOS arm64 runner, CI run 40054317431). Linux x86_64: tested under WSL2 (Ubuntu 24.04) with Docker Desktop and natively on GitHub Actions ubuntu-24.04 (CI runs 40054317431 and 40056271929). Linux arm64: CLI and runner image tested natively on GitHub Actions ubuntu-24.04-arm (CI runs 40054317431 and 40056271929). Windows 11: experimental; native folder scans passed in tests with 0.1.0 and were not repeated with 0.1.1 or 0.2.0; `--image` and output on /mnt/c under WSL are not supported.
+macOS (Intel and Apple Silicon) and Linux x86_64/arm64. Windows 11 support is experimental; `--image` scans and output on `/mnt/c` under WSL are not supported. See [Known limitations](KNOWN_LIMITATIONS.md) for test coverage and platform-specific constraints.
 
 **What does "AADSec" stand for?**
 Publicly: **Actionable Audit for DevSecOps**. The name also carries the initials

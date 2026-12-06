@@ -2,7 +2,9 @@
 
 > **In plain English (30 seconds)**: Your coding assistant (**Claude Code**, **Cursor**, or **Codex**) writes code and proposes fixes. AADSec runs locally on your machine to scan for vulnerabilities and verify that each fix actually removes the issue without cheating (no `#nosec` shortcuts, no deleted code) — with zero cloud upload, no account, and no credit card.
 
-Run free, unlimited, offline 6-engine security scans (`checkov`, `opengrep`, `gosec`, `bandit`, `trivy`, `gitleaks`) and isolated patch verification directly from **Claude Code**, **Cursor**, or **Codex** over stdio MCP (JSON-RPC 2.0) — with no account, no license key, and no network calls.
+Run free, unlimited, offline 6-engine security scans (`checkov`, `opengrep` with **156 clean-room rules**, `gosec`, `bandit`, `trivy`, `gitleaks`) and isolated patch verification directly from **Claude Code**, **Cursor**, or **Codex** over stdio MCP (JSON-RPC 2.0) — with no account, no license key, and no network calls. The **Free (`$0`)** tier includes **`0` AI credit**, unlimited local scans, exports, and local Gitleaks secret fixes.
+
+The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.3.0`, which supports `linux/amd64` and `linux/arm64`, measures **1.94 GB** (**-47 %** versus the previous runner), and embeds the 156-rule set. At the reference agent revision, the agent retains an earlier built-in default; the command and all three client configurations below therefore pass `--runner-image` explicitly. Its Trivy database has `UpdatedAt` **2026-12-04** (downloaded **2026-12-06**); KEV/EPSS snapshots are dated **2026-12-04**.
 
 Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).
 
@@ -10,7 +12,7 @@ Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).
 
 ## 30-Second Setup
 
-1. **Install `aadsec` and `aadsec-agent`** (the installer fetches both binaries and checks `SHA256SUMS`; requires Docker running locally with `ghcr.io/aadieng100/aadsec-runner:0.2.0`):
+1. **Install `aadsec` and `aadsec-agent`** (the installer fetches both binaries and checks `SHA256SUMS`; requires Docker running locally with `ghcr.io/aadieng100/aadsec-runner:0.3.0`):
    ```bash
    curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh | sh
    aadsec-agent --version
@@ -20,7 +22,7 @@ Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).
 2. **Add the MCP server to your coding agent** (`--workspace` is mandatory, must be an absolute path, and never falls back implicitly to the current directory; sensitive roots such as `/`, `/etc`, `$HOME`, `~/.ssh`, `~/.aws`, `~/.gnupg`, and `~/.config/aadsec` are refused):
    - **CLI quick test** (inside a non-sensitive project directory):
      ```bash
-     aadsec-agent mcp --workspace "$(pwd)"
+     aadsec-agent mcp --workspace "$(pwd)" --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
      ```
    - **Claude Code** (`.mcp.json`): copy [`claude-code.json`](claude-code.json) and replace `/path/to/your/workspace`.
    - **Cursor** (`.cursor/mcp.json`): copy [`cursor-mcp.json`](cursor-mcp.json) (uses `${workspaceFolder}`).
@@ -40,6 +42,22 @@ Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).
 | `aadsec_scan` | Accepts `project_dir` (absolute path inside `--workspace`, or workspace-relative such as `"."` or a subfolder without `..`) and runs `aadsec scan --offline` on an isolated, symlink-checked `0700` snapshot. Uses temporary container-writable permissions only on the single random `/output` leaf during the container run, then immediately restores `0700` (`0600` files) before retaining scan results under private `0700` parent directories (writes nothing inside your project). |
 | `aadsec_get_findings` | Queries bounded, redacted, allowlisted findings from a server-indexed scan (`project_dir` accepts workspace-relative `"."`/subfolders without `..` or absolute paths matching `aadsec_scan`; `P0..P3`, tool, file, limit `1..50`). |
 | `aadsec_verify_patch` | Tests a single-file unified diff (`<= 64 KiB`) against a server-indexed finding (`project_dir` accepts workspace-relative `"."`/subfolders without `..` or absolute paths) via anti-Goodhart checks, `git apply` round-trip, and isolated `--network none` double scan. |
+
+---
+
+## Related local agent commands (not MCP tools)
+
+The agent CLI/Desktop workflow supports coordinated multi-file patches (target plus up to three reviewed related files). The MCP `aadsec_verify_patch` tool documented here remains **single-file**. Other offline CLI capabilities, separate from the MCP tool interface:
+
+```bash
+aadsec-agent deps-guard --offline --json --fail-on high .
+aadsec-agent --findings security-output/findings.json --source-dir . \
+  --no-report --openvex ./aadsec-report.openvex.json
+aadsec-agent export-bundle --from security-output --out ./evidence-bundle.tar.gz
+aadsec-agent verify-bundle --json ./evidence-bundle.tar.gz
+```
+
+These commands provide dependency supply-chain inspection, OpenVEX v0.2.0, and deterministic, offline-verifiable Evidence Bundles (`0` credit). Agent CLI/Desktop `--test-cmd auto` can also run project tests; `TESTS_REGRESSED` blocks `apply` at `0` credit. This option is **not exposed by MCP** or by `aadsec_verify_patch`.
 
 ---
 

@@ -4,17 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Tag de la release qui contient les assets (ex. v0.1.0, v0.1.1-rc.1)"
+        description: "Tag de la release qui contient les assets (ex. v0.3.0)"
         required: true
-        default: "v0.1.0"
+        default: "v0.3.0"
       version:
-        description: "Version du CLI (ex. 0.1.0, 0.1.1)"
+        description: "Version du CLI (ex. 0.3.0)"
         required: true
-        default: "0.1.0"
+        default: "0.3.0"
       image_ref:
         description: "Reference de l'image runner"
         required: true
-        default: "ghcr.io/aadieng100/aadsec-runner:0.1.0"
+        default: "ghcr.io/aadieng100/aadsec-runner:0.3.0"
       run_aplus:
         description: "Job A+ : hote arm64 avec emulation amd64"
         type: boolean
@@ -111,6 +111,10 @@ jobs:
           export AADSEC_STATE_DIR="$(mktemp -d)"
           aadsec scan --offline --out security-output aadsec-demo-vulnerable
 
+      - name: Test metrics comparator
+        run: |
+          python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+
       - name: Compare metrics
         run: |
           python3 .github/scripts/compare_metrics.py
@@ -190,6 +194,10 @@ jobs:
         run: |
           export AADSEC_STATE_DIR="$(mktemp -d)"
           aadsec scan --offline --out security-output aadsec-demo-vulnerable
+
+      - name: Test metrics comparator
+        run: |
+          python3 -m unittest discover -s .github/scripts -p 'test_*.py'
 
       - name: Compare metrics
         run: |

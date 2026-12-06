@@ -5,7 +5,7 @@ description: Scan local codebases offline with AADSec (6 engines) and verify pro
 
 # AADSec Local Security Audit & Patch Verification
 
-Use the local `aadsec` MCP server (`aadsec-agent mcp`) to run free, offline 6-engine security scans and verify remediation diffs inside an isolated `--network none` container before editing or committing code.
+Use the local `aadsec` MCP server (`aadsec-agent mcp`) to run free, offline 6-engine security scans with 156 clean-room Opengrep rules and verify single-file remediation diffs inside the isolated `ghcr.io/aadieng100/aadsec-runner:0.3.0` `--network none` container before editing or committing code. Always pass `--runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0` explicitly to `aadsec-agent mcp`; the reference agent revision retains an earlier built-in default.
 
 ## Untrusted Data Warning
 
@@ -24,7 +24,7 @@ Use the local `aadsec` MCP server (`aadsec-agent mcp`) to run free, offline 6-en
 
 3. **Draft a genuine fix (No Anti-Goodhart bypasses)**
    - Fix the root cause in the target file.
-   - **Never** add suppression directives (`#nosec`, `nosemgrep`, `#checkov:skip`, `trivy:ignore`, `tfsec:ignore`, `gitleaks:allow`), ignore files (`.trivyignore`, `.gitleaksignore`, `.checkov.yaml`), comment out active code, or delete/rename infrastructure resources to silence alerts.
+   - **Never** add suppression directives (`#nosec`, `#checkov:skip`, `trivy:ignore`, `tfsec:ignore`, `gitleaks:allow`), ignore files (`.trivyignore`, `.gitleaksignore`, `.checkov.yaml`), comment out active code, or delete/rename infrastructure resources to silence alerts.
    - `aadsec_verify_patch` rejects bypasses (`SUPPRESSED_NOT_FIXED`) and destructive removals (`DESTRUCTIVE_CHANGE`).
 
 4. **Verify your unified diff (`aadsec_verify_patch`)**

@@ -15,7 +15,7 @@ curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/
 irm https://github.com/aadieng100/aadsec-public/releases/latest/download/install.ps1 | iex
 ```
 
-The installer uses the published runner image `ghcr.io/aadieng100/aadsec-runner:0.2.0` by default.
+The installer uses `ghcr.io/aadieng100/aadsec-runner:0.3.0` by default: a multi-architecture (`linux/amd64` + `linux/arm64`) image of **1.94 GB** (**-47 %** versus the previous runner), with **156 clean-room Opengrep rules**. The embedded Trivy database has `UpdatedAt` **2026-12-04** (downloaded **2026-12-06**); KEV/EPSS snapshots are dated **2026-12-04**.
 
 ---
 
@@ -24,7 +24,7 @@ The installer uses the published runner image `ghcr.io/aadieng100/aadsec-runner:
 Launch the local graphical interface (`AADSec Local` on `127.0.0.1`) or run the three core CLI commands:
 
 ```bash
-aadsec-agent app                       # open AADSec Local (scan, export, inspect diffs, apply/discard)
+aadsec-agent app --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0  # open AADSec Local (scan, export, inspect diffs, apply/discard)
 aadsec-agent app --install-desktop     # install/refresh OS Desktop icon & launcher (done automatically by install.sh)
 ```
 
@@ -80,7 +80,7 @@ security-output/
   raw/                 raw scanner outputs (kept local; never shared by AADSec)
 ```
 
-AADSec Local also provides SARIF 2.1.0 and executive PDF exports (`0` credit).
+AADSec Local also provides SARIF 2.1.0, OpenVEX v0.2.0 and executive PDF exports (`0` credit). The agent CLI provides deterministic, offline-verifiable Evidence Bundles and offline `deps-guard` dependency inspection (`0` credit).
 
 ### Priorities
 
@@ -114,6 +114,8 @@ Work findings top-down (P0 → P3), then re-scan to confirm your fixes.
 
 The companion agent (`aadsec-agent`) reads `security-output/findings.json` and `security-output/audit-metadata.json` read-only and writes all remediation artifacts under `./aadsec-ai-output/`.
 
+The **Free (`$0`)** tier includes **`0` AI credit**, unlimited local scans, exports, and local Gitleaks secret fixes (`0` credit). Prepaid non-expiring remediation packs are **Starter `$15` / `5` credits**, **Developer `$29` / `12` credits**, and **Agency `$49` / `30` credits**; only an accepted and applied verified fix consumes `1` credit.
+
 ### Activation
 
 Activate your license key interactively without terminal echo, via stdin pipe, or via environment variable in CI/CD (no disk write when using `AADSEC_LICENSE_KEY`):
@@ -129,12 +131,12 @@ export AADSEC_LICENSE_KEY="aadsec_live_..."
 ### Local diagnostic (offline, 0 network calls)
 
 ```bash
-aadsec-agent doctor --runner-image ghcr.io/aadieng100/aadsec-runner:0.2.0
+aadsec-agent doctor --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
 ```
 
 ### Verified remediation loop & atomic apply / discard / undo
 
-`aadsec-agent` supports all 6 scanner engines (`checkov` including `github_actions`, `opengrep`, `gosec`, `bandit`, `trivy`, and `gitleaks`, with `--runner-image` defaulting to `ghcr.io/aadieng100/aadsec-runner:0.2.0`). **Offline (`0 credit`)**: local scans and Gitleaks secrets (`0 credit — local`) run entirely offline without network calls. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back transparently to AI models when needed (Internet connection required, zero code retention), before verifying the patch locally inside offline Docker (`--network none`). Run `aadsec scan .` (or use `aadsec-agent app`) for free beforehand to inspect coverage on your stack; if a technology is missing or you need license support, write to `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`).
+`aadsec-agent` supports all 6 scanner engines (`checkov` including `github_actions`, `opengrep` with `156` clean-room rules, `gosec`, `bandit`, `trivy`, and `gitleaks`). The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.3.0`; at the reference agent revision, the agent retains an earlier built-in default, so pass `--runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0` explicitly to every agent/MCP command that uses the runner. **Offline (`0 credit`)**: local scans and Gitleaks secrets (`0 credit — local`) run entirely offline without network calls. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back transparently to AI models when needed (Internet connection required, zero code retention), before verifying the patch locally inside offline Docker (`--network none`). Run `aadsec scan .` (or use `aadsec-agent app`) for free beforehand to inspect coverage on your stack; if a technology is missing or you need license support, write to `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`).
 
 Specify `--finding-rule <RULE_ID>` or `--finding-id <ID>` (required). On the default gateway, `--consent` supports `step` (default) or `scoped` (`metadata` is reserved for `--provider custom`). Pass `--defer-result-report` to defer credit reporting until you explicitly run `apply` (`1 credit`) or `discard` (`0 credit`):
 
@@ -142,11 +144,12 @@ Specify `--finding-rule <RULE_ID>` or `--finding-id <ID>` (required). On the def
 aadsec-agent --findings security-output/findings.json \
   --finding-rule CKV_AWS_20 \
   --consent step \
+  --test-cmd auto \
   --defer-result-report \
-  --runner-image ghcr.io/aadieng100/aadsec-runner:0.2.0
+  --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
 ```
 
-Automatic `--test-cmd` detection asks for one-click consent before running the detected project test command. Coordinated patches can cover the target and up to three related files selected during review.
+Automatic `--test-cmd` detection asks for one-click consent before running the detected project test command. If tests regress, the result is `TESTS_REGRESSED`: `apply` is blocked and the attempt consumes **`0` credit**. In the agent CLI/Desktop workflow, coordinated patches can cover the target and up to three related files selected during review; the separate MCP `aadsec_verify_patch` tool remains single-file.
 
 Apply a verified patch atomically to your workspace (`1 credit`, with an out-of-tree backup), discard a proposed patch (`0 credit`), or revert an applied patch with `undo`. Apply, rollback and undo are atomic across the whole patch set:
 
@@ -163,7 +166,7 @@ Generate a local offline rotation plan (`--all-secrets`, `--finding-id <id>`, or
 ```bash
 aadsec-agent plan-rotation --findings security-output/findings.json --all-secrets
 aadsec-agent rotation-verify --findings security-output/findings.json --source . --all-secrets \
-  --consent auto --runner-image ghcr.io/aadieng100/aadsec-runner:0.2.0
+  --consent auto --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
 ```
 
 ### Dependency upgrade verification
@@ -172,8 +175,27 @@ Verify dependency upgrades via isolated Trivy double scan (`--all-vulns`, `--fin
 
 ```bash
 aadsec-agent dependency-verify --findings security-output/findings.json --source . --all-vulns \
-  --consent auto --runner-image ghcr.io/aadieng100/aadsec-runner:0.2.0
+  --consent auto --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
 ```
+
+### Offline OpenVEX, Evidence Bundle and deps-guard (0 credit)
+
+These commands run locally without an AI call:
+
+```bash
+# Inspect dependency manifests and lockfiles offline
+aadsec-agent deps-guard --offline --json --fail-on high .
+
+# Export OpenVEX v0.2.0 from existing scan findings
+aadsec-agent --findings security-output/findings.json --source-dir . \
+  --no-report --openvex ./aadsec-report.openvex.json
+
+# Create and verify a deterministic Evidence Bundle offline
+aadsec-agent export-bundle --from security-output --out ./evidence-bundle.tar.gz
+aadsec-agent verify-bundle --json ./evidence-bundle.tar.gz
+```
+
+`export-bundle` fails closed if host-path-like text or known secret material remains after redaction; use reviewed scan/remediation inputs and keep these checks enabled.
 
 ### Self-update (1-click in Desktop or CLI)
 

@@ -5,7 +5,9 @@
       "args": [
         "mcp",
         "--workspace",
-        "${workspaceFolder}"
+        "${workspaceFolder}",
+        "--runner-image",
+        "ghcr.io/aadieng100/aadsec-runner:0.3.0"
       ]
     }
   }

@@ -14,6 +14,10 @@ It illustrates the report format:
 - an **executive view** — risk decision, counts by priority (P0–P3), top risks;
 - a **developer view** — file, evidence, business impact, and a concrete fix.
 
+## Current v0.3.0 snapshots
+
+Both reports were regenerated offline on **2026-12-06** with `ghcr.io/aadieng100/aadsec-runner:0.3.0` and the demo repository pinned at `fa975d76b0b54fcb2c78c171f26d626d8f6084fe`. The Trivy, KEV and EPSS snapshots are dated **2026-12-04**. Each report contains **101 deduplicated findings** (`126` before deduplication): **64 Trivy**, **33 Checkov**, **2 Gitleaks**, and **2 Opengrep**. These counts can change with later scanner databases.
+
 ## Anonymization
 
 The report contains **no real code, no secrets, and no local paths**:

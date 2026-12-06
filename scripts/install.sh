@@ -18,7 +18,7 @@
 #   AADSEC_NO_MODIFY_PATH  set to 1 to skip PATH updates  (default: 0)
 #   AADSEC_NO_COMPLETION   set to 1 to skip completions   (default: 0)
 #   AADSEC_SKIP_IMAGE_PULL set to 1 to skip docker pull   (default: 0)
-#   AADSEC_RUNNER_IMAGE    runner image reference         (default: ghcr.io/aadieng100/aadsec-runner:0.2.0)
+#   AADSEC_RUNNER_IMAGE    runner image reference         (default: ghcr.io/aadieng100/aadsec-runner:0.3.0)
 set -eu
 
 DEFAULT_VERSION="0.3.0"
@@ -258,7 +258,7 @@ main() {
 	NO_MODIFY_PATH="${AADSEC_NO_MODIFY_PATH:-0}"
 	NO_COMPLETION="${AADSEC_NO_COMPLETION:-0}"
 	SKIP_IMAGE_PULL="${AADSEC_SKIP_IMAGE_PULL:-0}"
-	RUNNER_IMAGE="${AADSEC_RUNNER_IMAGE:-ghcr.io/aadieng100/aadsec-runner:0.2.0}"
+	RUNNER_IMAGE="${AADSEC_RUNNER_IMAGE:-ghcr.io/aadieng100/aadsec-runner:0.3.0}"
 
 	case "${VERSION}" in
 		""|*[!0-9A-Za-z._-]*|[!0-9A-Za-z]*|*..* )

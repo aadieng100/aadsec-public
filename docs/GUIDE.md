@@ -15,14 +15,14 @@ open-source scanners, prioritizes the results, and produces a readable report.
 |---|---|---|
 | Secrets | Gitleaks | ✅ |
 | Dependencies (SCA) | Trivy (filesystem) | ✅ |
-| SAST | Opengrep (local ruleset), gosec, Bandit | ✅ |
+| SAST | Opengrep (156 clean-room local rules), gosec, Bandit | ✅ |
 | IaC (terraform, kubernetes, dockerfile, cloudformation, github_actions) | Checkov | ✅ |
 | Container image | Trivy (`--image`) | ✅ |
 
 - **Outputs:** `findings.json` (normalized, prioritized P0–P3) + `report.html`
   (executive + developer views, self-contained).
-- **Additional Desktop exports:** SARIF 2.1.0 and executive PDF.
-- **Roadmap (not yet delivered):** SBOM export from a scan and DAST/ZAP.
+- **Additional exports:** SARIF 2.1.0, OpenVEX v0.2.0 and executive PDF; the agent CLI also provides Evidence Bundles and offline `deps-guard` inspection (`0` credit).
+- **Roadmap (not yet delivered):** CycloneDX SBOM export from a scan and DAST/ZAP.
 
 > AADSec **never** promises "zero vulnerabilities" or "secure". It's an automated
 > detection + triage layer, and it **does not replace** a manual penetration test.
@@ -36,7 +36,7 @@ open-source scanners, prioritizes the results, and produces a readable report.
 - **No LLM processing** of your code without your explicit consent.
 - The runner container is **ephemeral** (`--rm`), mounts your project
   **read-only**, and **never mounts `docker.sock`**.
-- During scans, the `aadsec` CLI runs with `--pull=never` and never executes `docker pull` or `docker login` on its own (the installer `install.sh` / `install.ps1` can pull `ghcr.io/aadieng100/aadsec-runner:0.2.0` at install time unless `AADSEC_SKIP_IMAGE_PULL=1` is set).
+- During scans, the `aadsec` CLI runs with `--pull=never` and never executes `docker pull` or `docker login` on its own (the installer `install.sh` / `install.ps1` can pull `ghcr.io/aadieng100/aadsec-runner:0.3.0` at install time unless `AADSEC_SKIP_IMAGE_PULL=1` is set).
 
 ---
 
@@ -44,7 +44,7 @@ open-source scanners, prioritizes the results, and produces a readable report.
 
 - **Docker**, running (the scanners run inside a container). If Docker is not started, `aadsec doctor` and `aadsec scan` will detect it and provide the exact command to start it on your OS.
 - **git**.
-- **Platforms:** macOS (Intel, macOS 15): CLI and tests verified in 0.2.0 (full scan tested with 0.1.1). Apple Silicon (darwin_arm64, M1): CLI, native `linux/arm64` runner image, and offline demo scans tested on macOS 15 (M1) in 0.2.0 (CI install and `aadsec --version` also verified on a macOS arm64 runner, CI run 40054317431). Linux x86_64: tested under WSL2 (Ubuntu 24.04) with Docker Desktop and natively on GitHub Actions ubuntu-24.04 (CI runs 40054317431 and 40056271929). Linux arm64: CLI and runner image tested natively on GitHub Actions ubuntu-24.04-arm (CI runs 40054317431 and 40056271929). Windows 11: experimental; native folder scans passed in tests with 0.1.0 and were not repeated with 0.1.1 or 0.2.0; `--image` and output on /mnt/c under WSL are not supported.
+- **Platforms:** macOS (Intel and Apple Silicon) and Linux x86_64/arm64. Windows 11 support is experimental; `--image` scans and output on `/mnt/c` under WSL are not supported. See [Known limitations](KNOWN_LIMITATIONS.md) for the exact test coverage and constraints.
 
 ---
 
@@ -55,7 +55,7 @@ The installer checks `SHA256SUMS` in fail-closed mode before writing anything to
 
 - **macOS / Linux (`install.sh`)**: automatically configures `PATH` and loads shell completions (`bash`, `zsh`, `fish`) via `~/.aadsec/completions/` (disable with `AADSEC_NO_MODIFY_PATH=1` / `AADSEC_NO_COMPLETION=1`).
 - **Windows (`install.ps1`, experimental)**: updates `User Path` and generates PowerShell completion scripts in `%LOCALAPPDATA%\aadsec\completions\` (`aadsec.ps1` and `aadsec-agent.ps1`).
-- **Runner image**: if Docker is running during installation, the installer verifies or pulls `ghcr.io/aadieng100/aadsec-runner:0.2.0` (disable with `AADSEC_SKIP_IMAGE_PULL=1` / `-SkipImagePull`).
+- **Runner image**: the installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.3.0`, multi-architecture (`linux/amd64` + `linux/arm64`), **1.94 GB** (**-47 %** versus the previous runner). If Docker is running during installation, the installer verifies or pulls it (disable with `AADSEC_SKIP_IMAGE_PULL=1` / `-SkipImagePull`). The embedded Trivy database has `UpdatedAt` **2026-12-04** and was downloaded **2026-12-06**; KEV/EPSS snapshots are dated **2026-12-04**.
 
 **macOS / Linux**
 
@@ -91,7 +91,7 @@ aadsec-agent --version
 
 ```bash
 # If Docker was not running during install (or AADSEC_SKIP_IMAGE_PULL=1 was set), pull the runner image:
-docker pull ghcr.io/aadieng100/aadsec-runner:0.2.0
+docker pull ghcr.io/aadieng100/aadsec-runner:0.3.0
 
 # Verify everything is aligned:
 aadsec doctor        # should show "Runner status: ✅ present … (matches CLI)"
@@ -101,7 +101,7 @@ Then launch **AADSec Local** (the local Desktop UI) or scan your repo directly i
 
 ```bash
 # Option 1 — Launch AADSec Local (graphical desktop app on 127.0.0.1; OS launcher installed by install.sh, or run: aadsec-agent app --install-desktop)
-aadsec-agent app
+aadsec-agent app --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
 
 # Option 2 — Terminal CLI scan
 cd /path/to/your/repo
@@ -117,19 +117,27 @@ Output is English by default; add `--lang fr` for French (or toggle `EN | FR` in
 
 ## Evaluation & licensing
 
-- **Scanner CLI (`aadsec`), Local MCP (`aadsec-agent mcp`) & `AADSec Local`**: `aadsec scan .` and `aadsec-agent mcp` are **free and unlimited** with no account, no license key, and no payment card required. In `AADSec Local` (`aadsec-agent app`), your **first full local scan requires no account**; a free email sign-in (6-digit code, no payment card) unlocks unlimited Desktop scans, exports (JSON/CSV/Markdown/HTML, SARIF 2.1.0 and executive PDF), 1-click updates, and free local Gitleaks secret fixes (`0` credit). If a technology is not yet covered or you need license support, write to `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`).
+- **Free (`$0`) — Scanner CLI (`aadsec`), Local MCP (`aadsec-agent mcp`) & local Gitleaks fixes**: **`0` AI credit included**, unlimited local scans, exports, and free local Gitleaks secret fixes (`0` credit). `aadsec scan .` and `aadsec-agent mcp` require no account, license key, or payment card. In `AADSec Local` (`aadsec-agent app`), your **first full local scan requires no account**; a free email sign-in (6-digit code, no payment card) unlocks unlimited Desktop scans, exports (JSON/CSV/Markdown/HTML, SARIF 2.1.0, OpenVEX and executive PDF), and 1-click updates. If a technology is not yet covered or you need license support, write to `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`).
 - **AADSec Remediation Agent (`aadsec-agent`) — Prepaid Non-Expiring Credit Packs**: available at **[https://aadsec.xyz](https://aadsec.xyz)** with **no expiration**:
   - **Starter (`$15`)**: `5` credits (`30` attempts/month, individual key)
   - **Developer (`$29`)**: `12` credits (`60` attempts/month, individual key)
   - **Agency (`$49`)**: `30` credits (`120` attempts/month, **one shareable key** across multiple team workstations on a shared wallet)
   - **Key-preserving top-ups**: `+5` credits (`$9`), `+10` credits (`$16`), `+25` credits (`$35`) without changing your key.
-  - **Accounting & connectivity rule**: **Offline (`0 credit`)**: local scans, exports, and Gitleaks secrets (`0 credit — local`) run entirely offline. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back to AI models when needed (Internet required, zero code retention), before local verification inside `--network none` Docker (`0 credit` on failure or `discard`). Supports all 6 engines (`checkov`, `opengrep`, `gosec`, `bandit`, `trivy`, `gitleaks`) with `ghcr.io/aadieng100/aadsec-runner:0.2.0` as the default runner image (see [Known limitations](KNOWN_LIMITATIONS.md) for Trivy `DoubleScan` manifest scope vs. lockfile `dependency-verify` and the 26-rule published `0.2.0` image vs. the host-mounted 156-rule set and `github_actions` runner rebuild note). Activate and run verified remediation locally:
+  - **Accounting & connectivity rule**: **Offline (`0 credit`)**: local scans, exports, and Gitleaks secrets (`0 credit — local`) run entirely offline. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back to AI models when needed (Internet required, zero code retention), before local verification inside `--network none` Docker (`0 credit` on failure, `discard`, or `TESTS_REGRESSED`). It supports all 6 engines. At the reference agent revision, the agent retains an earlier built-in runner default, so the commands here pass `--runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0` explicitly. Agent/Desktop patches can include the target and up to three reviewed related files; `--test-cmd auto` can run project tests, and a regression blocks `apply` at `0` credit. See [Known limitations](KNOWN_LIMITATIONS.md) for Trivy `DoubleScan` manifest scope versus lockfile `dependency-verify`. Activate and run verified remediation locally:
   ```bash
-  aadsec-agent app                    # graphical Desktop UI (uses deferred credit accounting)
+  aadsec-agent app --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0  # graphical Desktop UI (uses deferred credit accounting)
   aadsec-agent activate               # or activate via CLI
-  aadsec-agent --findings security-output/findings.json --finding-rule <RULE_ID> --defer-result-report --runner-image ghcr.io/aadieng100/aadsec-runner:0.2.0
+  aadsec-agent --findings security-output/findings.json --finding-rule <RULE_ID> --test-cmd auto --defer-result-report --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
   aadsec-agent apply --out ./aadsec-ai-output --source .     # 1 credit
   aadsec-agent discard --out ./aadsec-ai-output              # 0 credit
+  ```
+
+  Offline reporting and dependency checks (`0` credit):
+  ```bash
+  aadsec-agent deps-guard --offline --json --fail-on high .
+  aadsec-agent --findings security-output/findings.json --source-dir . --no-report --openvex ./aadsec-report.openvex.json
+  aadsec-agent export-bundle --from security-output --out ./evidence-bundle.tar.gz
+  aadsec-agent verify-bundle --json ./evidence-bundle.tar.gz
   ```
 - **Proprietary software**: all rights reserved — see [PROPRIETARY.md](../PROPRIETARY.md) and [https://aadsec.xyz/terms](https://aadsec.xyz/terms).
 
@@ -161,7 +169,7 @@ aadsec uninstall --yes    # skip the confirmation
 
 It deletes only AADSec-owned paths — the installed `aadsec` binary, the companion `aadsec-agent` binary, the config directory, the `aadsec` and `aadsec-agent` caches, and `~/.aadsec` (including `~/.aadsec/completions/`). The `# >>> aadsec initialize >>>` block in shell configuration files remains harmless and can be removed manually if desired.
 Per-project `security-output/` folders and the Docker runner image are left
-untouched — remove those yourself (`docker rmi ghcr.io/aadieng100/aadsec-runner:0.2.0`).
+untouched — remove those yourself (`docker rmi ghcr.io/aadieng100/aadsec-runner:0.3.0`).
 
 ---
 

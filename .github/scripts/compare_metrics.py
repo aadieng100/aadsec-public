@@ -36,7 +36,7 @@ p3 = by_prio.get("P3", 0)
 
 gitleaks = by_tool.get("gitleaks", 0)
 trivy = by_tool.get("trivy", 0)
-semgrep = by_tool.get("semgrep", 0)
+opengrep = by_tool.get("opengrep", 0)
 checkov = by_tool.get("checkov", 0)
 
 # Lecture des totaux bruts par outil dans audit-metadata.json
@@ -56,31 +56,31 @@ for cov in meta_data.get("coverage", []):
             trivy_date = scope
 
 print("=== MESURES AUDIT AADSEC ===")
-print(f"Total brut: {brut} (attendu: 101)")
+print(f"Total brut: {brut} (attendu: 126)")
 if raw_tools:
-    print(f"Bruts par outil: Gitleaks {raw_tools.get('gitleaks', 0)}, Trivy {raw_tools.get('trivy', 0)}, Semgrep {raw_tools.get('semgrep', 0)}, Checkov {raw_tools.get('checkov', 0)}")
-print(f"Deduplique: {dedup} (attendu: 86)")
+    print(f"Bruts par outil: Gitleaks {raw_tools.get('gitleaks', 0)}, Trivy {raw_tools.get('trivy', 0)}, Opengrep {raw_tools.get('opengrep', 0)}, Checkov {raw_tools.get('checkov', 0)}")
+print(f"Deduplique: {dedup} (attendu: 101)")
 print(f"P0: {p0} (attendu: 2)")
-print(f"P1: {p1} (attendu: 38)")
-print(f"P2: {p2} (attendu: 38)")
+print(f"P1: {p1} (attendu: 50)")
+print(f"P2: {p2} (attendu: 41)")
 print(f"P3: {p3} (attendu: 8)")
 print(f"Gitleaks: {gitleaks} (attendu: 2)")
-print(f"Trivy: {trivy} (attendu: 52)")
-print(f"Semgrep: {semgrep} (attendu: 0)")
-print(f"Checkov: {checkov} (attendu: 32)")
+print(f"Trivy: {trivy} (attendu: 64)")
+print(f"Opengrep: {opengrep} (attendu: 2)")
+print(f"Checkov: {checkov} (attendu: 33)")
 print(f"Date base Trivy: {trivy_date}")
 print(f"SHA-256 findings.json: {findings_sha}")
 
 checks = [
-    ("Total brut", 101, brut),
-    ("Deduplique", 86, dedup),
+    ("Total brut", 126, brut),
+    ("Deduplique", 101, dedup),
     ("P0", 2, p0),
-    ("P1", 38, p1),
-    ("P2", 38, p2),
+    ("P1", 50, p1),
+    ("P2", 41, p2),
     ("P3", 8, p3),
     ("Gitleaks", 2, gitleaks),
-    ("Semgrep", 0, semgrep),
-    ("Checkov", 32, checkov),
+    ("Opengrep", 2, opengrep),
+    ("Checkov", 33, checkov),
 ]
 
 failed = False
@@ -91,13 +91,13 @@ for label, expected, actual in checks:
         failed = True
     rows.append(f"| {label} | {expected} | {actual} | {status} |")
 
-if trivy == 52:
+if trivy == 64:
     trivy_status = "CONFORME"
 else:
     trivy_status = f"ecart de base ({trivy_date})"
-rows.append(f"| Trivy | 52 | {trivy} | {trivy_status} |")
+rows.append(f"| Trivy | 64 | {trivy} | {trivy_status} |")
 rows.append(f"| Date base Trivy | - | {trivy_date} | INFO |")
-rows.append(f"| SHA-256 findings.json | 6eb66457678f33e3066a58906cf360a595c3b97b45e86f0e1974a96e0d729455 (mesure Windows) | {findings_sha} | MESURE |")
+rows.append(f"| SHA-256 findings.json | - | {findings_sha} | MESURE |")
 
 summary_lines = [
     "## AADSec Smoke Test - Synthese des resultats",
@@ -115,5 +115,5 @@ if step_summary_path:
         f.write(summary_text + "\n")
 
 if failed:
-    print("ECHEC: Un ou plusieurs controles stricts sont en ECART (hors divergence base Trivy).")
+    print("ECHEC: Un ou plusieurs controles stricts sont en ECART.")
     sys.exit(1)
