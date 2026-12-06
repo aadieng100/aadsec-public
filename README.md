@@ -115,7 +115,7 @@ Releases and checksums are published on the [**Releases**](https://github.com/aa
 
 - **macOS / Linux (`install.sh`)**: automatically updates `PATH` and loads shell autocompletion (`bash`, `zsh`, `fish`) via `~/.aadsec/completions/` (can be disabled via `AADSEC_NO_MODIFY_PATH=1` / `AADSEC_NO_COMPLETION=1`).
 - **Windows (`install.ps1`, experimental)**: automatically updates `User Path` and generates PowerShell completion scripts in `%LOCALAPPDATA%\aadsec\completions\` (`aadsec.ps1` and `aadsec-agent.ps1`).
-- **Runner image**: the installer and this v0.3.0 documentation use `ghcr.io/aadieng100/aadsec-runner:0.3.0`, a multi-architecture (`linux/amd64` + `linux/arm64`) image of **1.94 GB** (**-47 %** versus the previous runner). If Docker is running during installation, the installer verifies or pulls it (can be disabled via `AADSEC_SKIP_IMAGE_PULL=1` / `-SkipImagePull`). Embedded snapshots: Trivy `UpdatedAt` **2026-12-04** (downloaded **2026-12-06**) and KEV/EPSS **2026-12-04**. At the reference agent revision, the agent retains an earlier built-in default; pass `--runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0` explicitly to every agent/MCP command that uses the runner.
+- **Runner image**: the installer and this v0.3.0 documentation use `ghcr.io/aadieng100/aadsec-runner:0.3.0`, a multi-architecture (`linux/amd64` + `linux/arm64`) image of **1.94 GB** (**-47 %** versus the previous runner). If Docker is running during installation, the installer verifies or pulls it (can be disabled via `AADSEC_SKIP_IMAGE_PULL=1` / `-SkipImagePull`). Embedded snapshots: Trivy `UpdatedAt` **2026-12-04** (downloaded **2026-12-06**) and KEV/EPSS **2026-12-04**. Since `34cc6fb`, `aadsec-agent` uses this 0.3.0 runner as its internal default, so agent/MCP commands need no explicit runner selection.
 
 ### Prerequisites
 
@@ -172,7 +172,7 @@ aadsec doctor      # verifies the CLI and runner image are aligned
 **Graphical interface (`AADSec Local`) & CLI quickstart:**
 
 ```bash
-aadsec-agent app --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0  # launch AADSec Local (runs locally on 127.0.0.1)
+aadsec-agent app  # launch AADSec Local (runs locally on 127.0.0.1)
 aadsec-agent app --install-desktop     # install/refresh OS Desktop icon & launcher
 aadsec-agent update                    # 1-command self-update (SHA256SUMS checked, preserves license key)
 aadsec doctor                          # check Docker, Git, and the runner image
@@ -195,23 +195,19 @@ aadsec completion <bash|zsh|fish|powershell>  # generate shell completion script
 Verified remediation (`aadsec-agent`):
 
 ```bash
-aadsec-agent mcp --workspace . \
-  --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0      # local stdio MCP server (no account) for Claude Code, Cursor, Codex
+aadsec-agent mcp --workspace "$(pwd)"                # local stdio MCP server (no account) for Claude Code, Cursor, Codex
 aadsec-agent activate                                        # interactive license key activation (no echo)
-aadsec-agent doctor --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
+aadsec-agent doctor
 aadsec-agent --findings security-output/findings.json \
   --finding-rule CKV_AWS_20 \
   --test-cmd auto \
-  --defer-result-report \
-  --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0      # verified IaC remediation loop + test check (0 credit on TESTS_REGRESSED)
+  --defer-result-report                               # verified IaC remediation loop + test check (0 credit on TESTS_REGRESSED)
 aadsec-agent apply --out ./aadsec-ai-output --source .       # atomically apply a verified patch (1 credit)
 aadsec-agent discard --out ./aadsec-ai-output                # discard a proposed patch (0 credit)
 aadsec-agent undo --out ./aadsec-ai-output --source .        # revert an applied patch from backup
 aadsec-agent plan-rotation --findings security-output/findings.json --all-secrets
-aadsec-agent rotation-verify --findings security-output/findings.json --source . --all-secrets \
-  --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
-aadsec-agent dependency-verify --findings security-output/findings.json --source . --all-vulns \
-  --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
+aadsec-agent rotation-verify --findings security-output/findings.json --source . --all-secrets
+aadsec-agent dependency-verify --findings security-output/findings.json --source . --all-vulns
 aadsec-agent deps-guard --offline --json --fail-on high .     # offline dependency supply-chain inspection (0 credit)
 aadsec-agent --findings security-output/findings.json --source-dir . \
   --no-report --openvex ./aadsec-report.openvex.json          # offline OpenVEX export (0 credit)

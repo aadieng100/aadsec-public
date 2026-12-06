@@ -24,7 +24,7 @@ The installer uses `ghcr.io/aadieng100/aadsec-runner:0.3.0` by default: a multi-
 Launch the local graphical interface (`AADSec Local` on `127.0.0.1`) or run the three core CLI commands:
 
 ```bash
-aadsec-agent app --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0  # open AADSec Local (scan, export, inspect diffs, apply/discard)
+aadsec-agent app  # open AADSec Local (scan, export, inspect diffs, apply/discard)
 aadsec-agent app --install-desktop     # install/refresh OS Desktop icon & launcher (done automatically by install.sh)
 ```
 
@@ -131,12 +131,12 @@ export AADSEC_LICENSE_KEY="aadsec_live_..."
 ### Local diagnostic (offline, 0 network calls)
 
 ```bash
-aadsec-agent doctor --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
+aadsec-agent doctor
 ```
 
 ### Verified remediation loop & atomic apply / discard / undo
 
-`aadsec-agent` supports all 6 scanner engines (`checkov` including `github_actions`, `opengrep` with `156` clean-room rules, `gosec`, `bandit`, `trivy`, and `gitleaks`). The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.3.0`; at the reference agent revision, the agent retains an earlier built-in default, so pass `--runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0` explicitly to every agent/MCP command that uses the runner. **Offline (`0 credit`)**: local scans and Gitleaks secrets (`0 credit — local`) run entirely offline without network calls. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back transparently to AI models when needed (Internet connection required, zero code retention), before verifying the patch locally inside offline Docker (`--network none`). Run `aadsec scan .` (or use `aadsec-agent app`) for free beforehand to inspect coverage on your stack; if a technology is missing or you need license support, write to `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`).
+`aadsec-agent` supports all 6 scanner engines (`checkov` including `github_actions`, `opengrep` with `156` clean-room rules, `gosec`, `bandit`, `trivy`, and `gitleaks`). The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.3.0`; since `34cc6fb`, `aadsec-agent` uses this runner as its internal default, so agent/MCP commands need no explicit runner selection. **Offline (`0 credit`)**: local scans and Gitleaks secrets (`0 credit — local`) run entirely offline without network calls. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back transparently to AI models when needed (Internet connection required, zero code retention), before verifying the patch locally inside offline Docker (`--network none`). Run `aadsec scan .` (or use `aadsec-agent app`) for free beforehand to inspect coverage on your stack; if a technology is missing or you need license support, write to `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`).
 
 Specify `--finding-rule <RULE_ID>` or `--finding-id <ID>` (required). On the default gateway, `--consent` supports `step` (default) or `scoped` (`metadata` is reserved for `--provider custom`). Pass `--defer-result-report` to defer credit reporting until you explicitly run `apply` (`1 credit`) or `discard` (`0 credit`):
 
@@ -145,8 +145,7 @@ aadsec-agent --findings security-output/findings.json \
   --finding-rule CKV_AWS_20 \
   --consent step \
   --test-cmd auto \
-  --defer-result-report \
-  --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
+  --defer-result-report
 ```
 
 Automatic `--test-cmd` detection asks for one-click consent before running the detected project test command. If tests regress, the result is `TESTS_REGRESSED`: `apply` is blocked and the attempt consumes **`0` credit**. In the agent CLI/Desktop workflow, coordinated patches can cover the target and up to three related files selected during review; the separate MCP `aadsec_verify_patch` tool remains single-file.
@@ -166,7 +165,7 @@ Generate a local offline rotation plan (`--all-secrets`, `--finding-id <id>`, or
 ```bash
 aadsec-agent plan-rotation --findings security-output/findings.json --all-secrets
 aadsec-agent rotation-verify --findings security-output/findings.json --source . --all-secrets \
-  --consent auto --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
+  --consent auto
 ```
 
 ### Dependency upgrade verification
@@ -175,7 +174,7 @@ Verify dependency upgrades via isolated Trivy double scan (`--all-vulns`, `--fin
 
 ```bash
 aadsec-agent dependency-verify --findings security-output/findings.json --source . --all-vulns \
-  --consent auto --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
+  --consent auto
 ```
 
 ### Offline OpenVEX, Evidence Bundle and deps-guard (0 credit)

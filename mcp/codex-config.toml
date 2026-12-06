@@ -1,3 +1,3 @@
 [mcp_servers.aadsec]
 command = "aadsec-agent"
-args = ["mcp", "--workspace", "/path/to/your/workspace", "--runner-image", "ghcr.io/aadieng100/aadsec-runner:0.3.0"]
+args = ["mcp", "--workspace", "/path/to/your/workspace"]

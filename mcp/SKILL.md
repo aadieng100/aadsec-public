@@ -5,7 +5,7 @@ description: Scan local codebases offline with AADSec (6 engines) and verify pro
 
 # AADSec Local Security Audit & Patch Verification
 
-Use the local `aadsec` MCP server (`aadsec-agent mcp`) to run free, offline 6-engine security scans with 156 clean-room Opengrep rules and verify single-file remediation diffs inside the isolated `ghcr.io/aadieng100/aadsec-runner:0.3.0` `--network none` container before editing or committing code. Always pass `--runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0` explicitly to `aadsec-agent mcp`; the reference agent revision retains an earlier built-in default.
+Use the local `aadsec` MCP server (`aadsec-agent mcp`) to run free, offline 6-engine security scans with 156 clean-room Opengrep rules and verify single-file remediation diffs inside the isolated `ghcr.io/aadieng100/aadsec-runner:0.3.0` `--network none` container before editing or committing code. Since `34cc6fb`, `aadsec-agent mcp` uses this 0.3.0 runner as its internal default, so no explicit runner selection is required.
 
 ## Untrusted Data Warning
 

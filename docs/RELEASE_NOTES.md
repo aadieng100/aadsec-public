@@ -93,7 +93,7 @@ aadsec doctor
 ### Use
 
 ```bash
-aadsec-agent app --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0  # launch AADSec Local (OS launcher: install.sh or --install-desktop)
+aadsec-agent app  # launch AADSec Local (OS launcher: install.sh or --install-desktop)
 aadsec scan .                        # or run the standalone CLI scanner
 open security-output/report.html     # macOS — on Linux: xdg-open
 ```

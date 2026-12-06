@@ -101,7 +101,7 @@ Then launch **AADSec Local** (the local Desktop UI) or scan your repo directly i
 
 ```bash
 # Option 1 — Launch AADSec Local (graphical desktop app on 127.0.0.1; OS launcher installed by install.sh, or run: aadsec-agent app --install-desktop)
-aadsec-agent app --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
+aadsec-agent app
 
 # Option 2 — Terminal CLI scan
 cd /path/to/your/repo
@@ -123,11 +123,11 @@ Output is English by default; add `--lang fr` for French (or toggle `EN | FR` in
   - **Developer (`$29`)**: `12` credits (`60` attempts/month, individual key)
   - **Agency (`$49`)**: `30` credits (`120` attempts/month, **one shareable key** across multiple team workstations on a shared wallet)
   - **Key-preserving top-ups**: `+5` credits (`$9`), `+10` credits (`$16`), `+25` credits (`$35`) without changing your key.
-  - **Accounting & connectivity rule**: **Offline (`0 credit`)**: local scans, exports, and Gitleaks secrets (`0 credit — local`) run entirely offline. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back to AI models when needed (Internet required, zero code retention), before local verification inside `--network none` Docker (`0 credit` on failure, `discard`, or `TESTS_REGRESSED`). It supports all 6 engines. At the reference agent revision, the agent retains an earlier built-in runner default, so the commands here pass `--runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0` explicitly. Agent/Desktop patches can include the target and up to three reviewed related files; `--test-cmd auto` can run project tests, and a regression blocks `apply` at `0` credit. See [Known limitations](KNOWN_LIMITATIONS.md) for Trivy `DoubleScan` manifest scope versus lockfile `dependency-verify`. Activate and run verified remediation locally:
+  - **Accounting & connectivity rule**: **Offline (`0 credit`)**: local scans, exports, and Gitleaks secrets (`0 credit — local`) run entirely offline. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back to AI models when needed (Internet required, zero code retention), before local verification inside `--network none` Docker (`0 credit` on failure, `discard`, or `TESTS_REGRESSED`). It supports all 6 engines. Since `34cc6fb`, `aadsec-agent` uses this 0.3.0 runner as its internal default, so the commands here need no explicit runner selection. Agent/Desktop patches can include the target and up to three reviewed related files; `--test-cmd auto` can run project tests, and a regression blocks `apply` at `0` credit. See [Known limitations](KNOWN_LIMITATIONS.md) for Trivy `DoubleScan` manifest scope versus lockfile `dependency-verify`. Activate and run verified remediation locally:
   ```bash
-  aadsec-agent app --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0  # graphical Desktop UI (uses deferred credit accounting)
+  aadsec-agent app  # graphical Desktop UI (uses deferred credit accounting)
   aadsec-agent activate               # or activate via CLI
-  aadsec-agent --findings security-output/findings.json --finding-rule <RULE_ID> --test-cmd auto --defer-result-report --runner-image ghcr.io/aadieng100/aadsec-runner:0.3.0
+  aadsec-agent --findings security-output/findings.json --finding-rule <RULE_ID> --test-cmd auto --defer-result-report
   aadsec-agent apply --out ./aadsec-ai-output --source .     # 1 credit
   aadsec-agent discard --out ./aadsec-ai-output              # 0 credit
   ```
