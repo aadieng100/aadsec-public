@@ -25,7 +25,7 @@
     powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 .PARAMETER Version
-  Version to install. Default: env AADSEC_VERSION, else 0.3.0.
+  Version to install. Default: env AADSEC_VERSION, else 0.3.1.
 
 .PARAMETER BaseUrl
   Base URL (or local path / file:// URI for testing) hosting the assets.
@@ -53,7 +53,7 @@ try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 } catch {}
 
-$DefaultVersion = '0.3.0'
+$DefaultVersion = '0.3.1'
 if ([string]::IsNullOrWhiteSpace($Version))    { $Version = $DefaultVersion }
 if ($Version -notmatch '^[0-9A-Za-z][0-9A-Za-z._-]*$' -or $Version.Contains('..')) {
     throw "Invalid version '$Version'."
@@ -70,7 +70,7 @@ if (-not $PSBoundParameters.ContainsKey('NoModifyPath') -and $env:AADSEC_NO_MODI
 if (-not $PSBoundParameters.ContainsKey('NoCompletion') -and $env:AADSEC_NO_COMPLETION -eq '1')  { $NoCompletion = $true }
 if (-not $PSBoundParameters.ContainsKey('SkipImagePull') -and $env:AADSEC_SKIP_IMAGE_PULL -eq '1'){ $SkipImagePull = $true }
 
-if ([string]::IsNullOrWhiteSpace($RunnerImage)) { $RunnerImage = 'ghcr.io/aadieng100/aadsec-runner:0.3.0' }
+if ([string]::IsNullOrWhiteSpace($RunnerImage)) { $RunnerImage = 'ghcr.io/aadieng100/aadsec-runner:0.3.1' }
 if ($RunnerImage.StartsWith('-') -or $RunnerImage -notmatch '^[0-9A-Za-z._:/@-]+$') {
     throw "Invalid runner image '$RunnerImage'."
 }
