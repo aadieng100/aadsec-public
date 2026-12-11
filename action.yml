@@ -1,0 +1,151 @@
+# SPDX-License-Identifier: MIT
+# This action.yml is available under the MIT License; see mcp-server/LICENSE
+# for the license text. Downloaded AADSec binaries remain proprietary and
+# are subject to PROPRIETARY.md, not the MIT License.
+name: AADSec Local Security Scan
+description: Run an offline AADSec scan and publish local report paths
+author: Abdoul Aziz Dieng
+branding:
+  icon: shield
+  color: blue
+inputs:
+  version:
+    description: AADSec release version to download
+    required: false
+    default: "0.3.1"
+  path:
+    description: Directory to scan
+    required: false
+    default: "."
+  fail-on:
+    description: "Failure threshold: none, P0, P1, P2, or P3"
+    required: false
+    default: P0
+  sarif-out:
+    description: Optional SARIF 2.1.0 output path
+    required: false
+    default: ""
+  out-dir:
+    description: Directory for report.html and findings.json
+    required: false
+    default: security-output
+  runner-image:
+    description: Local AADSec runner image reference
+    required: false
+    default: ghcr.io/aadieng100/aadsec-runner:0.3.1
+outputs:
+  report-path:
+    description: Absolute path to the HTML report
+    value: ${{ steps.scan.outputs.report-path }}
+  findings-json:
+    description: Absolute path to normalized findings JSON
+    value: ${{ steps.scan.outputs.findings-json }}
+  sarif-path:
+    description: Absolute path to SARIF, or an empty string when disabled
+    value: ${{ steps.scan.outputs.sarif-path }}
+runs:
+  using: composite
+  steps:
+    - name: Validate inputs and download AADSec
+      shell: bash
+      env:
+        AADSEC_INPUT_VERSION: ${{ inputs.version }}
+        AADSEC_INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        AADSEC_INPUT_PATH: ${{ inputs.path }}
+        AADSEC_INPUT_SARIF_OUT: ${{ inputs.sarif-out }}
+        AADSEC_INPUT_OUT_DIR: ${{ inputs.out-dir }}
+        AADSEC_RUNNER_IMAGE: ${{ inputs.runner-image }}
+      run: |
+        set -euo pipefail
+        [[ "${AADSEC_INPUT_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+          echo "version must be a numeric x.y.z release" >&2
+          exit 2
+        }
+        case "${AADSEC_INPUT_FAIL_ON}" in
+          none|P0|P1|P2|P3) ;;
+          *) echo "fail-on must be none, P0, P1, P2, or P3" >&2; exit 2 ;;
+        esac
+        [[ "${AADSEC_RUNNER_IMAGE}" =~ ^[0-9A-Za-z][0-9A-Za-z._:/@-]*$ ]] || {
+          echo "runner-image contains unsupported characters" >&2
+          exit 2
+        }
+        [[ -n "${AADSEC_INPUT_PATH}" && -n "${AADSEC_INPUT_OUT_DIR}" ]] || {
+          echo "path and out-dir must not be empty" >&2
+          exit 2
+        }
+        for value in "${AADSEC_INPUT_PATH}" "${AADSEC_INPUT_SARIF_OUT}" "${AADSEC_INPUT_OUT_DIR}"; do
+          case "${value}" in
+            *$'\n'*|*$'\r'*) echo "paths must not contain line breaks" >&2; exit 2 ;;
+          esac
+        done
+        case "$(uname -m)" in
+          x86_64|amd64) arch=amd64 ;;
+          aarch64|arm64) arch=arm64 ;;
+          *) echo "unsupported Linux architecture: $(uname -m)" >&2; exit 2 ;;
+        esac
+        asset="aadsec_${AADSEC_INPUT_VERSION}_linux_${arch}"
+        base_url="https://github.com/aadieng100/aadsec-public/releases/download/v${AADSEC_INPUT_VERSION}"
+        tmp_dir="$(mktemp -d "${RUNNER_TEMP}/aadsec-download.XXXXXX")"
+        trap 'rm -rf -- "${tmp_dir}"' EXIT
+        curl --fail --location --silent --show-error --retry 3 \
+          --output "${tmp_dir}/SHA256SUMS" "${base_url}/SHA256SUMS"
+        curl --fail --location --silent --show-error --retry 3 \
+          --output "${tmp_dir}/${asset}" "${base_url}/${asset}"
+        checksum="$(awk -v asset="${asset}" '$2 == asset || $2 == "*" asset { print $1 }' "${tmp_dir}/SHA256SUMS")"
+        [[ "${checksum}" =~ ^[[:xdigit:]]{64}$ ]] || {
+          echo "SHA256SUMS must contain one well-formed entry for ${asset}" >&2
+          exit 1
+        }
+        printf '%s  %s\n' "${checksum}" "${asset}" > "${tmp_dir}/${asset}.sha256"
+        (
+          cd "${tmp_dir}"
+          sha256sum --strict -c "${asset}.sha256"
+        )
+        bin_dir="$(mktemp -d "${RUNNER_TEMP}/aadsec-bin.XXXXXX")"
+        install -m 0755 "${tmp_dir}/${asset}" "${bin_dir}/aadsec"
+        printf 'AADSEC_ACTION_BIN=%s\n' "${bin_dir}/aadsec" >> "${GITHUB_ENV}"
+    - name: Scan offline and expose outputs
+      id: scan
+      shell: bash
+      env:
+        AADSEC_INPUT_PATH: ${{ inputs.path }}
+        AADSEC_INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        AADSEC_INPUT_SARIF_OUT: ${{ inputs.sarif-out }}
+        AADSEC_INPUT_OUT_DIR: ${{ inputs.out-dir }}
+        AADSEC_RUNNER_IMAGE: ${{ inputs.runner-image }}
+      run: |
+        set -euo pipefail
+        scan_dir="$(realpath -e -- "${AADSEC_INPUT_PATH}")"
+        [[ -d "${scan_dir}" ]] || { echo "path must be a directory" >&2; exit 2; }
+        mkdir -p -- "${AADSEC_INPUT_OUT_DIR}"
+        out_dir="$(realpath -e -- "${AADSEC_INPUT_OUT_DIR}")"
+        report_path="${out_dir}/report.html"
+        findings_json="${out_dir}/findings.json"
+        sarif_path=""
+        scan_command=("${AADSEC_ACTION_BIN}" scan --offline --out "${out_dir}" --fail-on "${AADSEC_INPUT_FAIL_ON}")
+        if [[ -n "${AADSEC_INPUT_SARIF_OUT}" ]]; then
+          mkdir -p -- "$(dirname -- "${AADSEC_INPUT_SARIF_OUT}")"
+          sarif_path="$(realpath -m -- "${AADSEC_INPUT_SARIF_OUT}")"
+          scan_command+=(--sarif "${sarif_path}")
+        fi
+        scan_command+=("${scan_dir}")
+        set +e
+        AADSEC_RUNNER_IMAGE="${AADSEC_RUNNER_IMAGE}" "${scan_command[@]}"
+        scan_status=$?
+        set -e
+        if [[ "${scan_status}" -eq 0 ]]; then
+          [[ -s "${report_path}" && -s "${findings_json}" ]] || {
+            echo "AADSec did not create the expected report files" >&2
+            exit 1
+          }
+          if [[ -n "${sarif_path}" && ! -s "${sarif_path}" ]]; then
+            echo "AADSec did not create the requested SARIF file" >&2
+            exit 1
+          fi
+        fi
+        {
+          printf 'report-path=%s\n' "${report_path}"
+          printf 'findings-json=%s\n' "${findings_json}"
+          printf 'sarif-path=%s\n' "${sarif_path}"
+        } >> "${GITHUB_OUTPUT}"
+        exit "${scan_status}"

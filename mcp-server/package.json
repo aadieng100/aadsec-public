@@ -1,0 +1,22 @@
+{
+  "name": "@aadsec/mcp",
+  "version": "0.3.1",
+  "description": "Dependency-free stdio wrapper for the local AADSec MCP agent",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "aadsec-mcp": "./bin/aadsec-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/wrapper.test.mjs"
+  },
+  "dependencies": {}
+}

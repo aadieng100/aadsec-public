@@ -237,6 +237,8 @@ The `# >>> aadsec initialize >>>` block in shell configuration files remains har
 
 - [Quickstart guide](docs/GUIDE.md) — installation, prerequisites, and first scan
 - [Usage guide](docs/USAGE.md) — commands, flags, outputs
+- [GitHub Action](docs/github-action.md) — reusable offline CI scans
+- [MIT MCP wrapper](mcp-server/README.md) — lightweight stdio launcher; AADSec Local Desktop remains the recommended interactive path
 - [How sharing works](docs/SHARING.md) — the opt-in, manual sharing model
 - [FAQ](docs/FAQ.md) — trust, privacy, scope
 - [Known limitations](docs/KNOWN_LIMITATIONS.md) — technical constraints and platform scope
