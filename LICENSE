@@ -11,7 +11,7 @@ Evaluation and commercial access are governed by the terms published at:
 https://www.aadsec.xyz/terms
 
 Third-party open-source components orchestrated by AADSec (Gitleaks, Trivy,
-Opengrep, gosec, Bandit, Checkov) remain governed by their respective licenses.
+Opengrep, gosec, Bandit, Checkov, zizmor, govulncheck) remain governed by their respective licenses.
 See THIRD_PARTY_NOTICES.md for the full list of components, versions, and
 licenses. Their inclusion in the AADSec toolchain does not place AADSec itself
 under an open-source license.

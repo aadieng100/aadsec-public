@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 FROM node:22-alpine AS fetch
-ARG AADSEC_VERSION=0.3.1
+ARG AADSEC_VERSION=0.4.0
 ARG TARGETARCH
 RUN apk add --no-cache ca-certificates coreutils curl \
     && case "${TARGETARCH}" in amd64|arm64) ;; *) echo "TARGETARCH must be amd64 or arm64" >&2; exit 2 ;; esac \

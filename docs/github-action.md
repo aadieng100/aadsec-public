@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - {uses: aadieng100/aadsec-public@v0.3.1, with: {sarif-out: aadsec.sarif}}
+      - {uses: aadieng100/aadsec-public@v0.4.0, with: {sarif-out: aadsec.sarif}}
       - {if: "${{ always() && hashFiles('aadsec.sarif') != '' }}", uses: github/codeql-action/upload-sarif@v3, with: {sarif_file: aadsec.sarif}}
 ```
 
@@ -25,12 +25,12 @@ The SARIF upload runs after a finding-threshold failure when the file exists. On
 
 | Input | Default | Purpose |
 |---|---|---|
-| `version` | `0.3.1` | Numeric `x.y.z` release to download. |
+| `version` | `0.4.0` | Numeric `x.y.z` release to download. |
 | `path` | `.` | Existing directory to scan. |
 | `fail-on` | `P0` | `none`, `P0`, `P1`, `P2`, or `P3`; each priority includes all higher priorities. |
 | `sarif-out` | empty | Optional SARIF 2.1.0 file, for example `aadsec.sarif`. |
 | `out-dir` | `security-output` | Directory for the HTML report and findings JSON. |
-| `runner-image` | `ghcr.io/aadieng100/aadsec-runner:0.3.1` | Runner image used by the local scanner. |
+| `runner-image` | `ghcr.io/aadieng100/aadsec-runner:0.4.0` | Runner image used by the local scanner. |
 
 ## Outputs
 

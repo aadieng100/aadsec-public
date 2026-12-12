@@ -14,7 +14,7 @@ Not without your explicit consent. The local scanner (`aadsec`) never calls any 
 
 **Is this a scanner you built?**
 No — AADSec is an **orchestrator**. It runs recognized open-source tools
-(Gitleaks, Trivy, Opengrep, gosec, Bandit, Checkov), normalizes and deduplicates their output,
+(Gitleaks, Trivy, Opengrep, gosec, Bandit, Checkov, zizmor, govulncheck), normalizes and deduplicates their output,
 prioritizes real risks (P0–P3), and produces one readable report with concrete
 fixes.
 
@@ -33,12 +33,12 @@ P0–P3 prioritization, business-impact framing, concrete fixes, and an optional
 remediation follow-up.
 
 **What does it actually scan today?**
-Secrets (Gitleaks), dependencies/SCA (Trivy), SAST (Opengrep with **156 clean-room rules**, gosec, Bandit), IaC (Checkov), and
+Secrets (Gitleaks), dependencies/SCA (Trivy and govulncheck), SAST (Opengrep with **316 clean-room rules**, gosec, Bandit), IaC and CI/CD workflows (Checkov and zizmor), and
 container images (Trivy). AADSec Local provides SARIF 2.1.0, OpenVEX v0.2.0 and executive PDF
 exports; the agent CLI also provides Evidence Bundles and offline `deps-guard` inspection. DAST and CycloneDX SBOM export from a scan are on the roadmap, not delivered.
 
-**What does the v0.3.0 runner and remediation workflow include?**
-The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.3.0`, which supports `linux/amd64` and `linux/arm64`, measures **1.94 GB** (**-47 %** versus the previous runner), and embeds the 156-rule Opengrep set. Its Trivy database has `UpdatedAt` **2026-12-04** (downloaded **2026-12-06**), with KEV/EPSS snapshots dated **2026-12-04**. Agent/Desktop coordinated patches can cover the target and up to three reviewed related files. `--test-cmd auto` checks project tests; `TESTS_REGRESSED` blocks `apply` and consumes **`0` credit**. The MCP `aadsec_verify_patch` tool remains single-file. Since `34cc6fb`, `aadsec-agent` uses this 0.3.0 runner as its internal default, so agent/MCP commands need no explicit runner selection.
+**What does the v0.4.0 runner and remediation workflow include?**
+The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.4.0`, which supports `linux/amd64` and `linux/arm64`, eight open-source engines, and the 316-rule Opengrep set. Offline vulnerability and exploitability snapshots are included; online scans can refresh local caches. Agent/Desktop coordinated patches can cover the target and up to three reviewed related files. `--test-cmd auto` checks project tests; `TESTS_REGRESSED` blocks `apply` and consumes **`0` credit**. The MCP `aadsec_verify_patch` tool remains single-file. The v0.4.0 agent uses this runner as its internal default, so agent/MCP commands need no explicit runner selection.
 
 **How do evaluation and licensing work?**
 The **Free (`$0`)** tier includes **`0` AI credit**, unlimited local scans, exports, and free local Gitleaks secret fixes (`0` credit). The local scanner CLI (`aadsec scan .`) and local MCP server (`aadsec-agent mcp`) require no account, license key, or payment card. In `AADSec Local` (`aadsec-agent app`), your first full local scan runs with no account; a free email sign-in (6-digit code, no payment card) unlocks unlimited Desktop scans, exports, 1-click updates, and free local Gitleaks secret fixes (`0` credit). Run a scan on your repository before purchasing to check engine and stack coverage; if a language or framework is missing or you need license support, email `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`). For automated, container-verified remediation (`aadsec-agent`), non-expiring prepaid credit packs — **Starter (`$15`, `5` credits)**, **Developer (`$29`, `12` credits)**, and **Agency (`$49`, `30` credits on one shareable team key across multiple workstations)** — plus key-preserving top-ups (`+5` for `$9`, `+10` for `$16`, `+25` for `$35`) are available at [https://aadsec.xyz](https://aadsec.xyz) and activated locally via `aadsec-agent login` / `aadsec-agent activate` or inside `aadsec-agent app` — see the [Quickstart guide](GUIDE.md). Only a verified fix accepted and applied deducts `1` credit (`0` credit on scan, export, failure, `discard`, or `TESTS_REGRESSED`).

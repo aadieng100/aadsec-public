@@ -29,15 +29,15 @@ If no executable is available, install it from [aadsec.xyz/install](https://www.
 Build from this directory with a Docker BuildKit architecture (`linux/amd64` or `linux/arm64`):
 
 ```bash
-docker build -t aadsec-mcp:0.3.1 .
+docker build -t aadsec-mcp:0.4.0 .
 docker run --rm -i \
   -v "$PWD:/workspace:ro" \
   -v "$HOME/.aadsec:/home/node/.aadsec" \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  aadsec-mcp:0.3.1 --workspace /workspace
+  aadsec-mcp:0.4.0 --workspace /workspace
 ```
 
-The build downloads `aadsec-agent_0.3.1_linux_<arch>`, checks its matching `SHA256SUMS` entry with `sha256sum --strict -c`, and runs the wrapper as the `node` user. The agent needs access to its local runner and cache; adapt the cache mount and Docker socket permissions to the host setup.
+The build downloads `aadsec-agent_0.4.0_linux_<arch>`, checks its matching `SHA256SUMS` entry with `sha256sum --strict -c`, and runs the wrapper as the `node` user. The agent needs access to its local runner and cache; adapt the cache mount and Docker socket permissions to the host setup.
 
 ## Tests
 

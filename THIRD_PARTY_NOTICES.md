@@ -36,12 +36,18 @@ The AADSec container runner image orchestrates the following standalone security
 | **gosec** | 2.26.1 | Apache-2.0 | https://github.com/securego/gosec |
 | **Bandit** | 1.9.4 | Apache-2.0 | https://github.com/PyCQA/bandit |
 | **Checkov** | 3.3.19 | Apache-2.0 | https://github.com/bridgecrewio/checkov |
+| **zizmor** | 1.33.1 | MIT | https://github.com/zizmorcore/zizmor |
+| **govulncheck** | 1.11.0 | BSD-3-Clause | https://github.com/golang/vuln |
+
+Additional attribution notices:
+- zizmor: Copyright (c) 2024 William Woodruff <william @ yossarian.net>.
+- govulncheck: Copyright 2009 The Go Authors.
 
 ---
 
-## 3. Alpine Linux System Packages (Alpine 3.24 Runtime — 57 Packages)
+## 3. Alpine Linux System Packages (Alpine 3.24 Runtime — 60 Packages)
 
-The runner image runs on an Alpine Linux 3.24 base (`VERSION_ID=3.24.2`). The following 57 packages are installed via `apk`:
+The runner image runs on an Alpine Linux 3.24 base (`VERSION_ID=3.24.2`). The following 60 packages are installed via `apk`:
 
 <!-- BEGIN GENERATED SYSTEM PACKAGES TABLE -->
 
@@ -60,6 +66,7 @@ The runner image runs on an Alpine Linux 3.24 base (`VERSION_ID=3.24.2`). The fo
 | `ca-certificates` | 20261020-r0 | MPL-2.0 AND MIT | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/ca-certificates |
 | `ca-certificates-bundle` | 20260909-r0 | MPL-2.0 AND MIT | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/ca-certificates |
 | `gcc` | 15.2.0-r5 | GPL-2.0-or-later AND LGPL-2.1-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/gcc |
+| `gcompat` | 1.1.0-r4 | NCSA | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/gcompat |
 | `gdbm` | 1.26-r0 | GPL-3.0-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/gdbm |
 | `git` | 2.54.1-r0 | GPL-2.0-only | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/git |
 | `git-init-template` | 2.54.1-r0 | GPL-2.0-only | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/git |
@@ -84,12 +91,14 @@ The runner image runs on an Alpine Linux 3.24 base (`VERSION_ID=3.24.2`). The fo
 | `libssl3` | 3.5.8-r0 | Apache-2.0 | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/openssl |
 | `libstdc++` | 15.2.0-r5 | GPL-2.0-or-later AND LGPL-2.1-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/gcc |
 | `libunistring` | 1.4.2-r0 | GPL-2.0-or-later OR LGPL-3.0-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/libunistring |
+| `libucontext` | 1.5.1-r0 | ISC | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/libucontext |
 | `mpc1` | 1.3.1-r1 | LGPL-3.0-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/mpc1 |
 | `mpdecimal` | 4.0.1-r0 | BSD-2-Clause | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/mpdecimal |
 | `mpfr4` | 4.2.2-r0 | LGPL-3.0-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/mpfr4 |
 | `musl` | 1.2.6-r3 | MIT | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/musl |
 | `musl-dev` | 1.2.6-r3 | MIT | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/musl |
 | `musl-utils` | 1.2.6-r2 | MIT AND BSD-2-Clause AND GPL-2.0-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/musl |
+| `musl-obstack` | 1.2.3-r2 | GPL-2.0-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/musl-obstack |
 | `ncurses-terminfo-base` | 6.6_p20260516-r0 | X11 | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/ncurses |
 | `nghttp2-libs` | 1.70.0-r0 | MIT | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/nghttp2 |
 | `pcre2` | 10.49-r0 | BSD-3-Clause | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/pcre2 |
@@ -1755,6 +1764,43 @@ PROGRAMS), EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGES.
 
 		     END OF TERMS AND CONDITIONS
+```
+
+### University of Illinois/NCSA Open Source License (NCSA)
+```text
+Copyright (c) 2016-2022 Adélie Linux and its contributors.
+All rights reserved.
+
+Developed by:         Wilcox Technologies Inc., A. Wilcox,
+                      Ariadne Conill, and contributors
+                      https://www.adelielinux.org/
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal with the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject
+to the following conditions:
+
+Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimers.
+
+Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimers in
+the documentation and/or other materials provided with the distribution.
+
+Neither the names of Adélie Linux nor the names of its contributors may
+be used to endorse or promote products derived from this Software
+without specific prior written permission.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE CONTRIBUTORS OR COPYRIGHT HOLDERS BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE.
 ```
 
 ### The zlib/libpng License (Zlib)

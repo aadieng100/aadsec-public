@@ -15,8 +15,10 @@ open-source scanners, prioritizes the results, and produces a readable report.
 |---|---|---|
 | Secrets | Gitleaks | ✅ |
 | Dependencies (SCA) | Trivy (filesystem) | ✅ |
-| SAST | Opengrep (156 clean-room local rules), gosec, Bandit | ✅ |
+| SAST | Opengrep (316 clean-room local rules), gosec, Bandit | ✅ |
 | IaC (terraform, kubernetes, dockerfile, cloudformation, github_actions) | Checkov | ✅ |
+| CI/CD workflows | zizmor | ✅ |
+| Go vulnerabilities | govulncheck | ✅ |
 | Container image | Trivy (`--image`) | ✅ |
 
 - **Outputs:** `findings.json` (normalized, prioritized P0–P3) + `report.html`
@@ -36,7 +38,7 @@ open-source scanners, prioritizes the results, and produces a readable report.
 - **No LLM processing** of your code without your explicit consent.
 - The runner container is **ephemeral** (`--rm`), mounts your project
   **read-only**, and **never mounts `docker.sock`**.
-- During scans, the `aadsec` CLI runs with `--pull=never` and never executes `docker pull` or `docker login` on its own (the installer `install.sh` / `install.ps1` can pull `ghcr.io/aadieng100/aadsec-runner:0.3.0` at install time unless `AADSEC_SKIP_IMAGE_PULL=1` is set).
+- During scans, the `aadsec` CLI runs with `--pull=never` and never executes `docker pull` or `docker login` on its own (the installer `install.sh` / `install.ps1` can pull `ghcr.io/aadieng100/aadsec-runner:0.4.0` at install time unless `AADSEC_SKIP_IMAGE_PULL=1` is set).
 
 ---
 
@@ -50,12 +52,12 @@ open-source scanners, prioritizes the results, and produces a readable report.
 
 ## Download & install
 
-The current build is `v0.3.0` on the [**Releases**](https://github.com/aadieng100/aadsec-public/releases) page.
+The current build is `v0.4.0` on the [**Releases**](https://github.com/aadieng100/aadsec-public/releases) page.
 The installer checks `SHA256SUMS` in fail-closed mode before writing anything to disk and installs both **`aadsec` and `aadsec-agent`** into `~/.local/bin` (or `%LOCALAPPDATA%\aadsec` on Windows):
 
 - **macOS / Linux (`install.sh`)**: automatically configures `PATH` and loads shell completions (`bash`, `zsh`, `fish`) via `~/.aadsec/completions/` (disable with `AADSEC_NO_MODIFY_PATH=1` / `AADSEC_NO_COMPLETION=1`).
 - **Windows (`install.ps1`, experimental)**: updates `User Path` and generates PowerShell completion scripts in `%LOCALAPPDATA%\aadsec\completions\` (`aadsec.ps1` and `aadsec-agent.ps1`).
-- **Runner image**: the installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.3.0`, multi-architecture (`linux/amd64` + `linux/arm64`), **1.94 GB** (**-47 %** versus the previous runner). If Docker is running during installation, the installer verifies or pulls it (disable with `AADSEC_SKIP_IMAGE_PULL=1` / `-SkipImagePull`). The embedded Trivy database has `UpdatedAt` **2026-12-04** and was downloaded **2026-12-06**; KEV/EPSS snapshots are dated **2026-12-04**.
+- **Runner image**: the installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.4.0`, multi-architecture (`linux/amd64` + `linux/arm64`), with eight open-source engines and 316 local Opengrep rules. If Docker is running during installation, the installer verifies or pulls it (disable with `AADSEC_SKIP_IMAGE_PULL=1` / `-SkipImagePull`). Offline vulnerability and exploitability snapshots are included; online scans can refresh local caches.
 
 **macOS / Linux**
 
@@ -91,7 +93,7 @@ aadsec-agent --version
 
 ```bash
 # If Docker was not running during install (or AADSEC_SKIP_IMAGE_PULL=1 was set), pull the runner image:
-docker pull ghcr.io/aadieng100/aadsec-runner:0.3.0
+docker pull ghcr.io/aadieng100/aadsec-runner:0.4.0
 
 # Verify everything is aligned:
 aadsec doctor        # should show "Runner status: ✅ present … (matches CLI)"
@@ -123,7 +125,7 @@ Output is English by default; add `--lang fr` for French (or toggle `EN | FR` in
   - **Developer (`$29`)**: `12` credits (`60` attempts/month, individual key)
   - **Agency (`$49`)**: `30` credits (`120` attempts/month, **one shareable key** across multiple team workstations on a shared wallet)
   - **Key-preserving top-ups**: `+5` credits (`$9`), `+10` credits (`$16`), `+25` credits (`$35`) without changing your key.
-  - **Accounting & connectivity rule**: **Offline (`0 credit`)**: local scans, exports, and Gitleaks secrets (`0 credit — local`) run entirely offline. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back to AI models when needed (Internet required, zero code retention), before local verification inside `--network none` Docker (`0 credit` on failure, `discard`, or `TESTS_REGRESSED`). It supports all 6 engines. Since `34cc6fb`, `aadsec-agent` uses this 0.3.0 runner as its internal default, so the commands here need no explicit runner selection. Agent/Desktop patches can include the target and up to three reviewed related files; `--test-cmd auto` can run project tests, and a regression blocks `apply` at `0` credit. See [Known limitations](KNOWN_LIMITATIONS.md) for Trivy `DoubleScan` manifest scope versus lockfile `dependency-verify`. Activate and run verified remediation locally:
+  - **Accounting & connectivity rule**: **Offline (`0 credit`)**: local scans, exports, and Gitleaks secrets (`0 credit — local`) run entirely offline. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back to AI models when needed (Internet required, zero code retention), before local verification inside `--network none` Docker (`0 credit` on failure, `discard`, or `TESTS_REGRESSED`). It supports all 8 open-source engines. The v0.4.0 agent uses this runner as its internal default, so the commands here need no explicit runner selection. Agent/Desktop patches can include the target and up to three reviewed related files; `--test-cmd auto` can run project tests, and a regression blocks `apply` at `0` credit. See [Known limitations](KNOWN_LIMITATIONS.md) for Trivy `DoubleScan` manifest scope versus lockfile `dependency-verify`. Activate and run verified remediation locally:
   ```bash
   aadsec-agent app  # graphical Desktop UI (uses deferred credit accounting)
   aadsec-agent activate               # or activate via CLI
@@ -169,7 +171,7 @@ aadsec uninstall --yes    # skip the confirmation
 
 It deletes only AADSec-owned paths — the installed `aadsec` binary, the companion `aadsec-agent` binary, the config directory, the `aadsec` and `aadsec-agent` caches, and `~/.aadsec` (including `~/.aadsec/completions/`). The `# >>> aadsec initialize >>>` block in shell configuration files remains harmless and can be removed manually if desired.
 Per-project `security-output/` folders and the Docker runner image are left
-untouched — remove those yourself (`docker rmi ghcr.io/aadieng100/aadsec-runner:0.3.0`).
+untouched — remove those yourself (`docker rmi ghcr.io/aadieng100/aadsec-runner:0.4.0`).
 
 ---
 

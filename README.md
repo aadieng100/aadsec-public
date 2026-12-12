@@ -35,7 +35,7 @@ Teams hesitate to hand a Git repository to an external SaaS tool. AADSec is buil
 
 ### Why AADSec Exists
 
-Built by a DevSecOps engineer tired of exposing proprietary repositories to third-party clouds and triaging hundreds of duplicate alerts across six separate tools.
+Built by a DevSecOps engineer tired of exposing proprietary repositories to third-party clouds and triaging hundreds of duplicate alerts across eight separate tools.
 
 **One command (`aadsec scan`). Local offline container execution (`--network none`). Deduplicated findings and AI patches re-checked by a real re-scan (`aadsec-agent`).**
 
@@ -47,10 +47,12 @@ Built by a DevSecOps engineer tired of exposing proprietary repositories to thir
 |---|---|---|
 | Secrets | **Gitleaks** | Secret detection with strict redaction; opt-in local `--history` scan |
 | Dependencies (SCA) | **Trivy** | Filesystem dependency manifests and lockfiles, with structured upgrade plans |
-| SAST (Multi-language) | **Opengrep** | **156 clean-room local SAST rules** (LGPL-2.1) — no external rule registry |
+| SAST (Multi-language) | **Opengrep** | **316 clean-room local SAST rules** (LGPL-2.1) — no external rule registry |
 | SAST (Go) | **gosec** | Offline Go SAST adapter with strict redaction and canonical CWE deduplication |
 | SAST (Python) | **Bandit** | Offline Python SAST adapter with strict redaction and canonical CWE deduplication |
 | IaC | **Checkov** | Terraform, Kubernetes, Dockerfile, CloudFormation, and GitHub Actions (`github_actions`) |
+| CI/CD Workflows | **zizmor** | Offline GitHub Actions workflow analysis |
+| Go Vulnerabilities | **govulncheck** | Go vulnerability analysis using the local vulnerability database |
 | Container Image | **Trivy** | Local Docker images (`--image`) or `docker save` archives (`--image-tar`) |
 
 **Outputs (`findings.json` schema `0.4` & `report.html`):**
@@ -86,7 +88,7 @@ While scanners only detect issues and generic AI assistants only *claim* a patch
   - **Agency (`$49`)**: `30` non-expiring credits (`120` attempts/month, **one shareable key** across multiple team workstations on a shared wallet)
   - **Key-preserving top-ups**: `+5` credits (`$9`), `+10` credits (`$16`), `+25` credits (`$35`) — credit your active wallet directly without changing your key.
   - **Accounting rule**: **`1 credit = 1 verified, accepted, and applied fix`** (`NOT_DETECTED_AFTER_PATCH` without regression, accepted and applied via `aadsec-agent apply` or `AADSec Local`, for gateway SAST/IaC/Trivy recipes or AI fixes). Scans, exports (JSON/CSV/Markdown/HTML), failed attempts, `discard` (`aadsec-agent discard`), `TESTS_REGRESSED` (`--test-cmd`), and local Gitleaks secret fixes consume **`0 credit`**.
-  - Covers all 6 engines (`checkov` including `github_actions`, `opengrep`, `gosec`, `bandit`, `trivy`, `gitleaks`, with 54 deterministic Go recipes — 52 SAST/IaC + Gitleaks + Trivy — where local Gitleaks stays `0 credit` forever; automatic Trivy `DoubleScan` applies directly to `go.mod`, `requirements*.txt`, and `pom.xml`, while lockfile-backed ecosystems use local upgrade + `aadsec-agent dependency-verify`). At scan and re-scan time, the `aadsec` and `aadsec-agent` host binaries automatically mount the full `156` clean-room Opengrep rules read-only (`:ro`) into the container; the CLI stages its ruleset under `$HOME/.aadsec/cache`. The `0.3.0` runner embeds the same `156`-rule set and enables Checkov `github_actions`.
+  - Covers all 8 open-source engines (`checkov` including `github_actions`, `opengrep`, `gosec`, `bandit`, `trivy`, `gitleaks`, `zizmor`, `govulncheck`, with 54 deterministic Go recipes — 52 SAST/IaC + Gitleaks + Trivy — where local Gitleaks stays `0 credit` forever; automatic Trivy `DoubleScan` applies directly to `go.mod`, `requirements*.txt`, and `pom.xml`, while lockfile-backed ecosystems use local upgrade + `aadsec-agent dependency-verify`). At scan and re-scan time, the `aadsec` and `aadsec-agent` host binaries automatically mount the full `316` clean-room Opengrep rules read-only (`:ro`) into the container; the CLI stages its ruleset under `$HOME/.aadsec/cache`. The `0.4.0` runner embeds the same `316`-rule set and enables Checkov `github_actions`, `zizmor`, and `govulncheck`.
 - **Human Triage & Audit**: **on quote** (voluntary sharing of `findings.json` / `report.html`, never source code).
 
 Learn more and obtain a key at **[https://aadsec.xyz](https://aadsec.xyz)**.
@@ -111,11 +113,11 @@ In the reference demo scan (Trivy / KEV / EPSS databases dated **2026-12-04**), 
 
 ## Download & Install
 
-Releases and checksums are published on the [**Releases**](https://github.com/aadieng100/aadsec-public/releases) page (current build: `v0.3.0`). The installer checks `SHA256SUMS` in fail-closed mode before writing anything to disk and installs both **`aadsec` and `aadsec-agent`** into `~/.local/bin` (or `%LOCALAPPDATA%\aadsec` on Windows):
+Releases and checksums are published on the [**Releases**](https://github.com/aadieng100/aadsec-public/releases) page (current build: `v0.4.0`). The installer checks `SHA256SUMS` in fail-closed mode before writing anything to disk and installs both **`aadsec` and `aadsec-agent`** into `~/.local/bin` (or `%LOCALAPPDATA%\aadsec` on Windows):
 
 - **macOS / Linux (`install.sh`)**: automatically updates `PATH` and loads shell autocompletion (`bash`, `zsh`, `fish`) via `~/.aadsec/completions/` (can be disabled via `AADSEC_NO_MODIFY_PATH=1` / `AADSEC_NO_COMPLETION=1`).
 - **Windows (`install.ps1`, experimental)**: automatically updates `User Path` and generates PowerShell completion scripts in `%LOCALAPPDATA%\aadsec\completions\` (`aadsec.ps1` and `aadsec-agent.ps1`).
-- **Runner image**: the installer and this v0.3.0 documentation use `ghcr.io/aadieng100/aadsec-runner:0.3.0`, a multi-architecture (`linux/amd64` + `linux/arm64`) image of **1.94 GB** (**-47 %** versus the previous runner). If Docker is running during installation, the installer verifies or pulls it (can be disabled via `AADSEC_SKIP_IMAGE_PULL=1` / `-SkipImagePull`). Embedded snapshots: Trivy `UpdatedAt` **2026-12-04** (downloaded **2026-12-06**) and KEV/EPSS **2026-12-04**. Since `34cc6fb`, `aadsec-agent` uses this 0.3.0 runner as its internal default, so agent/MCP commands need no explicit runner selection.
+- **Runner image**: the installer and this v0.4.0 documentation use `ghcr.io/aadieng100/aadsec-runner:0.4.0`, a multi-architecture (`linux/amd64` + `linux/arm64`) image with eight open-source engines and 316 local Opengrep rules. If Docker is running during installation, the installer verifies or pulls it (can be disabled via `AADSEC_SKIP_IMAGE_PULL=1` / `-SkipImagePull`). Offline vulnerability and exploitability snapshots are included; online scans can refresh their local caches. Agent and MCP commands use this 0.4.0 runner by default, so no explicit runner selection is needed.
 
 ### Prerequisites
 
@@ -156,12 +158,12 @@ aadsec --version
 aadsec-agent --version
 ```
 
-For manual installation, the [Releases](https://github.com/aadieng100/aadsec-public/releases) page provides the raw binaries, archives, and `SHA256SUMS` (covering the 24 distribution binaries and archives: 12 for `aadsec` and 12 for `aadsec-agent`; it does not cover `install.sh` or `install.ps1`).
+For manual installation, the [Releases](https://github.com/aadieng100/aadsec-public/releases) page provides the raw binaries, archives, install scripts, and `SHA256SUMS` (covering 26 assets: 24 distribution binaries and archives, 12 for `aadsec` and 12 for `aadsec-agent`, plus `install.sh` and `install.ps1`).
 
 **Pull the scanner runner image (if Docker was not running during install or `AADSEC_SKIP_IMAGE_PULL=1` was set):**
 
 ```bash
-docker pull ghcr.io/aadieng100/aadsec-runner:0.3.0
+docker pull ghcr.io/aadieng100/aadsec-runner:0.4.0
 aadsec doctor      # verifies the CLI and runner image are aligned
 ```
 
@@ -229,7 +231,7 @@ aadsec uninstall          # lists what will be deleted, then asks to confirm
 aadsec uninstall --yes    # skip confirmation
 ```
 
-The `# >>> aadsec initialize >>>` block in shell configuration files remains harmless and can be removed manually if desired. Per-project scan outputs (`security-output/`) and the Docker runner image (`docker rmi ghcr.io/aadieng100/aadsec-runner:0.3.0`) are left untouched.
+The `# >>> aadsec initialize >>>` block in shell configuration files remains harmless and can be removed manually if desired. Per-project scan outputs (`security-output/`) and the Docker runner image (`docker rmi ghcr.io/aadieng100/aadsec-runner:0.4.0`) are left untouched.
 
 ---
 
@@ -238,6 +240,7 @@ The `# >>> aadsec initialize >>>` block in shell configuration files remains har
 - [Quickstart guide](docs/GUIDE.md) — installation, prerequisites, and first scan
 - [Usage guide](docs/USAGE.md) — commands, flags, outputs
 - [GitHub Action](docs/github-action.md) — reusable offline CI scans
+- [15-repository OSS benchmark](https://www.aadsec.xyz/benchmark) — methodology, engine coverage, timings, and findings
 - [MIT MCP wrapper](mcp-server/README.md) — lightweight stdio launcher; AADSec Local Desktop remains the recommended interactive path
 - [How sharing works](docs/SHARING.md) — the opt-in, manual sharing model
 - [FAQ](docs/FAQ.md) — trust, privacy, scope
@@ -266,4 +269,4 @@ The `# >>> aadsec initialize >>>` block in shell configuration files remains har
 © 2026 Abdoul Aziz Dieng, exploitant l'entreprise individuelle DIENG TECH ET SERVICES.
 No right to use, copy, modify, distribute, sublicense, resell, or create derivative works from AADSec is granted except with prior written permission from the owner. Evaluation and commercial terms are published at [https://aadsec.xyz/terms](https://aadsec.xyz/terms).
 
-AADSec orchestrates third-party open-source scanners (Gitleaks under MIT, Trivy under Apache-2.0, Opengrep under LGPL-2.1, Checkov under Apache-2.0, gosec under Apache-2.0, Bandit under Apache-2.0); those tools remain under their own respective licenses — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). That does **not** make AADSec open source. Full statement: [PROPRIETARY.md](PROPRIETARY.md).
+AADSec orchestrates third-party open-source scanners (Gitleaks, Trivy, Opengrep, Checkov, gosec, Bandit, zizmor, and govulncheck); those tools remain under their own respective licenses — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). That does **not** make AADSec open source. Full statement: [PROPRIETARY.md](PROPRIETARY.md).

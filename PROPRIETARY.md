@@ -14,7 +14,7 @@ published at https://aadsec.xyz/terms.
 ## Third-party components
 
 AADSec orchestrates recognized third-party open-source scanners (Gitleaks,
-Trivy, Opengrep, gosec, Bandit, Checkov). Each of those tools is distributed under its own
+Trivy, Opengrep, gosec, Bandit, Checkov, zizmor, govulncheck). Each of those tools is distributed under its own
 licence and remains the property of its respective authors — see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the tools, versions, and
 licences (also bundled inside the runner image at

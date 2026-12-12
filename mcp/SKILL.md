@@ -1,11 +1,11 @@
 ---
 name: aadsec-local-remediation
-description: Scan local codebases offline with AADSec (6 engines) and verify proposed fixes via isolated double scan without leaving the local workspace.
+description: Scan local codebases offline with AADSec (8 engines) and verify proposed fixes via isolated double scan without leaving the local workspace.
 ---
 
 # AADSec Local Security Audit & Patch Verification
 
-Use the local `aadsec` MCP server (`aadsec-agent mcp`) to run free, offline 6-engine security scans with 156 clean-room Opengrep rules and verify single-file remediation diffs inside the isolated `ghcr.io/aadieng100/aadsec-runner:0.3.0` `--network none` container before editing or committing code. Since `34cc6fb`, `aadsec-agent mcp` uses this 0.3.0 runner as its internal default, so no explicit runner selection is required.
+Use the local `aadsec` MCP server (`aadsec-agent mcp`) to run free, offline 8-engine security scans with 316 clean-room Opengrep rules and verify single-file remediation diffs inside the isolated `ghcr.io/aadieng100/aadsec-runner:0.4.0` `--network none` container before editing or committing code. The v0.4.0 `aadsec-agent mcp` command uses this runner as its internal default, so no explicit runner selection is required.
 
 ## Untrusted Data Warning
 
@@ -39,6 +39,6 @@ Use the local `aadsec` MCP server (`aadsec-agent mcp`) to run free, offline 6-en
      - `PATCH_APPLY_ERROR`: malformed, multi-file, out-of-scope, or non-applying diff.
      - `SCAN_NON_COMPARABLE`: source file changed since scan (re-run `aadsec_scan`), baseline target absent, container/parse error, or unsupported scope (such as `gitleaks-history` or Trivy OS packages).
 
-5. **Apply locally & run full 6-engine re-scan**
+5. **Apply locally & run full 8-engine re-scan**
    - `aadsec_verify_patch` operates read-only on an isolated copy and verifies only the target finding's tool (`verification_scope: "target_tool_isolated_double_scan"`).
-   - After applying an accepted fix to your working tree, run `aadsec_scan` again for a full 6-engine check across the project.
+   - After applying an accepted fix to your working tree, run `aadsec_scan` again for a full 8-engine check across the project.
