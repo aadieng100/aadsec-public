@@ -23,15 +23,15 @@ flowchart TD
     C -->|FAIL| E["Rejected / Rolled Back (0 credit)"]
 ```
 
-Real example from our offline benchmark (`js-dvna`, Express session cookie):
+Real example in **AADSec Local** (Desktop app — open a folder and click **Scan project**; CLI `aadsec scan .` also available), shown on `js-dvna` (intentionally vulnerable demo app):
 
 ```text
-$ aadsec scan ./js-dvna
+Detected finding (offline scan):
 [P1] opengrep  aadsec.js-express-cookie-cleartext-transport  server.js:23
      Express session cookie sent without secure: true
 ```
 
-Candidate patch evaluated on an isolated copy (your workspace stays untouched):
+Click **Fix** to generate and verify a candidate patch on an isolated copy (your workspace stays untouched):
 
 ```diff
 --- a/server.js
@@ -45,7 +45,7 @@ Candidate patch evaluated on an isolated copy (your workspace stays untouched):
  }))
 ```
 
-Verification result before you decide to click **Apply** (or run `aadsec-agent apply`):
+Verification result shown in the Desktop review view before you click **Apply** (with 1-click **Undo**):
 
 ```text
 Diff guards : PASS (no suppression comments, no widened empty catch, no config/CI edits)
