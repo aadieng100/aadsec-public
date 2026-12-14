@@ -16,11 +16,11 @@ Paired with the **AADSec Verified Remediation Agent** (`aadsec-agent`), every AI
 ## One Finding: From Scan to Checked Fix
 
 ```mermaid
-flowchart LR
-    A["1. Offline Scan<br/>(--network none, :ro)"] --> B["2. Candidate Patch<br/>(isolated copy)"]
-    B --> C["3. Verify Gates<br/>(diff guards + re-scan + tests)"]
-    C -->|PASS| D["4. Review & Apply<br/>(1-click Undo)"]
-    C -->|FAIL| E["Rejected / Rolled Back<br/>(0 credit)"]
+flowchart TD
+    A["1. Offline Scan (--network none, :ro)"] --> B["2. Candidate Patch (isolated copy)"]
+    B --> C{"3. Verify Gates<br/>diff guards + offline re-scan + tests"}
+    C -->|PASS| D["4. Human Review & Apply (1-click Undo)"]
+    C -->|FAIL| E["Rejected / Rolled Back (0 credit)"]
 ```
 
 Real example from our offline benchmark (`js-dvna`, Express session cookie):
