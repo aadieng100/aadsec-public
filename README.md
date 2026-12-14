@@ -13,6 +13,51 @@ Paired with the **AADSec Verified Remediation Agent** (`aadsec-agent`), every AI
 
 ---
 
+## One Finding: From Scan to Checked Fix
+
+```mermaid
+flowchart LR
+    A["1. Offline Scan<br/>(--network none, :ro)"] --> B["2. Candidate Patch<br/>(isolated copy)"]
+    B --> C["3. Verify Gates<br/>(diff guards + re-scan + tests)"]
+    C -->|PASS| D["4. Review & Apply<br/>(1-click Undo)"]
+    C -->|FAIL| E["Rejected / Rolled Back<br/>(0 credit)"]
+```
+
+Real example from our offline benchmark (`js-dvna`, Express session cookie):
+
+```text
+$ aadsec scan ./js-dvna
+[P1] opengrep  aadsec.js-express-cookie-cleartext-transport  server.js:23
+     Express session cookie sent without secure: true
+```
+
+Candidate patch evaluated on an isolated copy (your workspace stays untouched):
+
+```diff
+--- a/server.js
++++ b/server.js
+@@ -23,5 +23,5 @@ app.use(session({
+   secret: 'keyboard cat',
+   resave: true,
+   saveUninitialized: true,
+-  cookie: { secure: false }
++  cookie: { secure: true }
+ }))
+```
+
+Verification result before you decide to click **Apply** (or run `aadsec-agent apply`):
+
+```text
+Diff guards : PASS (no suppression comments, no widened empty catch, no config/CI edits)
+Re-scan     : NOT_DETECTED_AFTER_PATCH (same offline container, 0 new findings)
+Check       : PASS (node --check; local deterministic recipe: < 1s, 0 credit)
+Action      : Ready for human review -> Apply (atomic backup) or 1-click Undo
+```
+
+> Full offline benchmark across 15 open-source repositories (0 crashes): [www.aadsec.xyz/benchmark](https://www.aadsec.xyz/benchmark)
+
+---
+
 ## What AADSec Is Not
 
 An automated audit **complements** a human security assessment — it does not replace one. AADSec never claims:
