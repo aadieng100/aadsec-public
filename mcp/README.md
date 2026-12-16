@@ -1,5 +1,7 @@
 # AADSec Local MCP Server (`aadsec-agent mcp`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-aadieng100-aadsec-public-4f49854a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-aadieng100-aadsec-public-4f49854a)
+
 > **In plain English (30 seconds)**: Your coding assistant (**Claude Code**, **Cursor**, or **Codex**) writes code and proposes fixes. AADSec runs locally on your machine to scan for vulnerabilities and verify that each fix actually removes the issue without cheating (no `#nosec` shortcuts, no deleted code) — with zero cloud upload, no account, and no credit card.
 
 Run free, unlimited, offline 8-engine security scans (`checkov`, `opengrep` with **316 clean-room rules**, `gosec`, `bandit`, `trivy`, `gitleaks`, `zizmor`, `govulncheck`) and isolated patch verification directly from **Claude Code**, **Cursor**, or **Codex** over stdio MCP (JSON-RPC 2.0) — with no account, no license key, and no network calls. The **Free (`$0`)** tier includes **`0` AI credit**, unlimited local scans, exports, and local Gitleaks secret fixes.
