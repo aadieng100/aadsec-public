@@ -15,7 +15,7 @@
 
   Configurable via $env:AADSEC_VERSION, $env:AADSEC_BASE_URL,
   $env:AADSEC_INSTALL_DIR, $env:AADSEC_SKIP_AGENT, $env:AADSEC_REQUIRE_AGENT,
-  $env:AADSEC_NO_MODIFY_PATH, $env:AADSEC_NO_COMPLETION,
+  $env:AADSEC_NO_MODIFY_PATH, $env:AADSEC_NO_COMPLETION, $env:AADSEC_NO_SHORTCUT,
   $env:AADSEC_SKIP_IMAGE_PULL, and $env:AADSEC_RUNNER_IMAGE.
 
   Or download, inspect, and run locally:
@@ -42,6 +42,7 @@ param(
     [switch]$RequireAgent,
     [switch]$NoModifyPath,
     [switch]$NoCompletion,
+    [switch]$NoShortcut,
     [switch]$SkipImagePull,
     [string]$RunnerImage = $env:AADSEC_RUNNER_IMAGE
 )
@@ -50,8 +51,9 @@ $ErrorActionPreference = 'Stop'
 
 # Enable TLS 1.2 for Windows PowerShell 5.1
 try {
-    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-} catch {}
+    try {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    } catch {}
 
 $DefaultVersion = '0.4.0'
 if ([string]::IsNullOrWhiteSpace($Version))    { $Version = $DefaultVersion }
@@ -68,6 +70,7 @@ if (-not $PSBoundParameters.ContainsKey('SkipAgent') -and $env:AADSEC_SKIP_AGENT
 if (-not $PSBoundParameters.ContainsKey('RequireAgent') -and $env:AADSEC_REQUIRE_AGENT -eq '1')   { $RequireAgent = $true }
 if (-not $PSBoundParameters.ContainsKey('NoModifyPath') -and $env:AADSEC_NO_MODIFY_PATH -eq '1')  { $NoModifyPath = $true }
 if (-not $PSBoundParameters.ContainsKey('NoCompletion') -and $env:AADSEC_NO_COMPLETION -eq '1')  { $NoCompletion = $true }
+if (-not $PSBoundParameters.ContainsKey('NoShortcut') -and $env:AADSEC_NO_SHORTCUT -eq '1')    { $NoShortcut = $true }
 if (-not $PSBoundParameters.ContainsKey('SkipImagePull') -and $env:AADSEC_SKIP_IMAGE_PULL -eq '1'){ $SkipImagePull = $true }
 
 if ([string]::IsNullOrWhiteSpace($RunnerImage)) { $RunnerImage = 'ghcr.io/aadieng100/aadsec-runner:0.4.0' }
@@ -174,37 +177,107 @@ function Install-BinaryAtomic {
     return $dest
 }
 
+function Assert-SafeDirectoryPath {
+    param([string]$Path)
+    if ([string]::IsNullOrWhiteSpace($Path)) {
+        throw "Directory path is empty."
+    }
+    $fullPath = [System.IO.Path]::GetFullPath($Path)
+    $current = $fullPath
+    while (-not [string]::IsNullOrEmpty($current)) {
+        $item = Get-Item -LiteralPath $current -Force -ErrorAction SilentlyContinue
+        if ($null -ne $item) {
+            if (($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+                throw "Path '$current' is a reparse point - refusing to write."
+            }
+            if (-not $item.PSIsContainer) {
+                throw "Path '$current' is not a directory - refusing to write."
+            }
+        }
+        $parent = Split-Path -LiteralPath $current -Parent
+        if ([string]::IsNullOrEmpty($parent) -or $parent -eq $current) { break }
+        $current = $parent
+    }
+    return $fullPath
+}
+
+function Assert-InstalledBinary {
+    param(
+        [string]$BinaryPath,
+        [string]$ExpectedChecksum,
+        [string]$Version
+    )
+    $failure = $null
+    $item = Get-Item -LiteralPath $BinaryPath -Force -ErrorAction SilentlyContinue
+    if ($null -eq $item -or -not (Test-Path -LiteralPath $BinaryPath -PathType Leaf)) {
+        $failure = "the installed file is missing or is not a regular file"
+    } elseif (($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+        $failure = "the installed file is a reparse point"
+    } elseif ($item.Length -le 0) {
+        $failure = "the installed file is empty"
+    } else {
+        $actualHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $BinaryPath).Hash
+        if ($actualHash.ToLowerInvariant() -cne $ExpectedChecksum) {
+            $failure = "the installed file checksum differs from SHA256SUMS"
+        }
+    }
+    if ($null -eq $failure) {
+        $savedEap = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        $versionExit = 1
+        $versionOutput = @()
+        $versionLaunched = $false
+        $global:LASTEXITCODE = 1
+        try {
+            $versionOutput = @(& $BinaryPath --version 2>&1)
+            $versionLaunched = $?
+            $versionExit = $LASTEXITCODE
+        } catch {
+            $failure = "the installed file could not be launched: $($_.Exception.Message)"
+        } finally {
+            $ErrorActionPreference = $savedEap
+        }
+        $versionText = ($versionOutput | Out-String)
+        if ($null -eq $failure -and (-not $versionLaunched -or $versionExit -ne 0 -or [string]::IsNullOrWhiteSpace($versionText) -or -not $versionText.Contains($Version))) {
+            $failure = "the --version check failed (exit $versionExit, output: $($versionText.Trim()))"
+        }
+    }
+    if ($null -ne $failure) {
+        throw "Post-installation check failed for '$BinaryPath': $failure. An antivirus or SmartScreen may have intercepted the file. Add an exclusion for '$InstallDir', then run install.ps1 again. User Path and shortcuts were not changed."
+    }
+    Write-Host "OK  Post-installation check passed for $BinaryPath"
+}
+
 function Write-CompletionAtomic {
     param(
         [string]$BinaryPath,
         [string]$CompDir,
         [string]$FileName
     )
-    $compDirItem = Get-Item -LiteralPath $CompDir -Force -ErrorAction SilentlyContinue
-    if ($null -ne $compDirItem -and (($compDirItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0)) {
-        Write-Warning "Refusing to write completions into reparse point '$CompDir'."
-        return
-    }
+    $null = Assert-SafeDirectoryPath -Path $CompDir
     $dest = Join-Path $CompDir $FileName
     if (Test-Path -LiteralPath $dest) {
         if (Test-Path -LiteralPath $dest -PathType Container) {
-            Write-Warning "Refusing to overwrite directory '$dest' for shell completion."
-            return
+            throw "Refusing to overwrite directory '$dest' for shell completion."
         }
         if (((Get-Item -LiteralPath $dest -Force).Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
-            Write-Warning "Refusing to overwrite reparse point '$dest' for shell completion."
-            return
+            throw "Refusing to overwrite reparse point '$dest' for shell completion."
         }
     }
     $savedEap = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        $rawOut = & $BinaryPath completion powershell 2>$null
+        $compExit = 1
+        $rawOut = @()
+        $compLaunched = $false
+        $global:LASTEXITCODE = 1
+        $rawOut = @(& $BinaryPath completion powershell 2>$null)
+        $compLaunched = $?
         $compExit = $LASTEXITCODE
     } finally {
         $ErrorActionPreference = $savedEap
     }
-    if ($compExit -ne 0) {
+    if (-not $compLaunched -or $compExit -ne 0) {
         return
     }
     $text = ($rawOut | Out-String)
@@ -222,9 +295,75 @@ function Write-CompletionAtomic {
     }
 }
 
-$tmp = Join-Path $env:TEMP ("aadsec-install-" + [System.Guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Path $tmp -Force | Out-Null
-try {
+function New-AadsecShortcut {
+    param(
+        [string]$TargetPath,
+        [string]$InstallDirectory
+    )
+    $programsDir = [Environment]::GetFolderPath('Programs')
+    if ([string]::IsNullOrWhiteSpace($programsDir)) {
+        $programsDir = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'
+    }
+    $desktopDir = [Environment]::GetFolderPath('Desktop')
+    $shortcutPaths = @(
+        (Join-Path $programsDir 'AADSec.lnk')
+    )
+    if (-not [string]::IsNullOrWhiteSpace($desktopDir)) {
+        $shortcutPaths += (Join-Path $desktopDir 'AADSec.lnk')
+    }
+    $workingDirectory = $env:USERPROFILE
+    if ([string]::IsNullOrWhiteSpace($workingDirectory)) { $workingDirectory = $InstallDirectory }
+    foreach ($shortcutPath in $shortcutPaths) {
+        if ([string]::IsNullOrWhiteSpace($shortcutPath)) {
+            Write-Warning 'A shortcut folder is unavailable; skipping its shortcut.'
+            continue
+        }
+        $parent = Split-Path -LiteralPath $shortcutPath -Parent
+        $null = Assert-SafeDirectoryPath -Path $parent
+        if (Test-Path -LiteralPath $shortcutPath) {
+            $existing = Get-Item -LiteralPath $shortcutPath -Force
+            if ($existing.PSIsContainer -or (($existing.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0)) {
+                throw "Shortcut path '$shortcutPath' is a directory or reparse point - refusing to overwrite."
+            }
+        }
+    }
+    $shell = $null
+    $shortcut = $null
+    $created = 0
+    try {
+        $shell = New-Object -ComObject WScript.Shell
+        foreach ($shortcutPath in $shortcutPaths) {
+            if ([string]::IsNullOrWhiteSpace($shortcutPath)) { continue }
+            $shortcut = $shell.CreateShortcut($shortcutPath)
+            $shortcut.TargetPath = $TargetPath
+            $shortcut.Arguments = 'app'
+            $shortcut.WorkingDirectory = $workingDirectory
+            $shortcut.Description = 'AADSec Desktop - Local Security Scanner and Patch Studio'
+            $shortcut.IconLocation = "$TargetPath,0"
+            $shortcut.WindowStyle = 7
+            $shortcut.Save()
+            if ($null -ne $shortcut) {
+                [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($shortcut)
+                $shortcut = $null
+            }
+            $created++
+            Write-Host "OK  Created shortcut $shortcutPath"
+        }
+    } catch {
+        Write-Warning "Could not create Desktop shortcuts because Windows COM is unavailable or rejected the request: $($_.Exception.Message)"
+    } finally {
+        if ($null -ne $shortcut) {
+            [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($shortcut)
+        }
+        if ($null -ne $shell) {
+            [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($shell)
+        }
+    }
+    return ($created -gt 0)
+}
+
+    $tmp = Join-Path $env:TEMP ("aadsec-install-" + [System.Guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $tmp -Force | Out-Null
     Write-Host "-> Downloading SHA256SUMS..."
     $sumsPath = Join-Path $tmp 'SHA256SUMS'
     Get-Asset -Name 'SHA256SUMS' -Dest $sumsPath
@@ -271,23 +410,45 @@ try {
         }
     }
 
+    $InstallDir = Assert-SafeDirectoryPath -Path $InstallDir
     New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
     $destCli = Install-BinaryAtomic -SourcePath $cliTmpPath -TargetDir $InstallDir -TargetName 'aadsec.exe'
     Write-Host "OK  Installed aadsec to $destCli"
+    Assert-InstalledBinary -BinaryPath $destCli -ExpectedChecksum $expectedCli -Version $Version
 
     $destAgent = $null
     if ($installAgent) {
         $destAgent = Install-BinaryAtomic -SourcePath $agentTmpPath -TargetDir $InstallDir -TargetName 'aadsec-agent.exe'
         Write-Host "OK  Installed aadsec-agent to $destAgent"
+        Assert-InstalledBinary -BinaryPath $destAgent -ExpectedChecksum $expectedAgent -Version $Version
     }
 
     if (-not $NoCompletion) {
         $compDir = Join-Path $InstallDir 'completions'
+        $null = Assert-SafeDirectoryPath -Path $compDir
         New-Item -ItemType Directory -Path $compDir -Force | Out-Null
         Write-CompletionAtomic -BinaryPath $destCli -CompDir $compDir -FileName 'aadsec.ps1'
+        Assert-InstalledBinary -BinaryPath $destCli -ExpectedChecksum $expectedCli -Version $Version
         if ($installAgent -and $null -ne $destAgent) {
             Write-CompletionAtomic -BinaryPath $destAgent -CompDir $compDir -FileName 'aadsec-agent.ps1'
+            Assert-InstalledBinary -BinaryPath $destAgent -ExpectedChecksum $expectedAgent -Version $Version
         }
+    }
+
+    if ($NoCompletion) {
+        Assert-InstalledBinary -BinaryPath $destCli -ExpectedChecksum $expectedCli -Version $Version
+        if ($installAgent -and $null -ne $destAgent) {
+            Assert-InstalledBinary -BinaryPath $destAgent -ExpectedChecksum $expectedAgent -Version $Version
+        }
+    }
+    Assert-InstalledBinary -BinaryPath $destCli -ExpectedChecksum $expectedCli -Version $Version
+    if ($installAgent -and $null -ne $destAgent) {
+        Assert-InstalledBinary -BinaryPath $destAgent -ExpectedChecksum $expectedAgent -Version $Version
+    }
+
+    $shortcutCreated = $false
+    if ($installAgent -and -not $NoShortcut -and $null -ne $destAgent) {
+        $shortcutCreated = New-AadsecShortcut -TargetPath $destAgent -InstallDirectory $InstallDir
     }
 
     if (-not $NoModifyPath) {
@@ -338,18 +499,26 @@ try {
             $savedEap = $ErrorActionPreference
             $ErrorActionPreference = 'Continue'
             try {
+                $global:LASTEXITCODE = 1
                 & docker info *> $null
+                $infoLaunched = $?
                 $infoExit = $LASTEXITCODE
-                if ($infoExit -ne 0) {
+                if (-not $infoLaunched -or $infoExit -ne 0) {
                     Write-Host "Note: Docker daemon is not running or not accessible. Start Docker, then run: docker pull $RunnerImage"
                 } else {
+                    $global:LASTEXITCODE = 1
                     & docker image inspect $RunnerImage *> $null
-                    if ($LASTEXITCODE -eq 0) {
+                    $inspectLaunched = $?
+                    $inspectExit = $LASTEXITCODE
+                    if ($inspectLaunched -and $inspectExit -eq 0) {
                         Write-Host "OK  Runner image $RunnerImage is already available locally"
                     } else {
                         Write-Host "-> Pulling runner image $RunnerImage..."
+                        $global:LASTEXITCODE = 1
                         & docker pull $RunnerImage
-                        if ($LASTEXITCODE -eq 0) {
+                        $pullLaunched = $?
+                        $pullExit = $LASTEXITCODE
+                        if ($pullLaunched -and $pullExit -eq 0) {
                             Write-Host "OK  Pulled runner image $RunnerImage"
                         } else {
                             Write-Warning "Could not pull $RunnerImage (offline or registry unreachable). Pull it later with: docker pull $RunnerImage"
@@ -364,8 +533,24 @@ try {
 
     Write-Host ""
     Write-Host "Done. Verify with: aadsec --version (expected: $Version)"
+    if ($installAgent) {
+        if ($shortcutCreated) {
+            Write-Host "Desktop: use the AADSec Start Menu/Desktop shortcut, or run: aadsec-agent app"
+        } else {
+            Write-Host "Desktop: run: aadsec-agent app"
+        }
+    }
+} catch {
+    [Environment]::ExitCode = 1
+    Write-Error -Message "Installation failed: $($_.Exception.Message)" -ErrorAction Continue
+    if ($MyInvocation.MyCommand.CommandType -eq 'ExternalScript') { exit 1 }
+    throw
 } finally {
-    if (Test-Path -LiteralPath $tmp) {
-        Remove-Item -Recurse -Force -LiteralPath $tmp
+    if (-not [string]::IsNullOrWhiteSpace($tmp) -and (Test-Path -LiteralPath $tmp)) {
+        try {
+            Remove-Item -Recurse -Force -LiteralPath $tmp -ErrorAction Stop
+        } catch {
+            Write-Warning "Could not remove temporary directory '$tmp': $($_.Exception.Message)"
+        }
     }
 }
