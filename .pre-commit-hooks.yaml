@@ -1,0 +1,8 @@
+- id: aadsec-scan
+  name: AADSec offline security scan
+  description: Scan the repository offline and stop on P0 or P1 findings.
+  language: system
+  entry: >-
+    bash -c 'aadsec scan --offline . && python3 -c "import json,sys; data=json.load(open(\"security-output/findings.json\")); count=sum(f.get(\"priority\") in (\"P0\",\"P1\") for f in data.get(\"findings\",[])); print(f\"P0/P1 findings: {count}\"); sys.exit(count > 0)"'
+  pass_filenames: false
+  always_run: true

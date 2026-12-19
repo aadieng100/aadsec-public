@@ -19,7 +19,7 @@ Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).
    curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh | sh
    aadsec-agent --version
    ```
-   *(Or see [Download & Install](../README.md#download--install) for Windows / checksum verification.)*
+   *(Or see [Download & Install](../docs/GUIDE.md#download--install) for Windows / checksum verification.)*
 
 2. **Add the MCP server to your coding agent** (`--workspace` is mandatory, must be an absolute path, and never falls back implicitly to the current directory; sensitive roots such as `/`, `/etc`, `$HOME`, `~/.ssh`, `~/.aws`, `~/.gnupg`, and `~/.config/aadsec` are refused):
    - **CLI quick test** (inside a non-sensitive project directory):

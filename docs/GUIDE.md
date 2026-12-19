@@ -15,11 +15,13 @@ open-source scanners, prioritizes the results, and produces a readable report.
 |---|---|---|
 | Secrets | Gitleaks | ✅ |
 | Dependencies (SCA) | Trivy (filesystem) | ✅ |
-| SAST | Opengrep (316 clean-room local rules), gosec, Bandit | ✅ |
+| SAST | Opengrep (329 clean-room local rules in the current source tree), gosec, Bandit | ✅ |
 | IaC (terraform, kubernetes, dockerfile, cloudformation, github_actions) | Checkov | ✅ |
 | CI/CD workflows | zizmor | ✅ |
 | Go vulnerabilities | govulncheck | ✅ |
 | Container image | Trivy (`--image`) | ✅ |
+
+The current source tree adds 8 AI/MCP rules and 5 Supabase rules, for 329 Opengrep rules. The published v0.4.0 runner described below embeds 316; use a release that reports the current rule set before relying on the 13 additional checks.
 
 - **Outputs:** `findings.json` (normalized, prioritized P0–P3) + `report.html`
   (executive + developer views, self-contained).
@@ -187,3 +189,23 @@ The most useful things to tell us:
    most.
 5. Is the report clear for a CTO? for a developer?
 6. What you miss most (SBOM? CI integration?).
+
+---
+
+## Demo reports
+
+Inspect the public, anonymized reports in [English](https://aadieng100.github.io/aadsec-public/examples/report-demo.html) or [French](https://aadieng100.github.io/aadsec-public/examples/report-demo-fr.html). The [demo notes](../examples/README.md) explain their origin and anonymization.
+
+The reference demo contains 101 deduplicated findings (126 before deduplication): 64 Trivy, 33 Checkov, 2 Gitleaks, and 2 Opengrep findings. Its vulnerability and exploitability databases are dated 2026-12-04; counts vary with the local database version.
+
+## More documentation
+
+- [Usage and advanced commands](USAGE.md)
+- [GitHub Action](github-action.md)
+- [Pre-commit hook](PRE_COMMIT.md)
+- [Local `/aadsec` integrations](../plugins/README.md) and [MCP reference](../mcp/README.md)
+- [FAQ](FAQ.md), [sharing](SHARING.md), and [known limitations](KNOWN_LIMITATIONS.md)
+- [Security policy](../SECURITY.md), [proprietary terms](../PROPRIETARY.md), and [third-party notices](../THIRD_PARTY_NOTICES.md)
+- [Commercial terms](https://aadsec.xyz/terms) and [AADSec on LinkedIn](https://www.linkedin.com/company/aadsec/)
+
+For support or stack requests, email support@aadsec.xyz. For general inquiries, email contact@aadsec.xyz.

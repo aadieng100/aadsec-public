@@ -1,0 +1,13 @@
+{
+  "name": "aadsec-public",
+  "owner": {
+    "name": "AADSec"
+  },
+  "plugins": [
+    {
+      "name": "aadsec",
+      "source": "./plugins/claude-code",
+      "description": "Run local offline AADSec scans from Claude Code"
+    }
+  ]
+}

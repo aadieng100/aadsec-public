@@ -1,0 +1,15 @@
+{
+  "name": "aadsec",
+  "version": "0.4.0",
+  "description": "Run local offline AADSec scans from Claude Code",
+  "author": {
+    "name": "AADSec"
+  },
+  "homepage": "https://www.aadsec.xyz",
+  "mcpServers": {
+    "aadsec": {
+      "command": "aadsec-agent",
+      "args": ["mcp", "--workspace", "${CLAUDE_PROJECT_DIR}"]
+    }
+  }
+}
