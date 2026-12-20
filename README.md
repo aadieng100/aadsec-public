@@ -2,53 +2,46 @@
 
 # AADSec
 
-**Local-first security scanner and independent verification gate for code, secrets, CI, and AI coding agents, running offline with `--network none` and zero code uploaded.**
+**Apache-2.0 local-first security scanner and independent verification gate for code, secrets, CI, and AI coding agents.**
 
 [![Latest Release](https://img.shields.io/badge/Latest_Release-v0.4.0-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-AADSec-blue)](https://github.com/marketplace?query=AADSec)
 [![Benchmark](https://img.shields.io/badge/Benchmark-15_OSS_repos-green)](https://www.aadsec.xyz/benchmark)
-[![Opengrep rules](https://img.shields.io/badge/Opengrep-329_rules-orange)](docs/GUIDE.md#what-aadsec-scans-and-doesnt)
 
-[Install](https://www.aadsec.xyz/install) · [Desktop App](https://www.aadsec.xyz/install) · [CLI](docs/GUIDE.md#download--install) · [MCP & Agents](plugins/README.md) · [Pre-commit](docs/PRE_COMMIT.md) · [GitHub Action](docs/github-action.md) · [Benchmark](https://www.aadsec.xyz/benchmark) · [Enterprise](#custom--enterprise)
+[Install](https://www.aadsec.xyz/install) · [Pricing](https://www.aadsec.xyz/pricing) · [Audit services](https://www.aadsec.xyz/audit) · [Trust Pack](https://www.aadsec.xyz/trust) · [MCP & Agents](plugins/README.md)
 
 </div>
 
-## See it in action
-
-[Open the live demo report](https://aadieng100.github.io/aadsec-public/examples/report-demo.html) or [explore the 15-repository benchmark](https://www.aadsec.xyz/benchmark).
-
-<!-- Add the future 30-second before/after GIF here after recording. -->
-
 ## One local scan across your workflow
 
-| Your code | Your secrets | Your stack & CI | Your AI agent & verified fixes |
-|---|---|---|---|
-| SAST for Go, Python, JS/TS, PHP, Java, and Rust with 329 Opengrep rules, Gosec, Bandit, and `govulncheck`, plus Supabase/RLS misconfigurations. | Gitleaks finds Supabase `sb_secret_` values, cloud and AI keys, and `.env` leaks. Findings stay on your machine. | Offline Trivy with CISA KEV and EPSS prioritization, Checkov for Terraform, Kubernetes, and Docker, `zizmor` workflow pinning checks, and Attack Chain Signals. | Checks `.mcp.json`, permission settings, hooks, and invisible Unicode. An independent offline re-scan catches suppression comments, empty catches, and config tampering, with 1-click Undo and an Ed25519 Evidence Bundle. |
+Eight engines run in an isolated container with `--network none` and a read-only root filesystem: Opengrep, gosec, Bandit, Trivy, Checkov, Gitleaks, zizmor, and govulncheck.
+During `aadsec scan`, no source-code bytes leave your machine. Export HTML, JSON, or SARIF reports in English or French; use pre-commit, the basic GitHub Action, or `/aadsec` through the local MCP server.
+
+Optional AI remediation has a separate data path. With explicit consent, the gateway sends only a redacted excerpt of about 15 lines around the finding, with secrets masked, to AWS Lambda / Vertex AI without permanent storage.
+With BYOK on Agency Solo, Studio, or Offline, traffic goes directly to your AWS Bedrock VPC, Azure OpenAI, or private AI endpoint. Read the [Trust Pack](https://www.aadsec.xyz/trust) for suppliers, disclosure, and offline continuity.
 
 ## Quick Start
 
-1. **Desktop App:** [install AADSec Local](https://www.aadsec.xyz/install) on macOS, Linux, or Windows, open a folder, and click **Scan project**. **CLI:** `curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh | sh && aadsec scan --offline .`
-2. **CI and hooks:** add the [GitHub Action](docs/github-action.md), or copy this `.pre-commit-config.yaml` example ([full guide](docs/PRE_COMMIT.md)).
-    ```yaml
-    repos:
-      - repo: https://github.com/aadieng100/aadsec-public
-        rev: <release-with-aadsec-scan>
-        hooks: [{id: aadsec-scan}]
-    ```
-3. **Claude Code, Cursor, and Codex:** use the lightweight [`/aadsec` integrations](plugins/README.md) or the [local MCP server](mcp/README.md).
+1. **CLI:** `curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh | sh && aadsec scan --offline .`
+2. **Desktop:** [install AADSec Local](https://www.aadsec.xyz/install), open a folder, and click **Scan project**.
+3. **CI and hooks:** add the [GitHub Action](docs/github-action.md) or [pre-commit hook](docs/PRE_COMMIT.md).
+4. **Claude Code, Cursor, and Codex:** use the [`/aadsec` integrations](plugins/README.md) or [local MCP server](mcp/README.md).
 
-## Why I built AADSec
+## Plans and services
 
-I built AADSec because I would not upload private repositories to a security SaaS just to get an audit.
-The available tools were fragmented, noisy, and hard to prioritize.
-AI coding assistants made delivery faster, but they could also hide alerts with suppression comments or empty catches.
-Their knowledge cutoffs also leave room for outdated dependency and configuration advice.
-I wanted a local, independent judge that would not grade its own work.
-AADSec deduplicates findings and uses exploitability context to show what deserves attention first.
-Every candidate patch is checked again offline before you choose to apply it.
+| Offer | Price | Included |
+|---|---|---|
+| **Free** | **$0 · Apache-2.0** | Unlimited local 8-engine scans, HTML/JSON/SARIF EN/FR, pre-commit, basic GitHub Action, local MCP `/aadsec`. |
+| **Agency Solo** | **$49/mo or $490/yr** | White-label Executive PDF, Ed25519 Evidence Bundle per delivery, BYOK, 3 active clients/projects, 20 verified patch credits/mo. |
+| **Studio / Team** | **$149/mo or $1,490/yr** | Unlimited clients/projects, 10 seats, white-label PDF, Evidence Bundle per release, BYOK/private VPC, CI Policy Gate, OWASP/ISO 27001/SOC 2/CRA mapping, 100 patch credits/mo, priority support. |
+| **Offline / Self-Hosted** | **$4,900/yr** | Air-gap licence, signed update packs, private rules, standard MSA/DPA, invoice/PO, support within 2 business days. |
 
-## Custom / Enterprise
+Custom engagements start at **$15,000/yr**. Non-subscribers can buy a **$19 top-up for 10 verified patch credits**; a patch that fails the isolated re-scan costs 0 credits. See [pricing](https://www.aadsec.xyz/pricing).
 
-Need private orchestration for internal tools and rules, with ongoing maintenance tailored to your stack?
-Email [contact@aadsec.xyz](mailto:contact@aadsec.xyz) to discuss a custom deployment and a quote.
-Read the [guide](docs/GUIDE.md), explore the [benchmark](https://www.aadsec.xyz/benchmark), or review the [security policy](SECURITY.md).
+Need human review? [Packaged asynchronous audits](https://www.aadsec.xyz/audit) start at **€290 excl. VAT**, require no call, and are ordered by invoice with Wise / SEPA bank transfer, separately from software checkout.
+
+## Evidence and limits
+
+AADSec ranks findings with local CISA KEV and EPSS context. Candidate patches are checked again in an isolated re-scan before you choose to apply them; suppression comments and destructive edits are rejected, with Undo and an Ed25519 Evidence Bundle available.
+
+Static scanning and re-scanning do not establish the absence of vulnerabilities or regressions, and do not replace DAST or human review. Explore the [benchmark](https://www.aadsec.xyz/benchmark), [guide](docs/GUIDE.md), [known limitations](docs/KNOWN_LIMITATIONS.md), and [security policy](SECURITY.md).
