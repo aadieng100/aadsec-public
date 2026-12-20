@@ -8,7 +8,7 @@
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-AADSec-blue)](https://github.com/marketplace?query=AADSec)
 [![Benchmark](https://img.shields.io/badge/Benchmark-15_OSS_repos-green)](https://www.aadsec.xyz/benchmark)
 
-[Install](https://www.aadsec.xyz/install) · [Pricing](https://www.aadsec.xyz/pricing) · [Audit services](https://www.aadsec.xyz/audit) · [Trust Pack](https://www.aadsec.xyz/trust) · [MCP & Agents](plugins/README.md)
+[Install](https://www.aadsec.xyz/install) · [Pricing](https://www.aadsec.xyz/pricing) · [Trust Pack](https://www.aadsec.xyz/trust) · [MCP & Agents](plugins/README.md)
 
 </div>
 
@@ -39,8 +39,6 @@ With BYOK on Agency Solo, Studio, or Offline, traffic goes directly to your AWS 
 | **Offline / Self-Hosted** | **$4,900/yr** | Air-gap licence, Ed25519-protected update packs, private rules, standard MSA/DPA, invoice/PO, support within 2 business days. |
 
 Custom engagements start at **$15,000/yr**. Non-subscribers can buy a **$19 top-up for 10 verified patch credits**; a patch that fails the isolated re-scan costs 0 credits. See [pricing](https://www.aadsec.xyz/pricing).
-
-Need human review? [Packaged asynchronous audits](https://www.aadsec.xyz/audit) start at **€290 excl. VAT**, require no call, and are ordered by invoice with Wise / SEPA bank transfer, separately from software checkout.
 
 ## Evidence and limits
 
