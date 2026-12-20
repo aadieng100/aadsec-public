@@ -194,7 +194,7 @@ function Assert-SafeDirectoryPath {
                 throw "Path '$current' is not a directory - refusing to write."
             }
         }
-        $parent = Split-Path -LiteralPath $current -Parent
+        $parent = [System.IO.Path]::GetDirectoryName($current)
         if ([string]::IsNullOrEmpty($parent) -or $parent -eq $current) { break }
         $current = $parent
     }
@@ -318,7 +318,7 @@ function New-AadsecShortcut {
             Write-Warning 'A shortcut folder is unavailable; skipping its shortcut.'
             continue
         }
-        $parent = Split-Path -LiteralPath $shortcutPath -Parent
+        $parent = [System.IO.Path]::GetDirectoryName($shortcutPath)
         $null = Assert-SafeDirectoryPath -Path $parent
         if (Test-Path -LiteralPath $shortcutPath) {
             $existing = Get-Item -LiteralPath $shortcutPath -Force
