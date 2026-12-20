@@ -17,6 +17,7 @@
 Eight engines run in an isolated container with `--network none` and a read-only root filesystem: Opengrep, gosec, Bandit, Trivy, Checkov, Gitleaks, zizmor, and govulncheck.
 The eight orchestrated third-party engines are open source; the AADSec core and CLI are proprietary.
 During `aadsec scan`, no source-code bytes leave your machine. Export HTML, JSON, or SARIF reports in English or French; use pre-commit, the basic GitHub Action, or `/aadsec` through the local MCP server.
+HTML and PDF reports are generated locally and offline without AI: no client vulnerability is sent to an LLM for report generation, so there is no generation hallucination.
 
 Optional AI remediation has a separate data path. With explicit consent, the gateway sends only a redacted excerpt of about 15 lines around the finding, with secrets masked, to AWS Lambda / Vertex AI without permanent storage.
 With BYOK on Agency Solo, Studio, or Offline, traffic goes directly to your AWS Bedrock VPC, Azure OpenAI, or private AI endpoint. Read the [Trust Pack](https://www.aadsec.xyz/trust) for suppliers, disclosure, and offline continuity.
