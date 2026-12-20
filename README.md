@@ -2,9 +2,9 @@
 
 # AADSec
 
-**Apache-2.0 local-first security scanner and independent verification gate for code, secrets, CI, and AI coding agents.**
+**Proprietary (Free local scanner) local-first security scanner and independent verification gate for code, secrets, CI, and AI coding agents.**
 
-[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.4.0-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.5.0-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-AADSec-blue)](https://github.com/marketplace?query=AADSec)
 [![Benchmark](https://img.shields.io/badge/Benchmark-15_OSS_repos-green)](https://www.aadsec.xyz/benchmark)
 
@@ -15,6 +15,7 @@
 ## One local scan across your workflow
 
 Eight engines run in an isolated container with `--network none` and a read-only root filesystem: Opengrep, gosec, Bandit, Trivy, Checkov, Gitleaks, zizmor, and govulncheck.
+The eight orchestrated third-party engines are open source; the AADSec core and CLI are proprietary.
 During `aadsec scan`, no source-code bytes leave your machine. Export HTML, JSON, or SARIF reports in English or French; use pre-commit, the basic GitHub Action, or `/aadsec` through the local MCP server.
 
 Optional AI remediation has a separate data path. With explicit consent, the gateway sends only a redacted excerpt of about 15 lines around the finding, with secrets masked, to AWS Lambda / Vertex AI without permanent storage.
@@ -31,10 +32,10 @@ With BYOK on Agency Solo, Studio, or Offline, traffic goes directly to your AWS 
 
 | Offer | Price | Included |
 |---|---|---|
-| **Free** | **$0 · Apache-2.0** | Unlimited local 8-engine scans, HTML/JSON/SARIF EN/FR, pre-commit, basic GitHub Action, local MCP `/aadsec`. |
+| **Free** | **$0 · Proprietary (Free local scanner)** | Unlimited local 8-engine scans, HTML/JSON/SARIF EN/FR, pre-commit, basic GitHub Action, local MCP `/aadsec`. |
 | **Agency Solo** | **$49/mo or $490/yr** | White-label Executive PDF, Ed25519 Evidence Bundle per delivery, BYOK, 3 active clients/projects, 20 verified patch credits/mo. |
 | **Studio / Team** | **$149/mo or $1,490/yr** | Unlimited clients/projects, 10 seats, white-label PDF, Evidence Bundle per release, BYOK/private VPC, CI Policy Gate, OWASP/ISO 27001/SOC 2/CRA mapping, 100 patch credits/mo, priority support. |
-| **Offline / Self-Hosted** | **$4,900/yr** | Air-gap licence, signed update packs, private rules, standard MSA/DPA, invoice/PO, support within 2 business days. |
+| **Offline / Self-Hosted** | **$4,900/yr** | Air-gap licence, Ed25519-protected update packs, private rules, standard MSA/DPA, invoice/PO, support within 2 business days. |
 
 Custom engagements start at **$15,000/yr**. Non-subscribers can buy a **$19 top-up for 10 verified patch credits**; a patch that fails the isolated re-scan costs 0 credits. See [pricing](https://www.aadsec.xyz/pricing).
 
