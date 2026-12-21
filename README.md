@@ -36,9 +36,9 @@ With BYOK on Agency Solo, Studio, or Offline, traffic goes directly to your AWS 
 | **Free** | **$0 · Proprietary (Free local scanner)** | Unlimited local 8-engine scans, HTML/JSON/SARIF EN/FR, pre-commit, basic GitHub Action, local MCP `/aadsec`. |
 | **Agency Solo** | **$49/mo or $490/yr** | White-label Executive PDF, Ed25519 Evidence Bundle per delivery, BYOK, 3 active clients/projects, 20 verified patch credits/mo. |
 | **Studio / Team** | **$149/mo or $1,490/yr** | Unlimited clients/projects, 10 seats, white-label PDF, Evidence Bundle per release, BYOK/private VPC, CI Policy Gate, OWASP/ISO 27001/SOC 2/CRA mapping, 100 patch credits/mo, priority support. |
-| **Offline / Self-Hosted** | **$4,900/yr** | Air-gap licence, Ed25519-protected update packs, private rules, standard MSA/DPA, invoice/PO, support within 2 business days. |
+| **Offline / Self-Hosted** | **Custom** | Air-gap licence, Ed25519-protected update packs, private rules, standard MSA/DPA, invoice/PO, support within 2 business days. |
 
-Custom engagements start at **$15,000/yr**. Non-subscribers can buy a **$19 top-up for 10 verified patch credits**; a patch that fails the isolated re-scan costs 0 credits. See [pricing](https://www.aadsec.xyz/pricing).
+The annual Offline licence and associated services are quoted on request. Non-subscribers can buy a **$19 top-up for 10 verified patch credits**; a patch that fails the isolated re-scan costs 0 credits. See [pricing](https://www.aadsec.xyz/pricing).
 
 ## Evidence and limits
 
