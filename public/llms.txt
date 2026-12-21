@@ -1,0 +1,23 @@
+# AADSec
+
+> AADSec is a proprietary local-first security scanner and independent verification gate for code, secrets, CI, and AI coding agents.
+
+Canonical site: https://www.aadsec.xyz/
+Repository: https://github.com/aadieng100/aadsec-public
+
+## Product facts
+
+- Eight open-source third-party engines run locally in an isolated --network none container with a read-only root filesystem: Opengrep, gosec, Bandit, Trivy, Checkov, Gitleaks, zizmor, and govulncheck.
+- Opengrep runs 300+ clean-room rules (updated biweekly). The AADSec core and CLI are proprietary.
+- Local scans and exports are free and unlimited. HTML and PDF reports are generated locally and offline without AI.
+- macOS tip: place repositories under ~/Projects (macOS restricts Docker access to ~/Downloads, ~/Documents, and ~/Desktop unless granted in System Settings → Privacy & Security → Files and Folders).
+- Static scanning and re-scanning do not establish the absence of vulnerabilities or regressions and do not replace DAST or human review.
+
+## Documentation
+
+- Installation: https://www.aadsec.xyz/install
+- Quick start and CLI: https://github.com/aadieng100/aadsec-public#quick-start
+- Local MCP and coding agents: https://github.com/aadieng100/aadsec-public/tree/main/plugins
+- Trust Pack: https://www.aadsec.xyz/trust
+- Benchmark: https://www.aadsec.xyz/benchmark
+- Changelog: https://www.aadsec.xyz/changelog

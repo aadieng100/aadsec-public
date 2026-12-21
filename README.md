@@ -15,6 +15,7 @@
 ## One local scan across your workflow
 
 Eight engines run in an isolated container with `--network none` and a read-only root filesystem: Opengrep, gosec, Bandit, Trivy, Checkov, Gitleaks, zizmor, and govulncheck.
+Opengrep runs 300+ clean-room rules (updated biweekly).
 The eight orchestrated third-party engines are open source; the AADSec core and CLI are proprietary.
 During `aadsec scan`, no source-code bytes leave your machine. Export HTML, JSON, or SARIF reports in English or French; use pre-commit, the basic GitHub Action, or `/aadsec` through the local MCP server.
 HTML and PDF reports are generated locally and offline without AI: no client vulnerability is sent to an LLM for report generation, so there is no generation hallucination.
@@ -28,6 +29,8 @@ With BYOK on Agency Solo, Studio, or Offline, traffic goes directly to your AWS 
 2. **Desktop:** [install AADSec Local](https://www.aadsec.xyz/install), open a folder, and click **Scan project**.
 3. **CI and hooks:** add the [GitHub Action](docs/github-action.md) or [pre-commit hook](docs/PRE_COMMIT.md).
 4. **Claude Code, Cursor, and Codex:** use the [`/aadsec` integrations](plugins/README.md) or [local MCP server](mcp/README.md).
+
+macOS tip: place repositories under ~/Projects (macOS restricts Docker access to ~/Downloads, ~/Documents, and ~/Desktop unless granted in System Settings → Privacy & Security → Files and Folders).
 
 ## Plans and services
 
