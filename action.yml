@@ -12,7 +12,7 @@ inputs:
   version:
     description: AADSec release version to download
     required: false
-    default: "0.6.0"
+    default: "0.6.1"
   path:
     description: Directory to scan
     required: false
@@ -32,7 +32,7 @@ inputs:
   runner-image:
     description: Local AADSec runner image reference
     required: false
-    default: ghcr.io/aadieng100/aadsec-runner:0.6.0
+    default: ghcr.io/aadieng100/aadsec-runner:0.6.1
 outputs:
   report-path:
     description: Absolute path to the HTML report
