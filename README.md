@@ -4,7 +4,7 @@
 
 **Proprietary (Free local scanner) local-first security scanner and independent verification gate for code, secrets, CI, and AI coding agents.**
 
-[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.5.0-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.5.1-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-AADSec-blue)](https://github.com/marketplace?query=AADSec)
 [![Benchmark](https://img.shields.io/badge/Benchmark-15_OSS_repos-green)](https://www.aadsec.xyz/benchmark)
 
