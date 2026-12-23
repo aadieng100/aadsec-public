@@ -2,11 +2,11 @@
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-aadieng100-aadsec-public-4f49854a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-aadieng100-aadsec-public-4f49854a)
 
-> **In plain English (30 seconds)**: Your coding assistant (**Claude Code**, **Cursor**, or **Codex**) writes code and proposes fixes. AADSec runs locally on your machine to scan for vulnerabilities and verify that each fix actually removes the issue without cheating (no `#nosec` shortcuts, no deleted code) — with zero cloud upload, no account, and no credit card.
+> **In plain English (30 seconds)**: Your coding assistant (**Claude Code**, **Cursor**, or **Codex**) writes code and proposes fixes. AADSec runs local scans and checks a proposed single-file patch with anti-Goodhart rules and an isolated double scan using only the finding's target engine — with zero cloud upload, no account, and no credit card.
 
-Run free, unlimited, offline 8-engine security scans (`checkov`, `opengrep` with **316 clean-room rules**, `gosec`, `bandit`, `trivy`, `gitleaks`, `zizmor`, `govulncheck`) and isolated patch verification directly from **Claude Code**, **Cursor**, or **Codex** over stdio MCP (JSON-RPC 2.0) — with no account, no license key, and no network calls. The **Free (`$0`)** tier includes **`0` AI credit**, unlimited local scans, exports, and local Gitleaks secret fixes.
+Run free, unlimited, offline 8-engine security scans (`checkov`, `opengrep` with **316 clean-room rules**, `gosec`, `bandit`, `trivy`, `gitleaks`, `zizmor`, `govulncheck`) and isolated patch verification directly from **Claude Code**, **Cursor**, or **Codex** over stdio MCP (JSON-RPC 2.0) — with no account, no license key, and no network calls. **Free (`$0`)** includes local 8-engine scans, HTML/JSON/SARIF exports, the Executive PDF with a Free watermark, and this local MCP server; it includes no hosted AI credits. [Agency Solo and Studio](https://www.aadsec.xyz/pricing) add the delivery and team capabilities listed on the pricing page.
 
-The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.4.0`, which supports `linux/amd64` and `linux/arm64`, eight open-source engines, and the 316-rule Opengrep set. The v0.4.0 agent uses this runner as its internal default; the command and all three client configurations below therefore need no explicit runner selection. Offline vulnerability and exploitability snapshots are included; online scans can refresh local caches.
+The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.6.1`, which supports `linux/amd64` and `linux/arm64`, eight open-source engines, and the 316-rule Opengrep set. The v0.6.1 agent uses this runner as its internal default; the command and all three client configurations below therefore need no explicit runner selection. Offline vulnerability and exploitability snapshots are included; online scans can refresh local caches.
 
 Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).
 
@@ -14,7 +14,7 @@ Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).
 
 ## 30-Second Setup
 
-1. **Install `aadsec` and `aadsec-agent`** (the installer fetches both binaries and checks `SHA256SUMS`; requires Docker running locally with `ghcr.io/aadieng100/aadsec-runner:0.4.0`):
+1. **Install `aadsec` and `aadsec-agent`** (the installer fetches both binaries and checks `SHA256SUMS`; requires Docker running locally with `ghcr.io/aadieng100/aadsec-runner:0.6.1`):
    ```bash
    curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh | sh
    aadsec-agent --version
@@ -49,7 +49,7 @@ Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).
 
 ## Related local agent commands (not MCP tools)
 
-The agent CLI/Desktop workflow supports coordinated multi-file patches (target plus up to three reviewed related files). The MCP `aadsec_verify_patch` tool documented here remains **single-file**. Other offline CLI capabilities, separate from the MCP tool interface:
+The agent CLI/Desktop workflow supports coordinated multi-file patches (target plus up to four approved related files). The MCP `aadsec_verify_patch` tool documented here remains **single-file**. Other offline CLI capabilities, separate from the MCP tool interface:
 
 ```bash
 aadsec-agent deps-guard --offline --json --fail-on high .

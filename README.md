@@ -2,7 +2,7 @@
 
 # AADSec
 
-**Local-first security scanner and impartial fix verifier for code, secrets, dependencies, IaC, and AI coding agents.**
+**Local-first security scanner and target-engine patch verifier for code, secrets, dependencies, IaC, and AI coding agents.**
 
 [![Latest Release](https://img.shields.io/badge/Latest_Release-v0.6.1-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-AADSec-blue)](https://github.com/marketplace?query=AADSec)
@@ -19,14 +19,16 @@ While auditing apps as a DevSecOps engineer, I kept hitting the same three walls
 2. **Juggling separate tools** (SAST, SCA, secrets, Terraform, Docker, GitHub Actions) produces hundreds of duplicate warnings.
 3. **AI coding agents grade their own homework** — sometimes silencing a rule (`# nosec`, empty `catch`) instead of fixing the underlying issue.
 
-AADSec solves this locally on your machine: zero source-code bytes leave your computer during scanning, findings are deduplicated and prioritized offline with CISA KEV + EPSS, and every proposed fix is re-scanned in isolation before you apply it.
+AADSec solves this locally on your machine: zero source-code bytes leave your computer during scanning, findings are deduplicated and prioritized offline with CISA KEV + EPSS, and each proposed patch is re-scanned in isolation with its target engine before you apply it.
 
 ## What you get locally (free)
 
 - **8 isolated engines in one pass (`--network none`, read-only rootfs):** Opengrep (`300+` clean-room rules updated biweekly), Trivy, Gitleaks, Checkov, gosec, Bandit, zizmor, and govulncheck.
-- **Deterministic offline reports (no AI):** interactive Light/Dark HTML, JSON, SARIF, and Executive PDF reports in English and French — zero client code sent to an LLM, zero hallucination.
-- **Impartial local MCP server (`/aadsec`):** connect **Claude Code, Cursor, Codex, or Antigravity** so your coding agent can run real local scans and verify patches independently.
-- **CI & developer workflow:** pre-commit hooks, GitHub Actions, baseline/diff CI Policy Gate, atomic Apply with 1-click Undo, and `aadsec cleanup`.
+- **Deterministic offline reports (no AI):** interactive Light/Dark HTML, JSON, SARIF, and Executive PDF with a Free watermark in English and French — zero client code sent to an LLM during scans or report generation.
+- **Local MCP server (`/aadsec`):** connect **Claude Code, Cursor, Codex, or Antigravity** for real local scans and isolated, target-engine double scans of single-file patches.
+- **Free developer workflow:** pre-commit hooks and the basic GitHub Action.
+
+See [current pricing](https://www.aadsec.xyz/pricing): **Agency Solo** adds white-label Executive PDFs without the Free watermark and Ed25519 Evidence Bundles; **Studio** adds BYOK or private VPC AI connectivity and the CI Policy Gate. Hosted remediation credits and plan limits are detailed on that page.
 
 ## Quick Start
 
@@ -52,7 +54,7 @@ aadsec scan --offline .
 
 Static scanning and re-scanning do not establish the absence of vulnerabilities or regressions, and do not replace dynamic testing (DAST) or human review. Read the [15-repo benchmark](https://www.aadsec.xyz/benchmark), [Trust Pack](https://www.aadsec.xyz/trust), [usage guide](docs/GUIDE.md), [known limitations](docs/KNOWN_LIMITATIONS.md), and [security policy](SECURITY.md).
 
-Team capabilities (white-label client reports, Evidence Bundles, BYOK/VPC, hosted credits, and air-gapped deployments) are documented on [aadsec.xyz](https://www.aadsec.xyz).
+Plan capabilities (white-label client reports, Evidence Bundles, BYOK/VPC, hosted credits, and air-gapped deployments) are documented on [the pricing page](https://www.aadsec.xyz/pricing).
 
 ## License
 
