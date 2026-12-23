@@ -6,7 +6,7 @@
 
 Run free, unlimited, offline 8-engine security scans (`checkov`, `opengrep` with **316 clean-room rules**, `gosec`, `bandit`, `trivy`, `gitleaks`, `zizmor`, `govulncheck`) and isolated patch verification directly from **Claude Code**, **Cursor**, or **Codex** over stdio MCP (JSON-RPC 2.0) — with no account, no license key, and no network calls. **Free (`$0`)** includes local 8-engine scans, HTML/JSON/SARIF exports, the Executive PDF with a Free watermark, and this local MCP server; it includes no hosted AI credits. [Agency Solo and Studio](https://www.aadsec.xyz/pricing) add the delivery and team capabilities listed on the pricing page.
 
-The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.6.2`, which supports `linux/amd64` and `linux/arm64`, eight open-source engines, and the 316-rule Opengrep set. The v0.6.2 agent uses this runner as its internal default; the command and all three client configurations below therefore need no explicit runner selection. Offline vulnerability and exploitability snapshots are included; online scans can refresh local caches.
+The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.6.3`, which supports `linux/amd64` and `linux/arm64`, eight open-source engines, and the 316-rule Opengrep set. The v0.6.3 agent uses this runner as its internal default; the command and all three client configurations below therefore need no explicit runner selection. Offline vulnerability and exploitability snapshots are included; online scans can refresh local caches.
 
 Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).
 
@@ -14,7 +14,7 @@ Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).
 
 ## 30-Second Setup
 
-1. **Install `aadsec` and `aadsec-agent`** (the installer fetches both binaries and checks `SHA256SUMS`; requires Docker running locally with `ghcr.io/aadieng100/aadsec-runner:0.6.2`):
+1. **Install `aadsec` and `aadsec-agent`** (the installer fetches both binaries and checks `SHA256SUMS`; requires Docker running locally with `ghcr.io/aadieng100/aadsec-runner:0.6.3`):
    ```bash
    curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh | sh
    aadsec-agent --version
