@@ -4,7 +4,7 @@
 
 **Local-first security scanner and target-engine patch verifier for code, secrets, dependencies, IaC, and AI coding agents.**
 
-[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.6.3-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.6.4-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-AADSec-blue)](https://github.com/marketplace?query=AADSec)
 [![Benchmark](https://img.shields.io/badge/Benchmark-15_OSS_repos-green)](https://www.aadsec.xyz/benchmark)
 
