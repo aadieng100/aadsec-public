@@ -4,7 +4,7 @@
 
 **Local-first security scanner and target-engine patch verifier for code, secrets, dependencies, IaC, and AI coding agents.**
 
-[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.6.4-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.7.0-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-AADSec-blue)](https://github.com/marketplace?query=AADSec)
 [![Benchmark](https://img.shields.io/badge/Benchmark-15_OSS_repos-green)](https://www.aadsec.xyz/benchmark)
 
@@ -29,6 +29,12 @@ AADSec solves this locally on your machine: zero source-code bytes leave your co
 - **Free developer workflow:** pre-commit hooks and the basic GitHub Action.
 
 See [current pricing](https://www.aadsec.xyz/pricing): **Agency Solo** adds white-label Executive PDFs without the Free watermark and Ed25519 Evidence Bundles; **Studio** adds BYOK or private VPC AI connectivity and the CI Policy Gate. Hosted remediation credits and plan limits are detailed on that page.
+
+### New in v0.7.0
+
+- **AADSec Studio:** the desktop UI is bundled with Go `embed.FS`, and Evidence Bundles include `VERIFY.html` for local checks or [aadsec.xyz/verify](https://www.aadsec.xyz/verify).
+- **CI Policy Gate and PR Inline:** add policy gating and inline pull-request review comments on GitHub without GitHub Advanced Security, or on GitLab without GitLab Ultimate.
+- **Updated 8-engine runner:** current engine and ruleset revisions, with OCI `zstd` compression reducing the image by about **30%** compared with the previous gzip image.
 
 ## Quick Start
 
