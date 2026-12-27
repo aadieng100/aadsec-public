@@ -1,0 +1,12 @@
+name,url,language,commit_sha,exit_code
+aadsec-demo-01,https://github.com/aadieng100/aadsec-demo-01,Demo,30f83f0a5c98d05e92512d7226713cd15e2d3d5e,0
+pygoat,https://github.com/adeyosemanputra/pygoat,Python,2aa4cc14f251e4a780e94e200aed6b36a5b15c21,0
+juice-shop,https://github.com/juice-shop/juice-shop,JavaScript/TypeScript,2ce4a9b3f6eabb27affe2cdb80cee71958142ac2,0
+terragoat,https://github.com/bridgecrewio/terragoat,Terraform,729f8da62c6a85ce4af5ad3d123de97776d954c4,0
+go-test-bench,https://github.com/Contrast-Security-OSS/go-test-bench,Go,92445700823205281369911a72b7127f18c8c9ed,0
+rustycrate,https://github.com/cx-sean-carroll/rustycrate,Rust,23c64b019d37b0b3f4e4b3f91587619b884575fd,0
+java-goof,https://github.com/snyk/java-goof,Java,f5719ae0f757a7482e54d1ebda945dd304cf2529,0
+DVWA,https://github.com/digininja/DVWA,PHP,5c41a21910ff71d9aabfa356193c2fb9af035661,0
+netgoat,https://github.com/m3im3i/netgoat,C#,350a4075d0352e799ef7197e1713f98dae37fa36,0
+kubernetes-goat,https://github.com/madhuakula/kubernetes-goat,Kubernetes/Docker,723a0db478f050d173d23b4ce5044b65bce0bdd0,0
+github-actions-goat,https://github.com/step-security/github-actions-goat,GitHub Actions,4da23c8602b4589bacdf7de77240113e02cdb884,0

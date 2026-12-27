@@ -1,0 +1,15 @@
+id,kind,reason
+CI-PIN-01,review_required,Zizmor audits and GitHub security guidance; no automatic CWE or ASVS mapping.
+CI-TRIGGER-01,review_required,Zizmor audits and GitHub security guidance; no automatic CWE or ASVS mapping.
+CSHARP-CSRF-01,review_required,"P24 rule missing from the basic rescan; cycle is non-comparable, not a success."
+GO-HTTP-01,review_required,Cycle 56 remains STILL_DETECTED after new(http.Server) plus subsequent ReadHeaderTimeout assignments; rule only recognizes literal fields.
+IAC-ES-CMK-01,review_required,CMK Elasticsearch/OpenSearch. Not CKV2_AWS_64 and not a KMS policy requirement.
+IAC-ES-SG-01,review_required,Non-default security group. Not a KMS rule; observed diff still needs VPC and plan review.
+JS-EVAL-01,review_required,Requires manual semantic review before automatic recipe use.
+PY-SERIAL-01,review_required,Requires manual semantic review before automatic recipe use.
+RUST-CMD-01,review_required,Removing sh -c is not an executable allowlist; split_whitespace is not a general-purpose recipe.
+RUST-JWT-01,review_required,P24 rule missing from the basic rescan; cycle is non-comparable. CWE-613 is deprecated in CWE 5.1.
+RESCAN-P24-01,product_rule,The main scan loads P24 rules but the rescan only injects aadsec-basic.yml; align rule sets and add positive baseline fixtures.
+RESCAN-GO-HTTP-01,product_rule,Recognize new(http.Server) followed by ReadHeaderTimeout assignments or emit a supported literal; cover all server occurrences.
+PROMPT-CKV-01,guidance_correction,"247 is ES/OpenSearch CMK, 248 is a non-default security group, and CKV2_AWS_64 only requires a KMS policy definition."
+TEST-RUNTIME-01,test_fixture,"Default runner lacks pytest. Dedicated local image yields TESTS_PASSED on two controls, but CI remains VERIFIED_UNCOVERED."

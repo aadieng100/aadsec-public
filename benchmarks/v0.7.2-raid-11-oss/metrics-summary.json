@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-27T20:49:00Z",
+  "cycles_total": 59,
+  "eligible_nonquota": 45,
+  "success_total": 44,
+  "llm_targets": 39,
+  "llm_success": 38,
+  "llm_rate": 0.974359,
+  "online_recipe_targets": 6,
+  "online_recipe_success": 6,
+  "terminal_failures": 1,
+  "quota_first_pass": 10,
+  "non_comparable": 4,
+  "first_attempt_success": 32,
+  "retry_success": 6,
+  "wallet_start": 53,
+  "wallet_end": 9,
+  "credits_used": 44,
+  "attempts_start": 203,
+  "attempts_end": 150,
+  "gateway_operations_success_matched": 19,
+  "gateway_succeeded_artifacts": 44,
+  "recent_operations_window": 20,
+  "open_executions_end": 0,
+  "max_generation_latency_s": 62.062845273,
+  "max_cycle_duration_s": 124.461,
+  "llm_unique_targets": 35,
+  "llm_unique_success": 34,
+  "unique_success_total": 40,
+  "unique_targets_total": 41,
+  "models": {
+    "gemini-helium": {
+      "n": 32,
+      "median_s": 6.887,
+      "mean_s": 9.65,
+      "min_s": 3.033,
+      "max_s": 54.353
+    },
+    "gemini-4-neon": {
+      "n": 5,
+      "median_s": 48.236,
+      "mean_s": 43.062,
+      "min_s": 22.0,
+      "max_s": 60.773
+    },
+    "kimi-k3.1": {
+      "n": 1,
+      "median_s": 59.551,
+      "mean_s": 59.551,
+      "min_s": 59.551,
+      "max_s": 59.551
+    }
+  },
+  "repos": {
+    "aadsec-demo-01": {
+      "targets": 11,
+      "success": 11,
+      "llm_targets": 10,
+      "llm_success": 10
+    },
+    "pygoat": {
+      "targets": 5,
+      "success": 5,
+      "llm_targets": 5,
+      "llm_success": 5
+    },
+    "juice-shop": {
+      "targets": 4,
+      "success": 4,
+      "llm_targets": 4,
+      "llm_success": 4
+    },
+    "terragoat": {
+      "targets": 3,
+      "success": 3,
+      "llm_targets": 3,
+      "llm_success": 3
+    },
+    "go-test-bench": {
+      "targets": 4,
+      "success": 3,
+      "llm_targets": 4,
+      "llm_success": 3
+    },
+    "java-goof": {
+      "targets": 3,
+      "success": 3,
+      "llm_targets": 2,
+      "llm_success": 2
+    },
+    "DVWA": {
+      "targets": 3,
+      "success": 3,
+      "llm_targets": 3,
+      "llm_success": 3
+    },
+    "netgoat": {
+      "targets": 2,
+      "success": 2,
+      "llm_targets": 1,
+      "llm_success": 1
+    },
+    "kubernetes-goat": {
+      "targets": 3,
+      "success": 3,
+      "llm_targets": 1,
+      "llm_success": 1
+    },
+    "rustycrate": {
+      "targets": 3,
+      "success": 3,
+      "llm_targets": 3,
+      "llm_success": 3
+    },
+    "github-actions-goat": {
+      "targets": 4,
+      "success": 4,
+      "llm_targets": 3,
+      "llm_success": 3
+    }
+  },
+  "timeouts_170s": 0,
+  "timeouts_180s": 0,
+  "test_passed": 2,
+  "tests_regressed": 0,
+  "p01_dedup": 1266,
+  "covered_eligible_scans": [
+    "aadsec-demo-01",
+    "pygoat",
+    "juice-shop",
+    "terragoat",
+    "go-test-bench",
+    "rustycrate",
+    "java-goof",
+    "DVWA",
+    "netgoat",
+    "kubernetes-goat",
+    "github-actions-goat"
+  ],
+  "coverage_excluded_p01": [
+    "trivy-action"
+  ],
+  "asvs_reference": "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv",
+  "notes": [
+    "LLM rate excludes online recipes, initial quota stops and non-comparable local attempts.",
+    "Distinct target success is 40/41; repeated test_preset controls are not additional findings.",
+    "ASVS identifiers are limited to exact requirements read in the 5.0.0 CSV.",
+    "The required report heading retains its prescribed verdict label; other deliverables use the vocabulary check without exceptions."
+  ]
+}

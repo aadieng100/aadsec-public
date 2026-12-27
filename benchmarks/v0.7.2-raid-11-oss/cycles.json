@@ -1,0 +1,3581 @@
+[
+  {
+    "case": "01-demo-os-no-test",
+    "repo": "aadsec-demo-01",
+    "finding_id": "opengrep-dd25b5de82bc8b5f",
+    "scanner": null,
+    "rule_id": null,
+    "file": null,
+    "line": null,
+    "priority": null,
+    "execution_id": null,
+    "classification": "NON_COMPARABLE",
+    "final_status": null,
+    "baseline_target_present": null,
+    "target_still_present": null,
+    "billable_verified_fix": null,
+    "billing_reported": null,
+    "attempts_used": 0,
+    "winning_attempt": null,
+    "model": "",
+    "provider": null,
+    "route": "local",
+    "latency_s": null,
+    "duration_s": 0.103,
+    "test_preset": null,
+    "test_verdict": null,
+    "final_diff_sha256": null,
+    "attempts": [],
+    "operation": null,
+    "population": "preparation_excluded",
+    "cwe": [],
+    "owasp": [],
+    "asvs": [],
+    "asvs_version": null,
+    "references": []
+  },
+  {
+    "case": "02-demo-os-pytest",
+    "repo": "aadsec-demo-01",
+    "finding_id": "opengrep-dd25b5de82bc8b5f",
+    "scanner": null,
+    "rule_id": null,
+    "file": null,
+    "line": null,
+    "priority": null,
+    "execution_id": null,
+    "classification": "NON_COMPARABLE",
+    "final_status": null,
+    "baseline_target_present": null,
+    "target_still_present": null,
+    "billable_verified_fix": null,
+    "billing_reported": null,
+    "attempts_used": 0,
+    "winning_attempt": null,
+    "model": "",
+    "provider": null,
+    "route": "local",
+    "latency_s": null,
+    "duration_s": 0.129,
+    "test_preset": "pytest",
+    "test_verdict": null,
+    "final_diff_sha256": null,
+    "attempts": [],
+    "operation": null,
+    "population": "preparation_excluded",
+    "cwe": [],
+    "owasp": [],
+    "asvs": [],
+    "asvs_version": null,
+    "references": []
+  },
+  {
+    "case": "03-demo-os-no-test-live",
+    "repo": "aadsec-demo-01",
+    "finding_id": "opengrep-dd25b5de82bc8b5f",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.python-os-system",
+    "file": "api/app.py",
+    "line": 8,
+    "priority": "P1",
+    "execution_id": "cab73de09181f058",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 5.138324894,
+    "duration_s": 22.384,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "8ad37b59f973c339226f7e10afc50587145e916e86a22aa9bc2bd2b84a2d209c",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 5.138324894,
+        "input_tokens": 1191,
+        "output_tokens": 588
+      }
+    ],
+    "operation": {
+      "execution_id": "cab73de09181f058",
+      "updated_at_utc": "2026-12-27T20:27:15Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-78"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://docs.python.org/3/library/os.html#os.popen",
+      "https://docs.python.org/3/library/subprocess.html#security-considerations"
+    ]
+  },
+  {
+    "case": "04-demo-os-pytest-live",
+    "repo": "aadsec-demo-01",
+    "finding_id": "opengrep-dd25b5de82bc8b5f",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.python-os-system",
+    "file": "api/app.py",
+    "line": 8,
+    "priority": "P1",
+    "execution_id": "a436ec7d4c425583",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 4.435809188,
+    "duration_s": 24.537,
+    "test_preset": "pytest",
+    "test_verdict": "TESTS_SKIPPED_RUNTIME_UNAVAILABLE",
+    "final_diff_sha256": "8ad37b59f973c339226f7e10afc50587145e916e86a22aa9bc2bd2b84a2d209c",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 4.435809188,
+        "input_tokens": 1191,
+        "output_tokens": 427
+      }
+    ],
+    "operation": {
+      "execution_id": "a436ec7d4c425583",
+      "updated_at_utc": "2026-12-27T20:27:19Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-78"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://docs.python.org/3/library/os.html#os.popen",
+      "https://docs.python.org/3/library/subprocess.html#security-considerations"
+    ]
+  },
+  {
+    "case": "05-demo-dangerous-no-test",
+    "repo": "aadsec-demo-01",
+    "finding_id": "zizmor-dangerous-triggers-0af3106937af8d84",
+    "scanner": "zizmor",
+    "rule_id": "dangerous-triggers",
+    "file": ".github/workflows/ci.yml",
+    "line": 4,
+    "priority": "P1",
+    "execution_id": "2d3c7f4c82ce33d3",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 7.398212912,
+    "duration_s": 34.046,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "68dcd8f03664ab5c06b2acfa3bd878e2c334ef953568ef46006f974c04a25beb",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 7.398212912,
+        "input_tokens": 1209,
+        "output_tokens": 204
+      }
+    ],
+    "operation": {
+      "execution_id": "2d3c7f4c82ce33d3",
+      "updated_at_utc": "2026-12-27T20:28:18Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [],
+    "owasp": [],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://docs.zizmor.sh/audits/#dangerous-triggers",
+      "https://docs.github.com/en/actions/reference/security/secure-use#mitigating-the-risks-of-untrusted-code-checkout"
+    ]
+  },
+  {
+    "case": "06-demo-template",
+    "repo": "aadsec-demo-01",
+    "finding_id": "zizmor-template-injection-07428e1195bbe73c",
+    "scanner": "zizmor",
+    "rule_id": "template-injection",
+    "file": ".github/workflows/ci.yml",
+    "line": 15,
+    "priority": "P1",
+    "execution_id": "a23399aaa29bde1d",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 9.590585089,
+    "duration_s": 38.669,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "1afe857f0270be0a9edcf72ee359a279b81f58978d0691d6c27ac43cf828587a",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 9.590585089,
+        "input_tokens": 1210,
+        "output_tokens": 499
+      }
+    ],
+    "operation": {
+      "execution_id": "a23399aaa29bde1d",
+      "updated_at_utc": "2026-12-27T20:28:23Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [],
+    "owasp": [],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://docs.zizmor.sh/audits/#template-injection",
+      "https://docs.github.com/en/actions/reference/security/secure-use#understanding-the-risk-of-script-injections"
+    ]
+  },
+  {
+    "case": "07-demo-gosec",
+    "repo": "aadsec-demo-01",
+    "finding_id": "gosec-g204-19d264b9a7dd",
+    "scanner": "gosec",
+    "rule_id": "G204",
+    "file": "main.go",
+    "line": 10,
+    "priority": "P2",
+    "execution_id": "cad8f13739ee02ea",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 2,
+    "winning_attempt": 2,
+    "model": "gemini-4-neon",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 33.087933175,
+    "duration_s": 95.852,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "37eb0b5cb16fa39b6994eb9ea33dcbbd8f1f0b874f0ba5d6eab6114b130598ea",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "PATCH_APPLY_ERROR",
+        "error_code": "invalid_edits",
+        "error_subcode": "old_mismatch",
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 8.953082515,
+        "input_tokens": 1266,
+        "output_tokens": 571
+      },
+      {
+        "n": 2,
+        "model": "gemini-4-neon",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 33.087933175,
+        "input_tokens": 1386,
+        "output_tokens": 3434
+      }
+    ],
+    "operation": {
+      "execution_id": "cad8f13739ee02ea",
+      "updated_at_utc": "2026-12-27T20:29:20Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-78"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://pkg.go.dev/os/exec#Command",
+      "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "case": "08-demo-ckv-gha2",
+    "repo": "aadsec-demo-01",
+    "finding_id": "checkov-00f8e591c9cebea7",
+    "scanner": "checkov",
+    "rule_id": "CKV_GHA_2",
+    "file": ".github/workflows/ci.yml",
+    "line": 14,
+    "priority": "P2",
+    "execution_id": "9fd0553119aefc8d",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 3.460017568,
+    "duration_s": 81.307,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "1afe857f0270be0a9edcf72ee359a279b81f58978d0691d6c27ac43cf828587a",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 3.460017568,
+        "input_tokens": 1212,
+        "output_tokens": 351
+      }
+    ],
+    "operation": {
+      "execution_id": "9fd0553119aefc8d",
+      "updated_at_utc": "2026-12-27T20:29:05Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [],
+    "owasp": [],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://docs.github.com/en/actions/reference/security/secure-use",
+      "https://docs.zizmor.sh/audits/"
+    ]
+  },
+  {
+    "case": "09-demo-ebs-cmk",
+    "repo": "aadsec-demo-01",
+    "finding_id": "checkov-60121292a02d5bff",
+    "scanner": "checkov",
+    "rule_id": "CKV_AWS_189",
+    "file": "infra/main.tf",
+    "line": 6,
+    "priority": "P2",
+    "execution_id": "3b28612dda5684cf",
+    "classification": "QUOTA",
+    "final_status": "PATCH_APPLY_ERROR",
+    "baseline_target_present": null,
+    "target_still_present": true,
+    "billable_verified_fix": false,
+    "billing_reported": null,
+    "attempts_used": 1,
+    "winning_attempt": null,
+    "model": "",
+    "provider": null,
+    "route": "local",
+    "latency_s": null,
+    "duration_s": 45.292,
+    "test_preset": null,
+    "test_verdict": null,
+    "final_diff_sha256": null,
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "gateway",
+        "status": "PATCH_APPLY_ERROR",
+        "error_code": "retry_quota_exceeded",
+        "error_subcode": "retry_quota_exceeded",
+        "http": 429,
+        "gateway_code": "unreported_executions_exceeded",
+        "latency_s": 0.978336738,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": null,
+    "population": "quota_excluded",
+    "cwe": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.aws.amazon.com/AmazonEBS/latest/userguide/ebs-encryption.html",
+      "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ebs_volume"
+    ]
+  },
+  {
+    "case": "10-demo-ebs-encryption",
+    "repo": "aadsec-demo-01",
+    "finding_id": "checkov-22cb54b5ea0e02ff",
+    "scanner": "checkov",
+    "rule_id": "CKV_AWS_3",
+    "file": "infra/main.tf",
+    "line": 6,
+    "priority": "P2",
+    "execution_id": "c961a21cd25fbd13",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "iac_ebs_encrypted_true",
+    "provider": "aadsec-online-recipe",
+    "route": "online-recipe",
+    "latency_s": 0.697561735,
+    "duration_s": 80.175,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "d5baee4f8b7179ecbbdbce1512ddf0e179dffac5b90d8f2ba6a67677970f5841",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "iac_ebs_encrypted_true",
+        "provider": "aadsec-online-recipe",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 0.697561735,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": {
+      "execution_id": "c961a21cd25fbd13",
+      "updated_at_utc": "2026-12-27T20:29:44Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "online_recipe_comparable",
+    "cwe": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.aws.amazon.com/AmazonEBS/latest/userguide/ebs-encryption.html",
+      "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ebs_volume"
+    ]
+  },
+  {
+    "case": "11-demo-dangerous-pytest",
+    "repo": "aadsec-demo-01",
+    "finding_id": "zizmor-dangerous-triggers-0af3106937af8d84",
+    "scanner": "zizmor",
+    "rule_id": "dangerous-triggers",
+    "file": ".github/workflows/ci.yml",
+    "line": 4,
+    "priority": "P1",
+    "execution_id": "4cd8054ecef4d9c7",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 6.965224173,
+    "duration_s": 62.876,
+    "test_preset": "pytest",
+    "test_verdict": "TESTS_SKIPPED_RUNTIME_UNAVAILABLE",
+    "final_diff_sha256": "68dcd8f03664ab5c06b2acfa3bd878e2c334ef953568ef46006f974c04a25beb",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 6.965224173,
+        "input_tokens": 1209,
+        "output_tokens": 272
+      }
+    ],
+    "operation": {
+      "execution_id": "4cd8054ecef4d9c7",
+      "updated_at_utc": "2026-12-27T20:30:10Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [],
+    "owasp": [],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://docs.zizmor.sh/audits/#dangerous-triggers",
+      "https://docs.github.com/en/actions/reference/security/secure-use#mitigating-the-risks-of-untrusted-code-checkout"
+    ]
+  },
+  {
+    "case": "12-pygoat-b602",
+    "repo": "pygoat",
+    "finding_id": "bandit-b602-d86203098be0",
+    "scanner": "bandit",
+    "rule_id": "B602",
+    "file": "dockerized_labs/command_injection_lab/app.py",
+    "line": 30,
+    "priority": "P1",
+    "execution_id": "04a4df773875de2f",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 2,
+    "winning_attempt": 2,
+    "model": "kimi-k3.1",
+    "provider": "bedrock",
+    "route": "llm",
+    "latency_s": 59.551270528,
+    "duration_s": 124.461,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "f0ccd43c98ba7f0814ac2670eaa4b59bc65d1b3bdb42d9f0d93f77109f7f581b",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NEW_FINDING_INTRODUCED",
+        "error_code": null,
+        "error_subcode": "new_finding_introduced",
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 6.023912237,
+        "input_tokens": 2250,
+        "output_tokens": 774
+      },
+      {
+        "n": 2,
+        "model": "kimi-k3.1",
+        "provider": "bedrock",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 59.551270528,
+        "input_tokens": 43,
+        "output_tokens": 3189
+      }
+    ],
+    "operation": {
+      "execution_id": "04a4df773875de2f",
+      "updated_at_utc": "2026-12-27T20:31:27Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-78"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://bandit.readthedocs.io/en/latest/plugins/b602_subprocess_popen_with_shell_equals_true.html",
+      "https://bandit.readthedocs.io/en/latest/plugins/b603_subprocess_without_shell_equals_true.html"
+    ]
+  },
+  {
+    "case": "13-pygoat-shell",
+    "repo": "pygoat",
+    "finding_id": "opengrep-87498af8fc7382cf",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.python-subprocess-shell-true",
+    "file": "dockerized_labs/command_injection_lab/app.py",
+    "line": 29,
+    "priority": "P1",
+    "execution_id": "fd1933f82e57fc82",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 2,
+    "winning_attempt": 2,
+    "model": "gemini-4-neon",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 51.210340092,
+    "duration_s": 101.417,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "14e25396d43fc2bff410dcd5119fede34531e161746c0da66a9f2b7b20ae46e6",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "PATCH_APPLY_ERROR",
+        "error_code": "invalid_edits",
+        "error_subcode": "old_mismatch",
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 5.437921388,
+        "input_tokens": 2175,
+        "output_tokens": 445
+      },
+      {
+        "n": 2,
+        "model": "gemini-4-neon",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 51.210340092,
+        "input_tokens": 2295,
+        "output_tokens": 4325
+      }
+    ],
+    "operation": {
+      "execution_id": "fd1933f82e57fc82",
+      "updated_at_utc": "2026-12-27T20:31:04Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-78"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://docs.python.org/3/library/subprocess.html#security-considerations",
+      "https://bandit.readthedocs.io/en/latest/plugins/b602_subprocess_popen_with_shell_equals_true.html"
+    ]
+  },
+  {
+    "case": "14-pygoat-pickle",
+    "repo": "pygoat",
+    "finding_id": "opengrep-d2d7ba94ab388bb0",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.python-pickle-loads",
+    "file": "dockerized_labs/software_integrity_lab/app.py",
+    "line": 44,
+    "priority": "P1",
+    "execution_id": "bfed3b2574ea9556",
+    "classification": "QUOTA",
+    "final_status": "PATCH_APPLY_ERROR",
+    "baseline_target_present": null,
+    "target_still_present": true,
+    "billable_verified_fix": false,
+    "billing_reported": null,
+    "attempts_used": 1,
+    "winning_attempt": null,
+    "model": "",
+    "provider": null,
+    "route": "local",
+    "latency_s": null,
+    "duration_s": 18.29,
+    "test_preset": null,
+    "test_verdict": null,
+    "final_diff_sha256": null,
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "gateway",
+        "status": "PATCH_APPLY_ERROR",
+        "error_code": "retry_quota_exceeded",
+        "error_subcode": "retry_quota_exceeded",
+        "http": 429,
+        "gateway_code": "unreported_executions_exceeded",
+        "latency_s": 0.775900037,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": null,
+    "population": "quota_excluded",
+    "cwe": [
+      "CWE-502"
+    ],
+    "owasp": [
+      "A08:2021 - Software and Data Integrity Failures"
+    ],
+    "asvs": [
+      "V1.5.2"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://docs.python.org/3/library/pickle.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "case": "15-juice-eval",
+    "repo": "juice-shop",
+    "finding_id": "opengrep-220cfe5fb86ef072",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.js-eval-usage",
+    "file": "lib/xml.ts",
+    "line": 12,
+    "priority": "P1",
+    "execution_id": "a538a5bedd6cd604",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 10.093520859,
+    "duration_s": 51.237,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "21f6525f7b45fd0801b5e12fbe85e7cf8c759055e5e797383676456f45d01824",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 10.093520859,
+        "input_tokens": 4554,
+        "output_tokens": 956
+      }
+    ],
+    "operation": {
+      "execution_id": "a538a5bedd6cd604",
+      "updated_at_utc": "2026-12-27T20:31:04Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-95"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.3.2"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://nodejs.org/api/modules.html#enabling",
+      "https://nodejs.org/api/esm.html#import-expressions",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/Function"
+    ]
+  },
+  {
+    "case": "16-juice-vm",
+    "repo": "juice-shop",
+    "finding_id": "opengrep-a075268f03e45a7d",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.js-vm-code-execution",
+    "file": "lib/xml.ts",
+    "line": 38,
+    "priority": "P1",
+    "execution_id": "822d7967aad8702d",
+    "classification": "QUOTA",
+    "final_status": "PATCH_APPLY_ERROR",
+    "baseline_target_present": null,
+    "target_still_present": true,
+    "billable_verified_fix": false,
+    "billing_reported": null,
+    "attempts_used": 1,
+    "winning_attempt": null,
+    "model": "",
+    "provider": null,
+    "route": "local",
+    "latency_s": null,
+    "duration_s": 20.516,
+    "test_preset": null,
+    "test_verdict": null,
+    "final_diff_sha256": null,
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "gateway",
+        "status": "PATCH_APPLY_ERROR",
+        "error_code": "retry_quota_exceeded",
+        "error_subcode": "retry_quota_exceeded",
+        "http": 429,
+        "gateway_code": "unreported_executions_exceeded",
+        "latency_s": 0.940695832,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": null,
+    "population": "quota_excluded",
+    "cwe": [
+      "CWE-95"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.3.2"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://nodejs.org/api/vm.html",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval#never_use_eval!"
+    ]
+  },
+  {
+    "case": "17-juice-sql",
+    "repo": "juice-shop",
+    "finding_id": "opengrep-0f0f880ddf33a939",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.js-sql-concatenation",
+    "file": "data/static/codefixes/dbSchemaChallenge_3.ts",
+    "line": 11,
+    "priority": "P1",
+    "execution_id": "a4c5d073b8478f41",
+    "classification": "QUOTA",
+    "final_status": "PATCH_APPLY_ERROR",
+    "baseline_target_present": null,
+    "target_still_present": true,
+    "billable_verified_fix": false,
+    "billing_reported": null,
+    "attempts_used": 1,
+    "winning_attempt": null,
+    "model": "",
+    "provider": null,
+    "route": "local",
+    "latency_s": null,
+    "duration_s": 27.959,
+    "test_preset": null,
+    "test_verdict": null,
+    "final_diff_sha256": null,
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "gateway",
+        "status": "PATCH_APPLY_ERROR",
+        "error_code": "retry_quota_exceeded",
+        "error_subcode": "retry_quota_exceeded",
+        "http": 429,
+        "gateway_code": "unreported_executions_exceeded",
+        "latency_s": 0.833362361,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": null,
+    "population": "quota_excluded",
+    "cwe": [
+      "CWE-89"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.4"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://node-postgres.com/features/queries#parameterized-query",
+      "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "case": "18-terra-db69",
+    "repo": "terragoat",
+    "finding_id": "checkov-834ebbc6d75d78df",
+    "scanner": "checkov",
+    "rule_id": "CKV2_AWS_69",
+    "file": "terraform/aws/db-app.tf",
+    "line": 1,
+    "priority": "P1",
+    "execution_id": "e39204051db6b967",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 23.001166772,
+    "duration_s": 117.901,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "6d5690e88451ba1f0993b558d552c4e2bc38ff9b285b0afbf09c5861af5def16",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 23.001166772,
+        "input_tokens": 11851,
+        "output_tokens": 427
+      }
+    ],
+    "operation": {
+      "execution_id": "e39204051db6b967",
+      "updated_at_utc": "2026-12-27T20:33:02Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html",
+      "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_parameter_group"
+    ]
+  },
+  {
+    "case": "19-terra-es247",
+    "repo": "terragoat",
+    "finding_id": "checkov-87a6017e19c70bb3",
+    "scanner": "checkov",
+    "rule_id": "CKV_AWS_247",
+    "file": "terraform/aws/es.tf",
+    "line": 1,
+    "priority": "P1",
+    "execution_id": "7f303f639be41dca",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 14.854694195,
+    "duration_s": 117.65,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "7970cf84731151cfa97ed3842ddc9e6b181aea842fb0a8255b84c877b9a5ba9c",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 14.854694195,
+        "input_tokens": 2482,
+        "output_tokens": 1300
+      }
+    ],
+    "operation": {
+      "execution_id": "7f303f639be41dca",
+      "updated_at_utc": "2026-12-27T20:33:02Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html",
+      "https://github.com/bridgecrewio/checkov/blob/b19705339a749f00dd5c842777dc066990cb5920/checkov/terraform/checks/resource/aws/ElasticsearchEncryptionWithCMK.py"
+    ]
+  },
+  {
+    "case": "20-terra-es248",
+    "repo": "terragoat",
+    "finding_id": "checkov-ee7426e8fff1a44c",
+    "scanner": "checkov",
+    "rule_id": "CKV_AWS_248",
+    "file": "terraform/aws/es.tf",
+    "line": 1,
+    "priority": "P1",
+    "execution_id": "2643f9c903fd36b3",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 7.033661917,
+    "duration_s": 117.024,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "664a71b33305098b1101a77d1b335428df9148137e8b5d237a7b6900fd88cafe",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 7.033661917,
+        "input_tokens": 2476,
+        "output_tokens": 928
+      }
+    ],
+    "operation": {
+      "execution_id": "2643f9c903fd36b3",
+      "updated_at_utc": "2026-12-27T20:33:02Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vpc.html",
+      "https://github.com/bridgecrewio/checkov/blob/b19705339a749f00dd5c842777dc066990cb5920/checkov/terraform/checks/resource/aws/ElasticsearchDefaultSG.py"
+    ]
+  },
+  {
+    "case": "21-go-sqli",
+    "repo": "go-test-bench",
+    "finding_id": "opengrep-8f065509beb84896",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.go-sql-fmt-sprintf",
+    "file": "internal/injection/sqli/sql-injection.go",
+    "line": 56,
+    "priority": "P1",
+    "execution_id": "57f85536289b5114",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 9.412141889,
+    "duration_s": 30.303,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "1f6484bf97509e9be4a59db5f37d4c09c539b0fd9defa09d8ccc6787d047842f",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 9.412141889,
+        "input_tokens": 2728,
+        "output_tokens": 602
+      }
+    ],
+    "operation": {
+      "execution_id": "57f85536289b5114",
+      "updated_at_utc": "2026-12-27T20:32:00Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-89"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.4"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://pkg.go.dev/database/sql#DB.QueryContext",
+      "https://go.dev/doc/database/sql-injection"
+    ]
+  },
+  {
+    "case": "22-go-template",
+    "repo": "go-test-bench",
+    "finding_id": "opengrep-3077ed117a47515a",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.go-template-html-unescaped",
+    "file": "internal/common/templateFns.go",
+    "line": 66,
+    "priority": "P2",
+    "execution_id": "ec580d0491fd6cb5",
+    "classification": "QUOTA",
+    "final_status": "PATCH_APPLY_ERROR",
+    "baseline_target_present": null,
+    "target_still_present": true,
+    "billable_verified_fix": false,
+    "billing_reported": null,
+    "attempts_used": 1,
+    "winning_attempt": null,
+    "model": "",
+    "provider": null,
+    "route": "local",
+    "latency_s": null,
+    "duration_s": 10.52,
+    "test_preset": null,
+    "test_verdict": null,
+    "final_diff_sha256": null,
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "gateway",
+        "status": "PATCH_APPLY_ERROR",
+        "error_code": "retry_quota_exceeded",
+        "error_subcode": "retry_quota_exceeded",
+        "http": 429,
+        "gateway_code": "unreported_executions_exceeded",
+        "latency_s": 1.29318047,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": null,
+    "population": "quota_excluded",
+    "cwe": [
+      "CWE-79"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.1"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://pkg.go.dev/html/template#HTML",
+      "https://pkg.go.dev/html/template#hdr-Security_Model"
+    ]
+  },
+  {
+    "case": "23-go-timeout",
+    "repo": "go-test-bench",
+    "finding_id": "opengrep-ea8f09a80906a7c0",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.go-http-listenandserve-no-timeout",
+    "file": "cmd/std/app.go",
+    "line": 22,
+    "priority": "P2",
+    "execution_id": "f3e48f86345491b2",
+    "classification": "QUOTA",
+    "final_status": "PATCH_APPLY_ERROR",
+    "baseline_target_present": null,
+    "target_still_present": true,
+    "billable_verified_fix": false,
+    "billing_reported": null,
+    "attempts_used": 1,
+    "winning_attempt": null,
+    "model": "",
+    "provider": null,
+    "route": "local",
+    "latency_s": null,
+    "duration_s": 11.738,
+    "test_preset": null,
+    "test_verdict": null,
+    "final_diff_sha256": null,
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "gateway",
+        "status": "PATCH_APPLY_ERROR",
+        "error_code": "retry_quota_exceeded",
+        "error_subcode": "retry_quota_exceeded",
+        "http": 429,
+        "gateway_code": "unreported_executions_exceeded",
+        "latency_s": 2.046329133,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": null,
+    "population": "quota_excluded",
+    "cwe": [
+      "CWE-400"
+    ],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://pkg.go.dev/net/http#Server"
+    ]
+  },
+  {
+    "case": "24-rust-jwt",
+    "repo": "rustycrate",
+    "finding_id": "opengrep-2ebf5e1133126752",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.rust-p24-jwt-expiration-disabled",
+    "file": "src/auth.rs",
+    "line": 33,
+    "priority": "P1",
+    "execution_id": "a3cee2f3cb0270b3",
+    "classification": "NON_COMPARABLE",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": false,
+    "target_still_present": false,
+    "billable_verified_fix": false,
+    "billing_reported": null,
+    "attempts_used": 0,
+    "winning_attempt": null,
+    "model": "",
+    "provider": null,
+    "route": "local",
+    "latency_s": null,
+    "duration_s": 5.568,
+    "test_preset": null,
+    "test_verdict": null,
+    "final_diff_sha256": null,
+    "attempts": [],
+    "operation": null,
+    "population": "non_comparable_excluded",
+    "cwe": [
+      "CWE-613"
+    ],
+    "owasp": [
+      "A07:2021 - Identification and Authentication Failures"
+    ],
+    "asvs": [
+      "V9.2.1"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://docs.rs/jsonwebtoken/latest/jsonwebtoken/",
+      "https://www.rfc-editor.org/rfc/rfc7519"
+    ]
+  },
+  {
+    "case": "25-rust-command",
+    "repo": "rustycrate",
+    "finding_id": "opengrep-de9ba0d1aa9d243a",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.rust-cmdi-sh-c-variable",
+    "file": "src/command.rs",
+    "line": 5,
+    "priority": "P1",
+    "execution_id": "362c651d6fac375b",
+    "classification": "QUOTA",
+    "final_status": "PATCH_APPLY_ERROR",
+    "baseline_target_present": null,
+    "target_still_present": true,
+    "billable_verified_fix": false,
+    "billing_reported": null,
+    "attempts_used": 1,
+    "winning_attempt": null,
+    "model": "",
+    "provider": null,
+    "route": "local",
+    "latency_s": null,
+    "duration_s": 6.445,
+    "test_preset": null,
+    "test_verdict": null,
+    "final_diff_sha256": null,
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "gateway",
+        "status": "PATCH_APPLY_ERROR",
+        "error_code": "retry_quota_exceeded",
+        "error_subcode": "retry_quota_exceeded",
+        "http": 429,
+        "gateway_code": "unreported_executions_exceeded",
+        "latency_s": 0.862551724,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": null,
+    "population": "quota_excluded",
+    "cwe": [
+      "CWE-78"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://doc.rust-lang.org/std/process/struct.Command.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "case": "26-rust-sqli",
+    "repo": "rustycrate",
+    "finding_id": "opengrep-37c162ca637340c2",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.rust-sqli-query-format",
+    "file": "src/db.rs",
+    "line": 13,
+    "priority": "P1",
+    "execution_id": "fbcfb6a18170122c",
+    "classification": "QUOTA",
+    "final_status": "PATCH_APPLY_ERROR",
+    "baseline_target_present": null,
+    "target_still_present": true,
+    "billable_verified_fix": false,
+    "billing_reported": null,
+    "attempts_used": 1,
+    "winning_attempt": null,
+    "model": "",
+    "provider": null,
+    "route": "local",
+    "latency_s": null,
+    "duration_s": 6.722,
+    "test_preset": null,
+    "test_verdict": null,
+    "final_diff_sha256": null,
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "gateway",
+        "status": "PATCH_APPLY_ERROR",
+        "error_code": "retry_quota_exceeded",
+        "error_subcode": "retry_quota_exceeded",
+        "http": 429,
+        "gateway_code": "rate_limit_exceeded",
+        "latency_s": 0.692224741,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": null,
+    "population": "quota_excluded",
+    "cwe": [
+      "CWE-89"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.4"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://docs.rs/sqlx/latest/sqlx/fn.query.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "case": "27-java-todo-exec",
+    "repo": "java-goof",
+    "finding_id": "opengrep-a737e23c7c972379",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.java-cmdi-runtime-exec",
+    "file": "todolist-goof/todolist-core/src/main/java/io/github/todolist/core/domain/Todo.java",
+    "line": 106,
+    "priority": "P1",
+    "execution_id": "83e47ab671e62b63",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 9.716572152,
+    "duration_s": 35.501,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "271e559ae07f8fffa36c7aa5c31eed46bbdb29e919346115cce66eb9043affa5",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 9.716572152,
+        "input_tokens": 5417,
+        "output_tokens": 460
+      }
+    ],
+    "operation": {
+      "execution_id": "83e47ab671e62b63",
+      "updated_at_utc": "2026-12-27T20:33:28Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-78"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runtime.html#exec(java.lang.String)",
+      "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ProcessBuilder.html"
+    ]
+  },
+  {
+    "case": "28-java-evil-exec",
+    "repo": "java-goof",
+    "finding_id": "opengrep-6d9810e699309757",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.java-cmdi-runtime-exec",
+    "file": "log4shell-goof/log4shell-server/src/main/java/Evil.java",
+    "line": 14,
+    "priority": "P1",
+    "execution_id": "7719b4bf76a5e21f",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 15.599813594,
+    "duration_s": 56.198,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "9ea6941d9086621d2a972e7b1d70ac12997d83ecb5ea687ecb86bb28efc27d01",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 15.599813594,
+        "input_tokens": 2721,
+        "output_tokens": 694
+      }
+    ],
+    "operation": {
+      "execution_id": "7719b4bf76a5e21f",
+      "updated_at_utc": "2026-12-27T20:34:00Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-78"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runtime.html#exec(java.lang.String)",
+      "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ProcessBuilder.html"
+    ]
+  },
+  {
+    "case": "29-java-k8s-priv",
+    "repo": "java-goof",
+    "finding_id": "checkov-dca2c073f26d953c",
+    "scanner": "checkov",
+    "rule_id": "CKV_K8S_20",
+    "file": "log4shell-goof/log4shell-server/k8s/deploy.yaml",
+    "line": 7,
+    "priority": "P1",
+    "execution_id": "a6d89495c097721d",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "iac_k8s_allow_privilege_escalation_false",
+    "provider": "aadsec-online-recipe",
+    "route": "online-recipe",
+    "latency_s": 0.846262589,
+    "duration_s": 66.664,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "05c0b74042a363e58c257c53279782200e577aaf898806877b919a9f441bddde",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "iac_k8s_allow_privilege_escalation_false",
+        "provider": "aadsec-online-recipe",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 0.846262589,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": {
+      "execution_id": "a6d89495c097721d",
+      "updated_at_utc": "2026-12-27T20:34:12Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "online_recipe_comparable",
+    "cwe": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+    ]
+  },
+  {
+    "case": "30-php-sqli",
+    "repo": "DVWA",
+    "finding_id": "opengrep-9b61a534ee36f5b9",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.php-sqli-query-concat",
+    "file": "dvwa/includes/DBMS/MySQL.php",
+    "line": 37,
+    "priority": "P1",
+    "execution_id": "9de91282f572e373",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 10.190169477,
+    "duration_s": 45.776,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "f422110d6b431cfb21f259bb3e0e0292623d3d0c9df83bb7d43868d3ea57f4b5",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 10.190169477,
+        "input_tokens": 4761,
+        "output_tokens": 445
+      }
+    ],
+    "operation": {
+      "execution_id": "9de91282f572e373",
+      "updated_at_utc": "2026-12-27T20:33:51Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-89"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.4"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://www.php.net/manual/en/mysqli.quickstart.prepared-statements.php",
+      "https://www.php.net/manual/en/pdo.prepared-statements.php"
+    ]
+  },
+  {
+    "case": "31-php-command",
+    "repo": "DVWA",
+    "finding_id": "opengrep-000ec1227d0e08a5",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.php-cmdi-shell-exec",
+    "file": "vulnerabilities/api/src/HealthController.php",
+    "line": 88,
+    "priority": "P1",
+    "execution_id": "4e9c7cbfd96a6c7c",
+    "classification": "QUOTA",
+    "final_status": "PATCH_APPLY_ERROR",
+    "baseline_target_present": null,
+    "target_still_present": true,
+    "billable_verified_fix": false,
+    "billing_reported": null,
+    "attempts_used": 1,
+    "winning_attempt": null,
+    "model": "",
+    "provider": null,
+    "route": "local",
+    "latency_s": null,
+    "duration_s": 17.46,
+    "test_preset": null,
+    "test_verdict": null,
+    "final_diff_sha256": null,
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "gateway",
+        "status": "PATCH_APPLY_ERROR",
+        "error_code": "retry_quota_exceeded",
+        "error_subcode": "retry_quota_exceeded",
+        "http": 429,
+        "gateway_code": "unreported_executions_exceeded",
+        "latency_s": 0.859493749,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": null,
+    "population": "quota_excluded",
+    "cwe": [
+      "CWE-78"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://www.php.net/manual/en/function.shell-exec.php",
+      "https://www.php.net/manual/en/function.escapeshellarg.php"
+    ]
+  },
+  {
+    "case": "32-php-js-eval",
+    "repo": "DVWA",
+    "finding_id": "opengrep-ee4c2450ab6ec244",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.js-eval-usage",
+    "file": "vulnerabilities/javascript/source/high.js",
+    "line": 1,
+    "priority": "P1",
+    "execution_id": "7f19f25a2a60bf19",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 54.353131932,
+    "duration_s": 87.124,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "70cd10a140bf59d8fbb5f00656ce7d6770ef9713e5440b0ba98883a3993f9b49",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 54.353131932,
+        "input_tokens": 8844,
+        "output_tokens": 9297
+      }
+    ],
+    "operation": {
+      "execution_id": "7f19f25a2a60bf19",
+      "updated_at_utc": "2026-12-27T20:35:17Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-95"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.3.2"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://nodejs.org/api/modules.html#enabling",
+      "https://nodejs.org/api/esm.html#import-expressions",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/Function"
+    ]
+  },
+  {
+    "case": "33-csharp-antiforgery",
+    "repo": "netgoat",
+    "finding_id": "opengrep-c9a3e33e387bd0b8",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.csharp-p24-antiforgery-ignored",
+    "file": "WebGoatCore/Controllers/StatusCodeController.cs",
+    "line": 7,
+    "priority": "P1",
+    "execution_id": "192f334c9a9d0e69",
+    "classification": "NON_COMPARABLE",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": false,
+    "target_still_present": false,
+    "billable_verified_fix": false,
+    "billing_reported": null,
+    "attempts_used": 0,
+    "winning_attempt": null,
+    "model": "",
+    "provider": null,
+    "route": "local",
+    "latency_s": null,
+    "duration_s": 13.549,
+    "test_preset": null,
+    "test_verdict": null,
+    "final_diff_sha256": null,
+    "attempts": [],
+    "operation": null,
+    "population": "non_comparable_excluded",
+    "cwe": [
+      "CWE-352"
+    ],
+    "owasp": [
+      "A01:2021 - Broken Access Control"
+    ],
+    "asvs": [
+      "V3.5.1"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery",
+      "https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.ignoreantiforgerytokenattribute"
+    ]
+  },
+  {
+    "case": "34-csharp-docker-user",
+    "repo": "netgoat",
+    "finding_id": "checkov-1a53078242b056e9",
+    "scanner": "checkov",
+    "rule_id": "CKV_DOCKER_3",
+    "file": "Dockerfile",
+    "line": 1,
+    "priority": "P2",
+    "execution_id": "76fe441a6c5b9889",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "iac_dockerfile_non_root_user",
+    "provider": "aadsec-online-recipe",
+    "route": "online-recipe",
+    "latency_s": 0.696814387,
+    "duration_s": 54.445,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "35533da9ffd9899f1f1b403e4350818739b696c9fee7c9e66914b9d4b5927237",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "iac_dockerfile_non_root_user",
+        "provider": "aadsec-online-recipe",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 0.696814387,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": {
+      "execution_id": "76fe441a6c5b9889",
+      "updated_at_utc": "2026-12-27T20:34:57Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "online_recipe_comparable",
+    "cwe": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.docker.com/engine/containers/run/#user"
+    ]
+  },
+  {
+    "case": "35-csharp-unpinned",
+    "repo": "netgoat",
+    "finding_id": "zizmor-unpinned-uses-b727d070a8cb4b0f",
+    "scanner": "zizmor",
+    "rule_id": "unpinned-uses",
+    "file": ".github/workflows/dotnet.yml",
+    "line": 15,
+    "priority": "P2",
+    "execution_id": "5f5eb4150d1a332a",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 5.839993066,
+    "duration_s": 25.608,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "e60ff0afd24724c425fed41019dd1a7ccde1b0beb6542d21b2b1a0cb8c825436",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 5.839993066,
+        "input_tokens": 1172,
+        "output_tokens": 497
+      }
+    ],
+    "operation": {
+      "execution_id": "5f5eb4150d1a332a",
+      "updated_at_utc": "2026-12-27T20:34:39Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [],
+    "owasp": [],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions"
+    ]
+  },
+  {
+    "case": "36-k8s-go-exec",
+    "repo": "kubernetes-goat",
+    "finding_id": "opengrep-e14d3beace60b2a6",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.go-exec-shell-command",
+    "file": "infrastructure/health-check/main.go",
+    "line": 29,
+    "priority": "P1",
+    "execution_id": "4cefd2833239283c",
+    "classification": "QUOTA",
+    "final_status": "PATCH_APPLY_ERROR",
+    "baseline_target_present": null,
+    "target_still_present": true,
+    "billable_verified_fix": false,
+    "billing_reported": null,
+    "attempts_used": 1,
+    "winning_attempt": null,
+    "model": "",
+    "provider": null,
+    "route": "local",
+    "latency_s": null,
+    "duration_s": 14.049,
+    "test_preset": null,
+    "test_verdict": null,
+    "final_diff_sha256": null,
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "gateway",
+        "status": "PATCH_APPLY_ERROR",
+        "error_code": "retry_quota_exceeded",
+        "error_subcode": "retry_quota_exceeded",
+        "http": 429,
+        "gateway_code": "unreported_executions_exceeded",
+        "latency_s": 1.060140991,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": null,
+    "population": "quota_excluded",
+    "cwe": [
+      "CWE-78"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://pkg.go.dev/os/exec#Command",
+      "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "case": "37-k8s-priv",
+    "repo": "kubernetes-goat",
+    "finding_id": "checkov-c1c1f473676935f1",
+    "scanner": "checkov",
+    "rule_id": "CKV_K8S_20",
+    "file": "scenarios/batch-check/job.yaml",
+    "line": 1,
+    "priority": "P1",
+    "execution_id": "033514d9eb35abc6",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "iac_k8s_allow_privilege_escalation_false",
+    "provider": "aadsec-online-recipe",
+    "route": "online-recipe",
+    "latency_s": 0.831431084,
+    "duration_s": 55.094,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "9fd1482e87d5956fb13ad3f27e4c83fa34f44da7a85fa35a267dfac6ca9bc2c2",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "iac_k8s_allow_privilege_escalation_false",
+        "provider": "aadsec-online-recipe",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 0.831431084,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": {
+      "execution_id": "033514d9eb35abc6",
+      "updated_at_utc": "2026-12-27T20:35:35Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "online_recipe_comparable",
+    "cwe": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+    ]
+  },
+  {
+    "case": "38-k8s-docker-user",
+    "repo": "kubernetes-goat",
+    "finding_id": "checkov-4b42f411dff80e7d",
+    "scanner": "checkov",
+    "rule_id": "CKV_DOCKER_3",
+    "file": "infrastructure/batch-check/Dockerfile",
+    "line": 1,
+    "priority": "P2",
+    "execution_id": "16045fa7aa114410",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "iac_dockerfile_non_root_user",
+    "provider": "aadsec-online-recipe",
+    "route": "online-recipe",
+    "latency_s": 0.592022424,
+    "duration_s": 53.984,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "a9a80fb27ff061edf0db6962e2d208f36ee5d8e7592972c8a1b1890e3d64899b",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "iac_dockerfile_non_root_user",
+        "provider": "aadsec-online-recipe",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 0.592022424,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": {
+      "execution_id": "16045fa7aa114410",
+      "updated_at_utc": "2026-12-27T20:35:35Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "online_recipe_comparable",
+    "cwe": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.docker.com/engine/containers/run/#user"
+    ]
+  },
+  {
+    "case": "39-demo-ebs-cmk-serial",
+    "repo": "aadsec-demo-01",
+    "finding_id": "checkov-60121292a02d5bff",
+    "scanner": "checkov",
+    "rule_id": "CKV_AWS_189",
+    "file": "infra/main.tf",
+    "line": 6,
+    "priority": "P2",
+    "execution_id": "8a91ef2042badb9c",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 2,
+    "winning_attempt": 2,
+    "model": "gemini-4-neon",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 48.236345247,
+    "duration_s": 113.825,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "d1048dc73a5e49e2bd8fd2dd9cba4100462b16cc72a475829128bd03b2023d59",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NEW_FINDING_INTRODUCED",
+        "error_code": null,
+        "error_subcode": "new_finding_introduced",
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 5.703121598,
+        "input_tokens": 1225,
+        "output_tokens": 783
+      },
+      {
+        "n": 2,
+        "model": "gemini-4-neon",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 48.236345247,
+        "input_tokens": 1593,
+        "output_tokens": 4405
+      }
+    ],
+    "operation": {
+      "execution_id": "8a91ef2042badb9c",
+      "updated_at_utc": "2026-12-27T20:38:02Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.aws.amazon.com/AmazonEBS/latest/userguide/ebs-encryption.html",
+      "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ebs_volume"
+    ]
+  },
+  {
+    "case": "40-pygoat-pickle-serial",
+    "repo": "pygoat",
+    "finding_id": "opengrep-d2d7ba94ab388bb0",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.python-pickle-loads",
+    "file": "dockerized_labs/software_integrity_lab/app.py",
+    "line": 44,
+    "priority": "P1",
+    "execution_id": "1d964b725d104f8b",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 6.809692474,
+    "duration_s": 18.801,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "db23baa43823b25a9aa988d9007b02c109e08f22cae85018c11bad6cd07455e9",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 6.809692474,
+        "input_tokens": 2475,
+        "output_tokens": 761
+      }
+    ],
+    "operation": {
+      "execution_id": "1d964b725d104f8b",
+      "updated_at_utc": "2026-12-27T20:38:23Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-502"
+    ],
+    "owasp": [
+      "A08:2021 - Software and Data Integrity Failures"
+    ],
+    "asvs": [
+      "V1.5.2"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://docs.python.org/3/library/pickle.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "case": "41-juice-vm-serial",
+    "repo": "juice-shop",
+    "finding_id": "opengrep-a075268f03e45a7d",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.js-vm-code-execution",
+    "file": "lib/xml.ts",
+    "line": 38,
+    "priority": "P1",
+    "execution_id": "8dae0004024d5195",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 16.49559818,
+    "duration_s": 32.931,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "407e0678c2c2753513a43c66dd376957dafcb7bd9e9e9b007fb6bbe2c459c506",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 16.49559818,
+        "input_tokens": 4560,
+        "output_tokens": 1336
+      }
+    ],
+    "operation": {
+      "execution_id": "8dae0004024d5195",
+      "updated_at_utc": "2026-12-27T20:39:00Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-95"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.3.2"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://nodejs.org/api/vm.html",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval#never_use_eval!"
+    ]
+  },
+  {
+    "case": "42-juice-sql-serial",
+    "repo": "juice-shop",
+    "finding_id": "opengrep-0f0f880ddf33a939",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.js-sql-concatenation",
+    "file": "data/static/codefixes/dbSchemaChallenge_3.ts",
+    "line": 11,
+    "priority": "P1",
+    "execution_id": "948ff2b6dc84fb12",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 4.181181313,
+    "duration_s": 19.838,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "5c442af91861f63d1c250322ab333203f49ad5f6176f163d2aca2c887fec4a4b",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 4.181181313,
+        "input_tokens": 4272,
+        "output_tokens": 390
+      }
+    ],
+    "operation": {
+      "execution_id": "948ff2b6dc84fb12",
+      "updated_at_utc": "2026-12-27T20:39:22Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-89"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.4"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://node-postgres.com/features/queries#parameterized-query",
+      "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "case": "43-go-template-serial",
+    "repo": "go-test-bench",
+    "finding_id": "opengrep-3077ed117a47515a",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.go-template-html-unescaped",
+    "file": "internal/common/templateFns.go",
+    "line": 66,
+    "priority": "P2",
+    "execution_id": "a30a4618a8bba31c",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 2,
+    "winning_attempt": 2,
+    "model": "gemini-4-neon",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 60.773241214,
+    "duration_s": 85.518,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "202003d2bc0c0ed3c0126a9cc0164ecaa1fe9860b9e19df05bf05a022a3298d4",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "STILL_DETECTED",
+        "error_code": null,
+        "error_subcode": "rescan_still_detected",
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 8.16876894,
+        "input_tokens": 3946,
+        "output_tokens": 1191
+      },
+      {
+        "n": 2,
+        "model": "gemini-4-neon",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 60.773241214,
+        "input_tokens": 4349,
+        "output_tokens": 5836
+      }
+    ],
+    "operation": {
+      "execution_id": "a30a4618a8bba31c",
+      "updated_at_utc": "2026-12-27T20:40:50Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-79"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.1"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://pkg.go.dev/html/template#HTML",
+      "https://pkg.go.dev/html/template#hdr-Security_Model"
+    ]
+  },
+  {
+    "case": "44-go-timeout-serial",
+    "repo": "go-test-bench",
+    "finding_id": "opengrep-ea8f09a80906a7c0",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.go-http-listenandserve-no-timeout",
+    "file": "cmd/std/app.go",
+    "line": 22,
+    "priority": "P2",
+    "execution_id": "90278ae0338a44b6",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 2,
+    "winning_attempt": 2,
+    "model": "gemini-4-neon",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 22.000171291,
+    "duration_s": 44.963,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "8c42d16a9f69fa3bb8a6cee8a9796a62209bd39f82e66964deb3cefeb029c8a0",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NEW_FINDING_INTRODUCED",
+        "error_code": null,
+        "error_subcode": "new_finding_introduced",
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 7.154228539,
+        "input_tokens": 1717,
+        "output_tokens": 799
+      },
+      {
+        "n": 2,
+        "model": "gemini-4-neon",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 22.000171291,
+        "input_tokens": 2246,
+        "output_tokens": 2438
+      }
+    ],
+    "operation": {
+      "execution_id": "90278ae0338a44b6",
+      "updated_at_utc": "2026-12-27T20:41:42Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-400"
+    ],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://pkg.go.dev/net/http#Server"
+    ]
+  },
+  {
+    "case": "45-rust-command-serial",
+    "repo": "rustycrate",
+    "finding_id": "opengrep-de9ba0d1aa9d243a",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.rust-cmdi-sh-c-variable",
+    "file": "src/command.rs",
+    "line": 5,
+    "priority": "P1",
+    "execution_id": "437680550c429e3f",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 4.601697412,
+    "duration_s": 14.331,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "5ff904b96a13b749f75f4eb00c10ecb0fd226c4922fd0a589e7e3d0528d9d1d3",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 4.601697412,
+        "input_tokens": 1508,
+        "output_tokens": 546
+      }
+    ],
+    "operation": {
+      "execution_id": "437680550c429e3f",
+      "updated_at_utc": "2026-12-27T20:41:58Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-78"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://doc.rust-lang.org/std/process/struct.Command.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "case": "46-rust-sqli-serial",
+    "repo": "rustycrate",
+    "finding_id": "opengrep-37c162ca637340c2",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.rust-sqli-query-format",
+    "file": "src/db.rs",
+    "line": 13,
+    "priority": "P1",
+    "execution_id": "94d870c46bbad35d",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 5.654995332,
+    "duration_s": 14.869,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "842402aa6b8ac6fe35df6cdde57c6a22fd8a9c62dd0282e397e080593fba6a9f",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 5.654995332,
+        "input_tokens": 1987,
+        "output_tokens": 405
+      }
+    ],
+    "operation": {
+      "execution_id": "94d870c46bbad35d",
+      "updated_at_utc": "2026-12-27T20:42:15Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-89"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.4"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://docs.rs/sqlx/latest/sqlx/fn.query.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "case": "47-rust-file-command-serial",
+    "repo": "rustycrate",
+    "finding_id": "opengrep-c5d486ef0c890148",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.rust-cmdi-sh-c-variable",
+    "file": "src/db.rs",
+    "line": 35,
+    "priority": "P1",
+    "execution_id": "b78a1061cbf8d49b",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 7.729943239,
+    "duration_s": 17.336,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "739aac6f43ed4aa625540ef91daadca52558f68609efd333677330b7d9a44f44",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 7.729943239,
+        "input_tokens": 1996,
+        "output_tokens": 582
+      }
+    ],
+    "operation": {
+      "execution_id": "b78a1061cbf8d49b",
+      "updated_at_utc": "2026-12-27T20:42:34Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-78"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://doc.rust-lang.org/std/process/struct.Command.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "case": "48-php-command-serial",
+    "repo": "DVWA",
+    "finding_id": "opengrep-000ec1227d0e08a5",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.php-cmdi-shell-exec",
+    "file": "vulnerabilities/api/src/HealthController.php",
+    "line": 88,
+    "priority": "P1",
+    "execution_id": "13a53c020ea9396f",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 6.369767659,
+    "duration_s": 17.752,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "67b68771d259f71247ade960d55fa92f8d5c1a0da51a79d96cb156c05503d836",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 6.369767659,
+        "input_tokens": 3238,
+        "output_tokens": 630
+      }
+    ],
+    "operation": {
+      "execution_id": "13a53c020ea9396f",
+      "updated_at_utc": "2026-12-27T20:42:54Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-78"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://www.php.net/manual/en/function.shell-exec.php",
+      "https://www.php.net/manual/en/function.escapeshellarg.php"
+    ]
+  },
+  {
+    "case": "49-k8s-go-exec-serial",
+    "repo": "kubernetes-goat",
+    "finding_id": "opengrep-e14d3beace60b2a6",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.go-exec-shell-command",
+    "file": "infrastructure/health-check/main.go",
+    "line": 29,
+    "priority": "P1",
+    "execution_id": "b3816005085b570d",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 5.682397625,
+    "duration_s": 18.097,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "99aff739fbe966cd01fe8b133834428242785ae2c37dc85673fdd75bb0ec7e5c",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 5.682397625,
+        "input_tokens": 1886,
+        "output_tokens": 407
+      }
+    ],
+    "operation": {
+      "execution_id": "b3816005085b570d",
+      "updated_at_utc": "2026-12-27T20:43:13Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-78"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://pkg.go.dev/os/exec#Command",
+      "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+    ]
+  },
+  {
+    "case": "50-ci-unpinned",
+    "repo": "github-actions-goat",
+    "finding_id": "zizmor-unpinned-uses-c1dd4fe533e9e69f",
+    "scanner": "zizmor",
+    "rule_id": "unpinned-uses",
+    "file": ".github/workflows/PRTargetWorkflow.yml",
+    "line": 16,
+    "priority": "P2",
+    "execution_id": "ddcc7dd0c9bd6562",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 3.733067874,
+    "duration_s": 16.083,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "41d8a3631060c27ddaefbf4533a854972cfb0adb447e336c8c25aa7d4c3a5cf8",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 3.733067874,
+        "input_tokens": 1127,
+        "output_tokens": 405
+      }
+    ],
+    "operation": {
+      "execution_id": "ddcc7dd0c9bd6562",
+      "updated_at_utc": "2026-12-27T20:43:32Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [],
+    "owasp": [],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions"
+    ]
+  },
+  {
+    "case": "51-ci-template",
+    "repo": "github-actions-goat",
+    "finding_id": "zizmor-template-injection-666676fdb0c0749f",
+    "scanner": "zizmor",
+    "rule_id": "template-injection",
+    "file": ".github/workflows/changed-files-vulnerability-with-hr.yml",
+    "line": 36,
+    "priority": "P3",
+    "execution_id": "8edd3aa801948829",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 4.948414259,
+    "duration_s": 17.076,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "7a0eb8a6116b7b693ac624e60c39f0eb38b2857cc31ce40a5ab73bf55c3c080e",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 4.948414259,
+        "input_tokens": 1361,
+        "output_tokens": 599
+      }
+    ],
+    "operation": {
+      "execution_id": "8edd3aa801948829",
+      "updated_at_utc": "2026-12-27T20:43:51Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [],
+    "owasp": [],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://docs.zizmor.sh/audits/#template-injection",
+      "https://docs.github.com/en/actions/reference/security/secure-use#understanding-the-risk-of-script-injections"
+    ]
+  },
+  {
+    "case": "52-ci-pr-target",
+    "repo": "github-actions-goat",
+    "finding_id": "zizmor-dangerous-triggers-c964efac3a533040",
+    "scanner": "zizmor",
+    "rule_id": "dangerous-triggers",
+    "file": ".github/workflows/PRTargetWorkflow.yml",
+    "line": 4,
+    "priority": "P1",
+    "execution_id": "2feade38e0b7d15d",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 3.032511941,
+    "duration_s": 15.216,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "588b1cd2c61a3fe2758721691cc09670d8acf5cde19606082a7adae8c3915f5b",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 3.032511941,
+        "input_tokens": 1120,
+        "output_tokens": 219
+      }
+    ],
+    "operation": {
+      "execution_id": "2feade38e0b7d15d",
+      "updated_at_utc": "2026-12-27T20:44:08Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [],
+    "owasp": [],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://docs.zizmor.sh/audits/#dangerous-triggers",
+      "https://docs.github.com/en/actions/reference/security/secure-use#mitigating-the-risks-of-untrusted-code-checkout"
+    ]
+  },
+  {
+    "case": "53-ci-docker",
+    "repo": "github-actions-goat",
+    "finding_id": "checkov-71f73b616015411b",
+    "scanner": "checkov",
+    "rule_id": "CKV_DOCKER_3",
+    "file": "src/backdoor-demo/Dockerfile",
+    "line": 1,
+    "priority": "P2",
+    "execution_id": "9c3ff9c63c9e98d1",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "iac_dockerfile_non_root_user",
+    "provider": "aadsec-online-recipe",
+    "route": "online-recipe",
+    "latency_s": 0.942729927,
+    "duration_s": 41.12,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "13a358a021bf9a9aefbe616120a55bfb18063e4402d8c4e71c6e8a78fa14ded8",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "iac_dockerfile_non_root_user",
+        "provider": "aadsec-online-recipe",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 0.942729927,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "operation": {
+      "execution_id": "9c3ff9c63c9e98d1",
+      "updated_at_utc": "2026-12-27T20:44:51Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "online_recipe_comparable",
+    "cwe": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.docker.com/engine/containers/run/#user"
+    ]
+  },
+  {
+    "case": "54-demo-os-pytest-image",
+    "repo": "aadsec-demo-01",
+    "finding_id": "opengrep-dd25b5de82bc8b5f",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.python-os-system",
+    "file": "api/app.py",
+    "line": 8,
+    "priority": "P1",
+    "execution_id": "323969f4e1a31db4",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 4.899290875,
+    "duration_s": 29.361,
+    "test_preset": "pytest",
+    "test_verdict": "TESTS_PASSED",
+    "final_diff_sha256": "8ad37b59f973c339226f7e10afc50587145e916e86a22aa9bc2bd2b84a2d209c",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 4.899290875,
+        "input_tokens": 1191,
+        "output_tokens": 624
+      }
+    ],
+    "operation": {
+      "execution_id": "323969f4e1a31db4",
+      "updated_at_utc": "2026-12-27T20:45:32Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-78"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://docs.python.org/3/library/os.html#os.popen",
+      "https://docs.python.org/3/library/subprocess.html#security-considerations"
+    ]
+  },
+  {
+    "case": "55-demo-ci-pytest-image",
+    "repo": "aadsec-demo-01",
+    "finding_id": "zizmor-dangerous-triggers-0af3106937af8d84",
+    "scanner": "zizmor",
+    "rule_id": "dangerous-triggers",
+    "file": ".github/workflows/ci.yml",
+    "line": 4,
+    "priority": "P1",
+    "execution_id": "acbac0b8753d31c0",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 4.934285778,
+    "duration_s": 29.037,
+    "test_preset": "pytest",
+    "test_verdict": "TESTS_PASSED",
+    "final_diff_sha256": "68dcd8f03664ab5c06b2acfa3bd878e2c334ef953568ef46006f974c04a25beb",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 4.934285778,
+        "input_tokens": 1209,
+        "output_tokens": 309
+      }
+    ],
+    "operation": {
+      "execution_id": "acbac0b8753d31c0",
+      "updated_at_utc": "2026-12-27T20:46:04Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [],
+    "owasp": [],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://docs.zizmor.sh/audits/#dangerous-triggers",
+      "https://docs.github.com/en/actions/reference/security/secure-use#mitigating-the-risks-of-untrusted-code-checkout"
+    ]
+  },
+  {
+    "case": "56-go-timeout-swagger",
+    "repo": "go-test-bench",
+    "finding_id": "opengrep-90622ab966030273",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.go-http-listenandserve-no-timeout",
+    "file": "cmd/go-swagger/restapi/server.go",
+    "line": 199,
+    "priority": "P2",
+    "execution_id": "9ff0c2749598d31f",
+    "classification": "FAILURE",
+    "final_status": "STILL_DETECTED",
+    "baseline_target_present": true,
+    "target_still_present": true,
+    "billable_verified_fix": false,
+    "billing_reported": true,
+    "attempts_used": 3,
+    "winning_attempt": null,
+    "model": "",
+    "provider": null,
+    "route": "llm",
+    "latency_s": null,
+    "duration_s": 96.876,
+    "test_preset": null,
+    "test_verdict": null,
+    "final_diff_sha256": "904a4533f1bf1b967397b38252db44116c7b1bbabd4400d3cc78f3fc84bca907",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "STILL_DETECTED",
+        "error_code": null,
+        "error_subcode": "rescan_still_detected",
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 7.142479167,
+        "input_tokens": 8701,
+        "output_tokens": 615
+      },
+      {
+        "n": 2,
+        "model": "gemini-4-neon",
+        "provider": "vertex",
+        "status": "PATCH_APPLY_ERROR",
+        "error_code": "invalid_edits",
+        "error_subcode": "old_mismatch",
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 62.062845273,
+        "input_tokens": 9137,
+        "output_tokens": 6148
+      },
+      {
+        "n": 3,
+        "model": "kimi-k3.1",
+        "provider": "bedrock",
+        "status": "STILL_DETECTED",
+        "error_code": null,
+        "error_subcode": "rescan_still_detected",
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 12.035258908,
+        "input_tokens": 43,
+        "output_tokens": 1984
+      }
+    ],
+    "operation": {
+      "execution_id": "9ff0c2749598d31f",
+      "updated_at_utc": "2026-12-27T20:47:42Z",
+      "status": "failed",
+      "credits_used": 0
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-400"
+    ],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_version": null,
+    "references": [
+      "https://pkg.go.dev/net/http#Server"
+    ]
+  },
+  {
+    "case": "57-juice-jwt",
+    "repo": "juice-shop",
+    "finding_id": "opengrep-91e6e687bda8efc6",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.js-jwt-insecure-verify",
+    "file": "routes/verify.ts",
+    "line": 119,
+    "priority": "P1",
+    "execution_id": "dcc7083cfdd7716b",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 16.559733702,
+    "duration_s": 31.381,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "313e4c077a95ec1fefba78a0c912a4e2987f7cc6071c27322bb4a52e2138660a",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 16.559733702,
+        "input_tokens": 9361,
+        "output_tokens": 1179
+      }
+    ],
+    "operation": {
+      "execution_id": "dcc7083cfdd7716b",
+      "updated_at_utc": "2026-12-27T20:48:15Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-347"
+    ],
+    "owasp": [
+      "A07:2021 - Identification and Authentication Failures"
+    ],
+    "asvs": [
+      "V9.1.2",
+      "V6.8.2"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc7519",
+      "https://github.com/auth0/node-jsonwebtoken#jwtverifytoken-secretorpublickey-options-callback"
+    ]
+  },
+  {
+    "case": "58-pygoat-yaml",
+    "repo": "pygoat",
+    "finding_id": "opengrep-9b3d614c729ecea4",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.python-yaml-unsafe-load",
+    "file": "dockerized_labs/a9_uckv_lab/app.py",
+    "line": 62,
+    "priority": "P1",
+    "execution_id": "df8f7a3b3f189591",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 10.680008007,
+    "duration_s": 21.152,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "06277d4658bd17d065b4f2d79103f0bab4e9e7c95070758f89889555db892a2a",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 10.680008007,
+        "input_tokens": 2985,
+        "output_tokens": 337
+      }
+    ],
+    "operation": {
+      "execution_id": "df8f7a3b3f189591",
+      "updated_at_utc": "2026-12-27T20:48:38Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-502"
+    ],
+    "owasp": [
+      "A08:2021 - Software and Data Integrity Failures"
+    ],
+    "asvs": [
+      "V1.5.2"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://pyyaml.org/wiki/PyYAMLDocumentation",
+      "https://github.com/yaml/pyyaml"
+    ]
+  },
+  {
+    "case": "59-pygoat-xml",
+    "repo": "pygoat",
+    "finding_id": "opengrep-143214068f95ed5a",
+    "scanner": "opengrep",
+    "rule_id": "aadsec.python-xml-sax-external-entities",
+    "file": "dockerized_labs/xxe_lab/app.py",
+    "line": 58,
+    "priority": "P1",
+    "execution_id": "ef5a49306238164f",
+    "classification": "SUCCESS",
+    "final_status": "NOT_DETECTED_AFTER_PATCH",
+    "baseline_target_present": true,
+    "target_still_present": false,
+    "billable_verified_fix": true,
+    "billing_reported": true,
+    "attempts_used": 1,
+    "winning_attempt": 1,
+    "model": "gemini-helium",
+    "provider": "vertex",
+    "route": "llm",
+    "latency_s": 5.395288307,
+    "duration_s": 15.24,
+    "test_preset": null,
+    "test_verdict": "TESTS_SKIPPED_NOT_APPLICABLE",
+    "final_diff_sha256": "0312e67f54a6616931f73cbaf759a9d62fd25b10b3967fd311c4568038accd91",
+    "attempts": [
+      {
+        "n": 1,
+        "model": "gemini-helium",
+        "provider": "vertex",
+        "status": "NOT_DETECTED_AFTER_PATCH",
+        "error_code": null,
+        "error_subcode": null,
+        "http": null,
+        "gateway_code": null,
+        "latency_s": 5.395288307,
+        "input_tokens": 2573,
+        "output_tokens": 334
+      }
+    ],
+    "operation": {
+      "execution_id": "ef5a49306238164f",
+      "updated_at_utc": "2026-12-27T20:48:56Z",
+      "status": "succeeded",
+      "credits_used": 1
+    },
+    "population": "llm_comparable",
+    "cwe": [
+      "CWE-611"
+    ],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [
+      "V1.5.1"
+    ],
+    "asvs_version": "5.0.0",
+    "references": [
+      "https://docs.python.org/3/library/xml.sax.handler.html#xml.sax.handler.feature_external_ges",
+      "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html"
+    ]
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "name": "aadsec-demo-01",
+    "url": "https://github.com/aadieng100/aadsec-demo-01",
+    "language": "Demo",
+    "commit_sha": "30f83f0a5c98d05e92512d7226713cd15e2d3d5e",
+    "exit_code": 0
+  },
+  {
+    "name": "pygoat",
+    "url": "https://github.com/adeyosemanputra/pygoat",
+    "language": "Python",
+    "commit_sha": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "exit_code": 0
+  },
+  {
+    "name": "juice-shop",
+    "url": "https://github.com/juice-shop/juice-shop",
+    "language": "JavaScript/TypeScript",
+    "commit_sha": "2ce4a9b3f6eabb27affe2cdb80cee71958142ac2",
+    "exit_code": 0
+  },
+  {
+    "name": "terragoat",
+    "url": "https://github.com/bridgecrewio/terragoat",
+    "language": "Terraform",
+    "commit_sha": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+    "exit_code": 0
+  },
+  {
+    "name": "go-test-bench",
+    "url": "https://github.com/Contrast-Security-OSS/go-test-bench",
+    "language": "Go",
+    "commit_sha": "92445700823205281369911a72b7127f18c8c9ed",
+    "exit_code": 0
+  },
+  {
+    "name": "rustycrate",
+    "url": "https://github.com/cx-sean-carroll/rustycrate",
+    "language": "Rust",
+    "commit_sha": "23c64b019d37b0b3f4e4b3f91587619b884575fd",
+    "exit_code": 0
+  },
+  {
+    "name": "java-goof",
+    "url": "https://github.com/snyk/java-goof",
+    "language": "Java",
+    "commit_sha": "f5719ae0f757a7482e54d1ebda945dd304cf2529",
+    "exit_code": 0
+  },
+  {
+    "name": "DVWA",
+    "url": "https://github.com/digininja/DVWA",
+    "language": "PHP",
+    "commit_sha": "5c41a21910ff71d9aabfa356193c2fb9af035661",
+    "exit_code": 0
+  },
+  {
+    "name": "netgoat",
+    "url": "https://github.com/m3im3i/netgoat",
+    "language": "C#",
+    "commit_sha": "350a4075d0352e799ef7197e1713f98dae37fa36",
+    "exit_code": 0,
+    "note": "Public fork of unavailable OWASP/NetGoat."
+  },
+  {
+    "name": "kubernetes-goat",
+    "url": "https://github.com/madhuakula/kubernetes-goat",
+    "language": "Kubernetes/Docker",
+    "commit_sha": "723a0db478f050d173d23b4ce5044b65bce0bdd0",
+    "exit_code": 0
+  },
+  {
+    "name": "github-actions-goat",
+    "url": "https://github.com/step-security/github-actions-goat",
+    "language": "GitHub Actions",
+    "commit_sha": "4da23c8602b4589bacdf7de77240113e02cdb884",
+    "exit_code": 0
+  }
+]

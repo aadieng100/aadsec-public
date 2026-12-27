@@ -1,0 +1,1653 @@
+[
+  {
+    "cwe": [],
+    "cwe_urls": [],
+    "owasp": [],
+    "asvs": [],
+    "asvs_urls": [],
+    "references": [
+      "https://docs.zizmor.sh/audits/#template-injection",
+      "https://docs.github.com/en/actions/reference/security/secure-use#understanding-the-risk-of-script-injections"
+    ],
+    "note": "Zizmor audits and GitHub security guidance; no automatic CWE or ASVS mapping.",
+    "rule_id": "template-injection",
+    "family": "CI-EXPR-01",
+    "scanner": [
+      "zizmor"
+    ],
+    "cycles_evaluated": 2,
+    "cycles_success": 2,
+    "llm_success": 2,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 7.269,
+    "repos": [
+      "aadsec-demo-01",
+      "github-actions-goat"
+    ],
+    "targets": [
+      ".github/workflows/changed-files-vulnerability-with-hr.yml:36",
+      ".github/workflows/ci.yml:15"
+    ],
+    "execution_ids": [
+      "a23399aaa29bde1d",
+      "8edd3aa801948829"
+    ],
+    "status": "measured_success",
+    "asvs_version": null,
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [],
+    "cwe_urls": [],
+    "owasp": [],
+    "asvs": [],
+    "asvs_urls": [],
+    "references": [
+      "https://docs.github.com/en/actions/reference/security/secure-use",
+      "https://docs.zizmor.sh/audits/"
+    ],
+    "note": "Zizmor audits and GitHub security guidance; no automatic CWE or ASVS mapping.",
+    "rule_id": "CKV_GHA_2",
+    "family": "CI-GHA-02",
+    "scanner": [
+      "checkov"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 3.46,
+    "repos": [
+      "aadsec-demo-01"
+    ],
+    "targets": [
+      ".github/workflows/ci.yml:14"
+    ],
+    "execution_ids": [
+      "9fd0553119aefc8d"
+    ],
+    "status": "measured_success",
+    "asvs_version": null,
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [],
+    "cwe_urls": [],
+    "owasp": [],
+    "asvs": [],
+    "asvs_urls": [],
+    "references": [
+      "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions"
+    ],
+    "note": "Zizmor audits and GitHub security guidance; no automatic CWE or ASVS mapping.",
+    "rule_id": "unpinned-uses",
+    "family": "CI-PIN-01",
+    "scanner": [
+      "zizmor"
+    ],
+    "cycles_evaluated": 2,
+    "cycles_success": 2,
+    "llm_success": 2,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 4.787,
+    "repos": [
+      "github-actions-goat",
+      "netgoat"
+    ],
+    "targets": [
+      ".github/workflows/PRTargetWorkflow.yml:16",
+      ".github/workflows/dotnet.yml:15"
+    ],
+    "execution_ids": [
+      "5f5eb4150d1a332a",
+      "ddcc7dd0c9bd6562"
+    ],
+    "status": "measured_success",
+    "asvs_version": null,
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [],
+    "cwe_urls": [],
+    "owasp": [],
+    "asvs": [],
+    "asvs_urls": [],
+    "references": [
+      "https://docs.zizmor.sh/audits/#dangerous-triggers",
+      "https://docs.github.com/en/actions/reference/security/secure-use#mitigating-the-risks-of-untrusted-code-checkout"
+    ],
+    "note": "Zizmor audits and GitHub security guidance; no automatic CWE or ASVS mapping.",
+    "rule_id": "dangerous-triggers",
+    "family": "CI-TRIGGER-01",
+    "scanner": [
+      "zizmor"
+    ],
+    "cycles_evaluated": 4,
+    "cycles_success": 4,
+    "llm_success": 4,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 5.95,
+    "repos": [
+      "aadsec-demo-01",
+      "github-actions-goat"
+    ],
+    "targets": [
+      ".github/workflows/PRTargetWorkflow.yml:4",
+      ".github/workflows/ci.yml:4"
+    ],
+    "execution_ids": [
+      "2d3c7f4c82ce33d3",
+      "4cd8054ecef4d9c7",
+      "2feade38e0b7d15d",
+      "acbac0b8753d31c0"
+    ],
+    "status": "measured_success",
+    "asvs_version": null,
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-352"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/352.html"
+    ],
+    "owasp": [
+      "A01:2021 - Broken Access Control"
+    ],
+    "asvs": [
+      "V3.5.1"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery",
+      "https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.ignoreantiforgerytokenattribute"
+    ],
+    "note": "P24 rule missing from the basic rescan; cycle is non-comparable, not a success.",
+    "rule_id": "aadsec.csharp-p24-antiforgery-ignored",
+    "family": "CSHARP-CSRF-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 0,
+    "llm_success": 0,
+    "non_comparable": 1,
+    "success_rate": 0.0,
+    "winning_attempts": [],
+    "models": [],
+    "median_winning_latency_s": null,
+    "repos": [
+      "netgoat"
+    ],
+    "targets": [
+      "WebGoatCore/Controllers/StatusCodeController.cs:7"
+    ],
+    "execution_ids": [
+      "192f334c9a9d0e69"
+    ],
+    "status": "non_comparable",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-78"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/78.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://pkg.go.dev/os/exec#Command",
+      "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+    ],
+    "note": "",
+    "rule_id": "G204",
+    "family": "GO-EXEC-01",
+    "scanner": [
+      "gosec"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      2
+    ],
+    "models": [
+      "gemini-4-neon"
+    ],
+    "median_winning_latency_s": 33.088,
+    "repos": [
+      "aadsec-demo-01"
+    ],
+    "targets": [
+      "main.go:10"
+    ],
+    "execution_ids": [
+      "cad8f13739ee02ea"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-78"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/78.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://pkg.go.dev/os/exec#Command",
+      "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+    ],
+    "note": "",
+    "rule_id": "aadsec.go-exec-shell-command",
+    "family": "GO-EXEC-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 5.682,
+    "repos": [
+      "kubernetes-goat"
+    ],
+    "targets": [
+      "infrastructure/health-check/main.go:29"
+    ],
+    "execution_ids": [
+      "b3816005085b570d"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-400"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/400.html"
+    ],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_urls": [],
+    "references": [
+      "https://pkg.go.dev/net/http#Server"
+    ],
+    "note": "Cycle 56 remains STILL_DETECTED after new(http.Server) plus subsequent ReadHeaderTimeout assignments; rule only recognizes literal fields.",
+    "rule_id": "aadsec.go-http-listenandserve-no-timeout",
+    "family": "GO-HTTP-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 2,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 0.5,
+    "winning_attempts": [
+      2
+    ],
+    "models": [
+      "gemini-4-neon"
+    ],
+    "median_winning_latency_s": 22.0,
+    "repos": [
+      "go-test-bench"
+    ],
+    "targets": [
+      "cmd/go-swagger/restapi/server.go:199",
+      "cmd/std/app.go:22"
+    ],
+    "execution_ids": [
+      "90278ae0338a44b6",
+      "9ff0c2749598d31f"
+    ],
+    "status": "partial_failure",
+    "asvs_version": null,
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-89"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/89.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.4"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://pkg.go.dev/database/sql#DB.QueryContext",
+      "https://go.dev/doc/database/sql-injection"
+    ],
+    "note": "",
+    "rule_id": "aadsec.go-sql-fmt-sprintf",
+    "family": "GO-SQL-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 9.412,
+    "repos": [
+      "go-test-bench"
+    ],
+    "targets": [
+      "internal/injection/sqli/sql-injection.go:56"
+    ],
+    "execution_ids": [
+      "57f85536289b5114"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-79"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/79.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.1"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://pkg.go.dev/html/template#HTML",
+      "https://pkg.go.dev/html/template#hdr-Security_Model"
+    ],
+    "note": "This is output escaping/XSS, not zizmor template-injection.",
+    "rule_id": "aadsec.go-template-html-unescaped",
+    "family": "GO-TEMPLATE-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      2
+    ],
+    "models": [
+      "gemini-4-neon"
+    ],
+    "median_winning_latency_s": 60.773,
+    "repos": [
+      "go-test-bench"
+    ],
+    "targets": [
+      "internal/common/templateFns.go:66"
+    ],
+    "execution_ids": [
+      "a30a4618a8bba31c"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [],
+    "cwe_urls": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_urls": [],
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.docker.com/engine/containers/run/#user"
+    ],
+    "note": "The rule does not prove that the configured UID is non-root.",
+    "rule_id": "CKV_DOCKER_3",
+    "family": "IAC-DOCKER-01",
+    "scanner": [
+      "checkov"
+    ],
+    "cycles_evaluated": 3,
+    "cycles_success": 3,
+    "llm_success": 0,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "iac_dockerfile_non_root_user"
+    ],
+    "median_winning_latency_s": 0.697,
+    "repos": [
+      "github-actions-goat",
+      "kubernetes-goat",
+      "netgoat"
+    ],
+    "targets": [
+      "Dockerfile:1",
+      "infrastructure/batch-check/Dockerfile:1",
+      "src/backdoor-demo/Dockerfile:1"
+    ],
+    "execution_ids": [
+      "76fe441a6c5b9889",
+      "16045fa7aa114410",
+      "9c3ff9c63c9e98d1"
+    ],
+    "status": "measured_success",
+    "asvs_version": null,
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [],
+    "cwe_urls": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_urls": [],
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.aws.amazon.com/AmazonEBS/latest/userguide/ebs-encryption.html",
+      "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ebs_volume"
+    ],
+    "note": "EBS CMK: encryption and CMK are distinct controls from the generic encryption check.",
+    "rule_id": "CKV_AWS_189",
+    "family": "IAC-EBS-CMK-01",
+    "scanner": [
+      "checkov"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      2
+    ],
+    "models": [
+      "gemini-4-neon"
+    ],
+    "median_winning_latency_s": 48.236,
+    "repos": [
+      "aadsec-demo-01"
+    ],
+    "targets": [
+      "infra/main.tf:6"
+    ],
+    "execution_ids": [
+      "8a91ef2042badb9c"
+    ],
+    "status": "measured_success",
+    "asvs_version": null,
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [],
+    "cwe_urls": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_urls": [],
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.aws.amazon.com/AmazonEBS/latest/userguide/ebs-encryption.html",
+      "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ebs_volume"
+    ],
+    "note": "IaC controls use provider and Checkov references, not inferred ASVS requirements.",
+    "rule_id": "CKV_AWS_3",
+    "family": "IAC-EBS-ENC-01",
+    "scanner": [
+      "checkov"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 0,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "iac_ebs_encrypted_true"
+    ],
+    "median_winning_latency_s": 0.698,
+    "repos": [
+      "aadsec-demo-01"
+    ],
+    "targets": [
+      "infra/main.tf:6"
+    ],
+    "execution_ids": [
+      "c961a21cd25fbd13"
+    ],
+    "status": "measured_success",
+    "asvs_version": null,
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [],
+    "cwe_urls": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_urls": [],
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html",
+      "https://github.com/bridgecrewio/checkov/blob/b19705339a749f00dd5c842777dc066990cb5920/checkov/terraform/checks/resource/aws/ElasticsearchEncryptionWithCMK.py"
+    ],
+    "note": "CMK Elasticsearch/OpenSearch. Not CKV2_AWS_64 and not a KMS policy requirement.",
+    "rule_id": "CKV_AWS_247",
+    "family": "IAC-ES-CMK-01",
+    "scanner": [
+      "checkov"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 14.855,
+    "repos": [
+      "terragoat"
+    ],
+    "targets": [
+      "terraform/aws/es.tf:1"
+    ],
+    "execution_ids": [
+      "7f303f639be41dca"
+    ],
+    "status": "measured_success",
+    "asvs_version": null,
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [],
+    "cwe_urls": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_urls": [],
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vpc.html",
+      "https://github.com/bridgecrewio/checkov/blob/b19705339a749f00dd5c842777dc066990cb5920/checkov/terraform/checks/resource/aws/ElasticsearchDefaultSG.py"
+    ],
+    "note": "Non-default security group. Not a KMS rule; observed diff still needs VPC and plan review.",
+    "rule_id": "CKV_AWS_248",
+    "family": "IAC-ES-SG-01",
+    "scanner": [
+      "checkov"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 7.034,
+    "repos": [
+      "terragoat"
+    ],
+    "targets": [
+      "terraform/aws/es.tf:1"
+    ],
+    "execution_ids": [
+      "2643f9c903fd36b3"
+    ],
+    "status": "measured_success",
+    "asvs_version": null,
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [],
+    "cwe_urls": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_urls": [],
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+    ],
+    "note": "IaC controls use provider and Checkov references, not inferred ASVS requirements.",
+    "rule_id": "CKV_K8S_20",
+    "family": "IAC-K8S-01",
+    "scanner": [
+      "checkov"
+    ],
+    "cycles_evaluated": 2,
+    "cycles_success": 2,
+    "llm_success": 0,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "iac_k8s_allow_privilege_escalation_false"
+    ],
+    "median_winning_latency_s": 0.839,
+    "repos": [
+      "java-goof",
+      "kubernetes-goat"
+    ],
+    "targets": [
+      "log4shell-goof/log4shell-server/k8s/deploy.yaml:7",
+      "scenarios/batch-check/job.yaml:1"
+    ],
+    "execution_ids": [
+      "a6d89495c097721d",
+      "033514d9eb35abc6"
+    ],
+    "status": "measured_success",
+    "asvs_version": null,
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [],
+    "cwe_urls": [],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [],
+    "asvs_urls": [],
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html",
+      "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_parameter_group"
+    ],
+    "note": "IaC controls use provider and Checkov references, not inferred ASVS requirements.",
+    "rule_id": "CKV2_AWS_69",
+    "family": "IAC-RDS-TLS-01",
+    "scanner": [
+      "checkov"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 23.001,
+    "repos": [
+      "terragoat"
+    ],
+    "targets": [
+      "terraform/aws/db-app.tf:1"
+    ],
+    "execution_ids": [
+      "e39204051db6b967"
+    ],
+    "status": "measured_success",
+    "asvs_version": null,
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-78"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/78.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runtime.html#exec(java.lang.String)",
+      "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ProcessBuilder.html"
+    ],
+    "note": "Runtime.exec(String) is not automatically a shell.",
+    "rule_id": "aadsec.java-cmdi-runtime-exec",
+    "family": "JAVA-EXEC-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 2,
+    "cycles_success": 2,
+    "llm_success": 2,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 12.658,
+    "repos": [
+      "java-goof"
+    ],
+    "targets": [
+      "log4shell-goof/log4shell-server/src/main/java/Evil.java:14",
+      "todolist-goof/todolist-core/src/main/java/io/github/todolist/core/domain/Todo.java:106"
+    ],
+    "execution_ids": [
+      "83e47ab671e62b63",
+      "7719b4bf76a5e21f"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-95"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/95.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.3.2"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://nodejs.org/api/modules.html#enabling",
+      "https://nodejs.org/api/esm.html#import-expressions",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/Function"
+    ],
+    "note": "",
+    "rule_id": "aadsec.js-eval-usage",
+    "family": "JS-EVAL-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 2,
+    "cycles_success": 2,
+    "llm_success": 2,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 32.223,
+    "repos": [
+      "DVWA",
+      "juice-shop"
+    ],
+    "targets": [
+      "lib/xml.ts:12",
+      "vulnerabilities/javascript/source/high.js:1"
+    ],
+    "execution_ids": [
+      "a538a5bedd6cd604",
+      "7f19f25a2a60bf19"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-347"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/347.html"
+    ],
+    "owasp": [
+      "A07:2021 - Identification and Authentication Failures"
+    ],
+    "asvs": [
+      "V9.1.2",
+      "V6.8.2"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc7519",
+      "https://github.com/auth0/node-jsonwebtoken#jwtverifytoken-secretorpublickey-options-callback"
+    ],
+    "note": "",
+    "rule_id": "aadsec.js-jwt-insecure-verify",
+    "family": "JS-JWT-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 16.56,
+    "repos": [
+      "juice-shop"
+    ],
+    "targets": [
+      "routes/verify.ts:119"
+    ],
+    "execution_ids": [
+      "dcc7083cfdd7716b"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-89"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/89.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.4"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://node-postgres.com/features/queries#parameterized-query",
+      "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    ],
+    "note": "",
+    "rule_id": "aadsec.js-sql-concatenation",
+    "family": "JS-SQL-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 4.181,
+    "repos": [
+      "juice-shop"
+    ],
+    "targets": [
+      "data/static/codefixes/dbSchemaChallenge_3.ts:11"
+    ],
+    "execution_ids": [
+      "948ff2b6dc84fb12"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-95"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/95.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.3.2"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://nodejs.org/api/vm.html",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval#never_use_eval!"
+    ],
+    "note": "",
+    "rule_id": "aadsec.js-vm-code-execution",
+    "family": "JS-VM-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 16.496,
+    "repos": [
+      "juice-shop"
+    ],
+    "targets": [
+      "lib/xml.ts:38"
+    ],
+    "execution_ids": [
+      "8dae0004024d5195"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-78"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/78.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://www.php.net/manual/en/function.shell-exec.php",
+      "https://www.php.net/manual/en/function.escapeshellarg.php"
+    ],
+    "note": "escapeshellarg is not an authorization policy.",
+    "rule_id": "aadsec.php-cmdi-shell-exec",
+    "family": "PHP-CMD-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 6.37,
+    "repos": [
+      "DVWA"
+    ],
+    "targets": [
+      "vulnerabilities/api/src/HealthController.php:88"
+    ],
+    "execution_ids": [
+      "13a53c020ea9396f"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-95"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/95.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.3.2"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://www.php.net/manual/en/function.json-encode.php",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval#never_use_eval!"
+    ],
+    "note": "",
+    "rule_id": "aadsec.php-js-eval-usage",
+    "family": "PHP-JS-01",
+    "scanner": [],
+    "cycles_evaluated": 0,
+    "cycles_success": 0,
+    "llm_success": 0,
+    "non_comparable": 0,
+    "success_rate": null,
+    "winning_attempts": [],
+    "models": [],
+    "median_winning_latency_s": null,
+    "repos": [],
+    "targets": [],
+    "execution_ids": [],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-89"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/89.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.4"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://www.php.net/manual/en/mysqli.quickstart.prepared-statements.php",
+      "https://www.php.net/manual/en/pdo.prepared-statements.php"
+    ],
+    "note": "",
+    "rule_id": "aadsec.php-sqli-query-concat",
+    "family": "PHP-SQL-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 10.19,
+    "repos": [
+      "DVWA"
+    ],
+    "targets": [
+      "dvwa/includes/DBMS/MySQL.php:37"
+    ],
+    "execution_ids": [
+      "9de91282f572e373"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-502"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/502.html"
+    ],
+    "owasp": [
+      "A08:2021 - Software and Data Integrity Failures"
+    ],
+    "asvs": [
+      "V1.5.2"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://docs.python.org/3/library/pickle.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html"
+    ],
+    "note": "",
+    "rule_id": "aadsec.python-pickle-loads",
+    "family": "PY-SERIAL-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 6.81,
+    "repos": [
+      "pygoat"
+    ],
+    "targets": [
+      "dockerized_labs/software_integrity_lab/app.py:44"
+    ],
+    "execution_ids": [
+      "1d964b725d104f8b"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-78"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/78.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://docs.python.org/3/library/os.html#os.popen",
+      "https://docs.python.org/3/library/subprocess.html#security-considerations"
+    ],
+    "note": "",
+    "rule_id": "aadsec.python-os-system",
+    "family": "PY-SHELL-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 3,
+    "cycles_success": 3,
+    "llm_success": 3,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 4.899,
+    "repos": [
+      "aadsec-demo-01"
+    ],
+    "targets": [
+      "api/app.py:8"
+    ],
+    "execution_ids": [
+      "cab73de09181f058",
+      "a436ec7d4c425583",
+      "323969f4e1a31db4"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-78"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/78.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://bandit.readthedocs.io/en/latest/plugins/b602_subprocess_popen_with_shell_equals_true.html",
+      "https://bandit.readthedocs.io/en/latest/plugins/b603_subprocess_without_shell_equals_true.html"
+    ],
+    "note": "A B602 to B603 change is not a verified fix; rescan the whole file.",
+    "rule_id": "B602",
+    "family": "PY-SHELL-02",
+    "scanner": [
+      "bandit"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      2
+    ],
+    "models": [
+      "kimi-k3.1"
+    ],
+    "median_winning_latency_s": 59.551,
+    "repos": [
+      "pygoat"
+    ],
+    "targets": [
+      "dockerized_labs/command_injection_lab/app.py:30"
+    ],
+    "execution_ids": [
+      "04a4df773875de2f"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-78"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/78.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://docs.python.org/3/library/subprocess.html#security-considerations",
+      "https://bandit.readthedocs.io/en/latest/plugins/b602_subprocess_popen_with_shell_equals_true.html"
+    ],
+    "note": "",
+    "rule_id": "aadsec.python-subprocess-shell-true",
+    "family": "PY-SHELL-02",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      2
+    ],
+    "models": [
+      "gemini-4-neon"
+    ],
+    "median_winning_latency_s": 51.21,
+    "repos": [
+      "pygoat"
+    ],
+    "targets": [
+      "dockerized_labs/command_injection_lab/app.py:29"
+    ],
+    "execution_ids": [
+      "fd1933f82e57fc82"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-611"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/611.html"
+    ],
+    "owasp": [
+      "A05:2021 - Security Misconfiguration"
+    ],
+    "asvs": [
+      "V1.5.1"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://docs.python.org/3/library/xml.sax.handler.html#xml.sax.handler.feature_external_ges",
+      "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html"
+    ],
+    "note": "",
+    "rule_id": "aadsec.python-xml-sax-external-entities",
+    "family": "PY-XML-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 5.395,
+    "repos": [
+      "pygoat"
+    ],
+    "targets": [
+      "dockerized_labs/xxe_lab/app.py:58"
+    ],
+    "execution_ids": [
+      "ef5a49306238164f"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-502"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/502.html"
+    ],
+    "owasp": [
+      "A08:2021 - Software and Data Integrity Failures"
+    ],
+    "asvs": [
+      "V1.5.2"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://pyyaml.org/wiki/PyYAMLDocumentation",
+      "https://github.com/yaml/pyyaml"
+    ],
+    "note": "",
+    "rule_id": "aadsec.python-yaml-unsafe-load",
+    "family": "PY-YAML-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 10.68,
+    "repos": [
+      "pygoat"
+    ],
+    "targets": [
+      "dockerized_labs/a9_uckv_lab/app.py:62"
+    ],
+    "execution_ids": [
+      "df8f7a3b3f189591"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-78"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/78.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.5"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://doc.rust-lang.org/std/process/struct.Command.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+    ],
+    "note": "Removing sh -c is not an executable allowlist; split_whitespace is not a general-purpose recipe.",
+    "rule_id": "aadsec.rust-cmdi-sh-c-variable",
+    "family": "RUST-CMD-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 2,
+    "cycles_success": 2,
+    "llm_success": 2,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 6.166,
+    "repos": [
+      "rustycrate"
+    ],
+    "targets": [
+      "src/command.rs:5",
+      "src/db.rs:35"
+    ],
+    "execution_ids": [
+      "437680550c429e3f",
+      "b78a1061cbf8d49b"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-613"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/613.html"
+    ],
+    "owasp": [
+      "A07:2021 - Identification and Authentication Failures"
+    ],
+    "asvs": [
+      "V9.2.1"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://docs.rs/jsonwebtoken/latest/jsonwebtoken/",
+      "https://www.rfc-editor.org/rfc/rfc7519"
+    ],
+    "note": "P24 rule missing from the basic rescan; cycle is non-comparable. CWE-613 is deprecated in CWE 5.1.",
+    "rule_id": "aadsec.rust-p24-jwt-expiration-disabled",
+    "family": "RUST-JWT-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 0,
+    "llm_success": 0,
+    "non_comparable": 1,
+    "success_rate": 0.0,
+    "winning_attempts": [],
+    "models": [],
+    "median_winning_latency_s": null,
+    "repos": [
+      "rustycrate"
+    ],
+    "targets": [
+      "src/auth.rs:33"
+    ],
+    "execution_ids": [
+      "a3cee2f3cb0270b3"
+    ],
+    "status": "non_comparable",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  },
+  {
+    "cwe": [
+      "CWE-89"
+    ],
+    "cwe_urls": [
+      "https://cwe.mitre.org/data/definitions/89.html"
+    ],
+    "owasp": [
+      "A03:2021 - Injection"
+    ],
+    "asvs": [
+      "V1.2.4"
+    ],
+    "asvs_urls": [
+      "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+    ],
+    "references": [
+      "https://docs.rs/sqlx/latest/sqlx/fn.query.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    ],
+    "note": "",
+    "rule_id": "aadsec.rust-sqli-query-format",
+    "family": "RUST-SQL-01",
+    "scanner": [
+      "opengrep"
+    ],
+    "cycles_evaluated": 1,
+    "cycles_success": 1,
+    "llm_success": 1,
+    "non_comparable": 0,
+    "success_rate": 1.0,
+    "winning_attempts": [
+      1
+    ],
+    "models": [
+      "gemini-helium"
+    ],
+    "median_winning_latency_s": 5.655,
+    "repos": [
+      "rustycrate"
+    ],
+    "targets": [
+      "src/db.rs:13"
+    ],
+    "execution_ids": [
+      "94d870c46bbad35d"
+    ],
+    "status": "measured_success",
+    "asvs_version": "5.0.0",
+    "evidence": "evidence/cycles/*.json; evidence/artifacts/*/ai-findings.json"
+  }
+]

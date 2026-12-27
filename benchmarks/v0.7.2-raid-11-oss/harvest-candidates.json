@@ -1,0 +1,198 @@
+[
+  {
+    "id": "CI-PIN-01",
+    "rule_id": "unpinned-uses",
+    "kind": "review_required",
+    "references": [
+      "https://docs.zizmor.sh/audits/#unpinned-uses",
+      "https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions"
+    ],
+    "reason": "Zizmor audits and GitHub security guidance; no automatic CWE or ASVS mapping.",
+    "execution_ids": [
+      "5f5eb4150d1a332a",
+      "ddcc7dd0c9bd6562"
+    ]
+  },
+  {
+    "id": "CI-TRIGGER-01",
+    "rule_id": "dangerous-triggers",
+    "kind": "review_required",
+    "references": [
+      "https://docs.zizmor.sh/audits/#dangerous-triggers",
+      "https://docs.github.com/en/actions/reference/security/secure-use#mitigating-the-risks-of-untrusted-code-checkout"
+    ],
+    "reason": "Zizmor audits and GitHub security guidance; no automatic CWE or ASVS mapping.",
+    "execution_ids": [
+      "2d3c7f4c82ce33d3",
+      "4cd8054ecef4d9c7",
+      "2feade38e0b7d15d",
+      "acbac0b8753d31c0"
+    ]
+  },
+  {
+    "id": "CSHARP-CSRF-01",
+    "rule_id": "aadsec.csharp-p24-antiforgery-ignored",
+    "kind": "review_required",
+    "references": [
+      "https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery",
+      "https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.ignoreantiforgerytokenattribute"
+    ],
+    "reason": "P24 rule missing from the basic rescan; cycle is non-comparable, not a success.",
+    "execution_ids": [
+      "192f334c9a9d0e69"
+    ]
+  },
+  {
+    "id": "GO-HTTP-01",
+    "rule_id": "aadsec.go-http-listenandserve-no-timeout",
+    "kind": "review_required",
+    "references": [
+      "https://pkg.go.dev/net/http#Server"
+    ],
+    "reason": "Cycle 56 remains STILL_DETECTED after new(http.Server) plus subsequent ReadHeaderTimeout assignments; rule only recognizes literal fields.",
+    "execution_ids": [
+      "90278ae0338a44b6",
+      "9ff0c2749598d31f"
+    ]
+  },
+  {
+    "id": "IAC-ES-CMK-01",
+    "rule_id": "CKV_AWS_247",
+    "kind": "review_required",
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html",
+      "https://github.com/bridgecrewio/checkov/blob/b19705339a749f00dd5c842777dc066990cb5920/checkov/terraform/checks/resource/aws/ElasticsearchEncryptionWithCMK.py"
+    ],
+    "reason": "CMK Elasticsearch/OpenSearch. Not CKV2_AWS_64 and not a KMS policy requirement.",
+    "execution_ids": [
+      "7f303f639be41dca"
+    ]
+  },
+  {
+    "id": "IAC-ES-SG-01",
+    "rule_id": "CKV_AWS_248",
+    "kind": "review_required",
+    "references": [
+      "https://www.checkov.io/5.Policy%20Index/all.html",
+      "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vpc.html",
+      "https://github.com/bridgecrewio/checkov/blob/b19705339a749f00dd5c842777dc066990cb5920/checkov/terraform/checks/resource/aws/ElasticsearchDefaultSG.py"
+    ],
+    "reason": "Non-default security group. Not a KMS rule; observed diff still needs VPC and plan review.",
+    "execution_ids": [
+      "2643f9c903fd36b3"
+    ]
+  },
+  {
+    "id": "JS-EVAL-01",
+    "rule_id": "aadsec.js-eval-usage",
+    "kind": "review_required",
+    "references": [
+      "https://nodejs.org/api/modules.html#enabling",
+      "https://nodejs.org/api/esm.html#import-expressions",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/Function"
+    ],
+    "reason": "Requires manual semantic review before automatic recipe use.",
+    "execution_ids": [
+      "a538a5bedd6cd604",
+      "7f19f25a2a60bf19"
+    ]
+  },
+  {
+    "id": "PY-SERIAL-01",
+    "rule_id": "aadsec.python-pickle-loads",
+    "kind": "review_required",
+    "references": [
+      "https://docs.python.org/3/library/pickle.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html"
+    ],
+    "reason": "Requires manual semantic review before automatic recipe use.",
+    "execution_ids": [
+      "1d964b725d104f8b"
+    ]
+  },
+  {
+    "id": "RUST-CMD-01",
+    "rule_id": "aadsec.rust-cmdi-sh-c-variable",
+    "kind": "review_required",
+    "references": [
+      "https://doc.rust-lang.org/std/process/struct.Command.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+    ],
+    "reason": "Removing sh -c is not an executable allowlist; split_whitespace is not a general-purpose recipe.",
+    "execution_ids": [
+      "437680550c429e3f",
+      "b78a1061cbf8d49b"
+    ]
+  },
+  {
+    "id": "RUST-JWT-01",
+    "rule_id": "aadsec.rust-p24-jwt-expiration-disabled",
+    "kind": "review_required",
+    "references": [
+      "https://docs.rs/jsonwebtoken/latest/jsonwebtoken/",
+      "https://www.rfc-editor.org/rfc/rfc7519"
+    ],
+    "reason": "P24 rule missing from the basic rescan; cycle is non-comparable. CWE-613 is deprecated in CWE 5.1.",
+    "execution_ids": [
+      "a3cee2f3cb0270b3"
+    ]
+  },
+  {
+    "id": "RESCAN-P24-01",
+    "kind": "product_rule",
+    "rule_ids": [
+      "aadsec.rust-p24-jwt-expiration-disabled",
+      "aadsec.csharp-p24-antiforgery-ignored"
+    ],
+    "reason": "The main scan loads P24 rules but the rescan only injects aadsec-basic.yml; align rule sets and add positive baseline fixtures.",
+    "execution_ids": [
+      "a3cee2f3cb0270b3",
+      "192f334c9a9d0e69"
+    ]
+  },
+  {
+    "id": "RESCAN-GO-HTTP-01",
+    "kind": "product_rule",
+    "rule_ids": [
+      "aadsec.go-http-listenandserve-no-timeout"
+    ],
+    "reason": "Recognize new(http.Server) followed by ReadHeaderTimeout assignments or emit a supported literal; cover all server occurrences.",
+    "execution_ids": [
+      "9ff0c2749598d31f"
+    ]
+  },
+  {
+    "id": "PROMPT-CKV-01",
+    "kind": "guidance_correction",
+    "rule_ids": [
+      "CKV_AWS_247",
+      "CKV_AWS_248",
+      "CKV2_AWS_64"
+    ],
+    "reason": "247 is ES/OpenSearch CMK, 248 is a non-default security group, and CKV2_AWS_64 only requires a KMS policy definition.",
+    "references": [
+      [
+        "https://www.checkov.io/5.Policy%20Index/all.html",
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html",
+        "https://github.com/bridgecrewio/checkov/blob/b19705339a749f00dd5c842777dc066990cb5920/checkov/terraform/checks/resource/aws/ElasticsearchEncryptionWithCMK.py"
+      ],
+      [
+        "https://www.checkov.io/5.Policy%20Index/all.html",
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vpc.html",
+        "https://github.com/bridgecrewio/checkov/blob/b19705339a749f00dd5c842777dc066990cb5920/checkov/terraform/checks/resource/aws/ElasticsearchDefaultSG.py"
+      ]
+    ]
+  },
+  {
+    "id": "TEST-RUNTIME-01",
+    "kind": "test_fixture",
+    "reason": "Default runner lacks pytest. Dedicated local image yields TESTS_PASSED on two controls, but CI remains VERIFIED_UNCOVERED.",
+    "execution_ids": [
+      "a436ec7d4c425583",
+      "4cd8054ecef4d9c7",
+      "323969f4e1a31db4",
+      "acbac0b8753d31c0"
+    ]
+  }
+]

@@ -6,7 +6,7 @@
 
 [![Latest Release](https://img.shields.io/badge/Latest_Release-v0.7.2-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-AADSec-blue)](https://github.com/marketplace?query=AADSec)
-[![Benchmark](https://img.shields.io/badge/Benchmark-15_OSS_repos-green)](https://www.aadsec.xyz/benchmark)
+[![Benchmark](https://img.shields.io/badge/Benchmark-11_OSS_repos-green)](benchmarks/v0.7.2-raid-11-oss/)
 
 [Website](https://www.aadsec.xyz) · [Install](https://www.aadsec.xyz/install) · [Live Demo Report](https://www.aadsec.xyz/demo/report-demo.html) · [Trust Pack](https://www.aadsec.xyz/trust) · [MCP & Agents](plugins/README.md)
 
@@ -69,7 +69,7 @@ aadsec scan --offline .
 
 ## Scope, evidence, and documentation
 
-Static scanning and re-scanning do not establish the absence of vulnerabilities or regressions, and do not replace dynamic testing (DAST) or human review. Read the [15-repo benchmark](https://www.aadsec.xyz/benchmark), [Trust Pack](https://www.aadsec.xyz/trust), [usage guide](docs/GUIDE.md), [known limitations](docs/KNOWN_LIMITATIONS.md), and [security policy](SECURITY.md).
+Static scanning and re-scanning do not establish the absence of vulnerabilities or regressions, and do not replace dynamic testing (DAST) or human review. Read the [11-repo v0.7.2 benchmark and public datasets](benchmarks/v0.7.2-raid-11-oss/) (97.4% LLM cycles verified by isolated re-scan), the [archived benchmark](https://www.aadsec.xyz/benchmark), [Trust Pack](https://www.aadsec.xyz/trust), [usage guide](docs/GUIDE.md), [known limitations](docs/KNOWN_LIMITATIONS.md), and [security policy](SECURITY.md).
 
 Plan capabilities (white-label client reports, Evidence Bundles, BYOK/VPC, hosted credits, and air-gapped deployments) are documented on [the pricing page](https://www.aadsec.xyz/pricing).
 
