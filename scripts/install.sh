@@ -10,7 +10,7 @@
 #   sh install.sh
 #
 # Configuration (environment variables, all optional):
-#   AADSEC_VERSION         version to install             (default: 0.7.0)
+#   AADSEC_VERSION         version to install             (default: 0.7.1)
 #   AADSEC_BASE_URL        base URL for release assets    (default: GitHub release)
 #   AADSEC_INSTALL_DIR     install directory              (default: ~/.local/bin)
 #   AADSEC_SKIP_AGENT      set to 1 to skip aadsec-agent  (default: 0)
@@ -21,7 +21,7 @@
 #   AADSEC_RUNNER_IMAGE    runner image reference         (default: ghcr.io/aadieng100/aadsec-runner:0.7.0)
 set -eu
 
-DEFAULT_VERSION="0.7.0"
+DEFAULT_VERSION="0.7.1"
 
 TMP_DIR=""
 STAGE_CLI=""
@@ -47,7 +47,7 @@ Usage: install.sh [VERSION]
 Install AADSec CLI (aadsec) and companion agent (aadsec-agent) on macOS/Linux.
 
 Environment variables:
-  AADSEC_VERSION         Version to install (default: 0.7.0)
+  AADSEC_VERSION         Version to install (default: 0.7.1)
   AADSEC_BASE_URL        Base URL or local directory for assets
   AADSEC_INSTALL_DIR     Target directory (default: ~/.local/bin)
   AADSEC_SKIP_AGENT      Set to 1 to skip installing aadsec-agent

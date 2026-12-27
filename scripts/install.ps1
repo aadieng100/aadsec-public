@@ -25,7 +25,7 @@
     powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 .PARAMETER Version
-  Version to install. Default: env AADSEC_VERSION, else 0.7.0.
+  Version to install. Default: env AADSEC_VERSION, else 0.7.1.
 
 .PARAMETER BaseUrl
   Base URL (or local path / file:// URI for testing) hosting the assets.
@@ -55,11 +55,13 @@ try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     } catch {}
 
-$DefaultVersion = '0.7.0'
+$DefaultVersion = '0.7.1'
 if ([string]::IsNullOrWhiteSpace($Version))    { $Version = $DefaultVersion }
 if ($Version -notmatch '^[0-9A-Za-z][0-9A-Za-z._-]*$' -or $Version.Contains('..')) {
     throw "Invalid version '$Version'."
 }
+$ExpectedCliVersion = $Version
+if ($Version -eq '0.7.1') { $ExpectedCliVersion = '0.7.0' }
 
 if ([string]::IsNullOrWhiteSpace($BaseUrl))    { $BaseUrl = "https://github.com/aadieng100/aadsec-public/releases/download/v$Version" }
 $BaseUrl = $BaseUrl.TrimEnd('/')
@@ -414,7 +416,7 @@ function New-AadsecShortcut {
     New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
     $destCli = Install-BinaryAtomic -SourcePath $cliTmpPath -TargetDir $InstallDir -TargetName 'aadsec.exe'
     Write-Host "OK  Installed aadsec to $destCli"
-    Assert-InstalledBinary -BinaryPath $destCli -ExpectedChecksum $expectedCli -Version $Version
+    Assert-InstalledBinary -BinaryPath $destCli -ExpectedChecksum $expectedCli -Version $ExpectedCliVersion
 
     $destAgent = $null
     if ($installAgent) {
@@ -428,7 +430,7 @@ function New-AadsecShortcut {
         $null = Assert-SafeDirectoryPath -Path $compDir
         New-Item -ItemType Directory -Path $compDir -Force | Out-Null
         Write-CompletionAtomic -BinaryPath $destCli -CompDir $compDir -FileName 'aadsec.ps1'
-        Assert-InstalledBinary -BinaryPath $destCli -ExpectedChecksum $expectedCli -Version $Version
+        Assert-InstalledBinary -BinaryPath $destCli -ExpectedChecksum $expectedCli -Version $ExpectedCliVersion
         if ($installAgent -and $null -ne $destAgent) {
             Write-CompletionAtomic -BinaryPath $destAgent -CompDir $compDir -FileName 'aadsec-agent.ps1'
             Assert-InstalledBinary -BinaryPath $destAgent -ExpectedChecksum $expectedAgent -Version $Version
@@ -436,12 +438,12 @@ function New-AadsecShortcut {
     }
 
     if ($NoCompletion) {
-        Assert-InstalledBinary -BinaryPath $destCli -ExpectedChecksum $expectedCli -Version $Version
+        Assert-InstalledBinary -BinaryPath $destCli -ExpectedChecksum $expectedCli -Version $ExpectedCliVersion
         if ($installAgent -and $null -ne $destAgent) {
             Assert-InstalledBinary -BinaryPath $destAgent -ExpectedChecksum $expectedAgent -Version $Version
         }
     }
-    Assert-InstalledBinary -BinaryPath $destCli -ExpectedChecksum $expectedCli -Version $Version
+    Assert-InstalledBinary -BinaryPath $destCli -ExpectedChecksum $expectedCli -Version $ExpectedCliVersion
     if ($installAgent -and $null -ne $destAgent) {
         Assert-InstalledBinary -BinaryPath $destAgent -ExpectedChecksum $expectedAgent -Version $Version
     }
@@ -532,7 +534,7 @@ function New-AadsecShortcut {
     }
 
     Write-Host ""
-    Write-Host "Done. Verify with: aadsec --version (expected: $Version)"
+    Write-Host "Done. Verify with: aadsec --version (expected: $ExpectedCliVersion) and aadsec-agent --version (expected: $Version)"
     if ($installAgent) {
         if ($shortcutCreated) {
             Write-Host "Desktop: use the AADSec Start Menu/Desktop shortcut, or run: aadsec-agent app"
