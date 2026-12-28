@@ -118,7 +118,9 @@ jobs:
             if [ "$kind" = agent ]; then export AADSEC_SKIP_AGENT=0; fi
             bash "$RUNNER_TEMP/assets/$kind/install.sh"
           done
-          echo "$RUNNER_TEMP/cli-bin:$RUNNER_TEMP/agent-bin" >> "$GITHUB_PATH"
+          rm -f "$RUNNER_TEMP/agent-bin/aadsec"
+          printf '%s\n%s\n' "$RUNNER_TEMP/cli-bin" "$RUNNER_TEMP/agent-bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/cli-bin:$RUNNER_TEMP/agent-bin:$PATH"
           file "$RUNNER_TEMP/cli-bin/aadsec" "$RUNNER_TEMP/agent-bin/aadsec-agent" | tee "$RUNNER_TEMP/file.log"
           test "$(grep -c 'ELF 64-bit.*aarch64' "$RUNNER_TEMP/file.log")" -eq 2
           aadsec --version | tee "$RUNNER_TEMP/aadsec-version.log"
@@ -156,7 +158,7 @@ jobs:
           set -e
           cat "$RUNNER_TEMP/scan.log"
           if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
-          aadsec-agent doctor --source-dir aadsec-demo-01 --findings aadsec-demo-01/security-output/findings.json
+          aadsec-agent doctor --source-dir aadsec-demo-01 --findings aadsec-demo-01/security-output/findings.json --runner-image "$RUNNER_IMAGE"
           test -s "$DEMO_DIR/security-output/findings.json"
           test -s "$DEMO_DIR/security-output/report.html"
           python3 - <<'PY'
@@ -213,7 +215,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$HOME" "$AADSEC_STATE_DIR" "$E2E_EVIDENCE_DIR"
           if command -v ss >/dev/null && ss -ltn | grep -q ':18423 '; then echo 'Port 18423 already occupied'; exit 1; fi
-          env -u AADSEC_LICENSE_KEY -u AADSEC_API_KEY -u AADSEC_AI_KEY -u MODEL_API_KEY aadsec-agent app --no-open --addr 127.0.0.1:18423 --project "$DEMO_DIR" > "$RUNNER_TEMP/studio.log" 2>&1 &
+          env -u AADSEC_LICENSE_KEY -u AADSEC_API_KEY -u AADSEC_AI_KEY -u MODEL_API_KEY aadsec-agent app --no-open --addr 127.0.0.1:18423 --project "$DEMO_DIR" --runner-image "$RUNNER_IMAGE" > "$RUNNER_TEMP/studio.log" 2>&1 &
           agent_pid=$!
           trap 'kill "$agent_pid" 2>/dev/null || true; wait "$agent_pid" 2>/dev/null || true' EXIT
           ready=0
@@ -339,7 +341,9 @@ jobs:
             if [ "$kind" = agent ]; then export AADSEC_SKIP_AGENT=0; fi
             bash "$RUNNER_TEMP/assets/$kind/install.sh"
           done
-          echo "$RUNNER_TEMP/cli-bin:$RUNNER_TEMP/agent-bin" >> "$GITHUB_PATH"
+          rm -f "$RUNNER_TEMP/agent-bin/aadsec"
+          printf '%s\n%s\n' "$RUNNER_TEMP/cli-bin" "$RUNNER_TEMP/agent-bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/cli-bin:$RUNNER_TEMP/agent-bin:$PATH"
           file "$RUNNER_TEMP/cli-bin/aadsec" "$RUNNER_TEMP/agent-bin/aadsec-agent" | tee "$RUNNER_TEMP/file.log"
           test "$(grep -c 'Mach-O 64-bit.*arm64' "$RUNNER_TEMP/file.log")" -eq 2
           aadsec --version | grep -F "$EXPECTED_AADSEC_VERSION"
@@ -392,7 +396,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$HOME" "$AADSEC_STATE_DIR" "$E2E_EVIDENCE_DIR"
           if lsof -nP -iTCP:18423 -sTCP:LISTEN >/dev/null 2>&1; then echo 'Port 18423 already occupied'; exit 1; fi
-          env -u AADSEC_LICENSE_KEY -u AADSEC_API_KEY -u AADSEC_AI_KEY -u MODEL_API_KEY aadsec-agent app --no-open --addr 127.0.0.1:18423 --project "$DEMO_DIR" > "$RUNNER_TEMP/studio.log" 2>&1 &
+          env -u AADSEC_LICENSE_KEY -u AADSEC_API_KEY -u AADSEC_AI_KEY -u MODEL_API_KEY aadsec-agent app --no-open --addr 127.0.0.1:18423 --project "$DEMO_DIR" --runner-image "$RUNNER_IMAGE" > "$RUNNER_TEMP/studio.log" 2>&1 &
           agent_pid=$!
           trap 'kill "$agent_pid" 2>/dev/null || true; wait "$agent_pid" 2>/dev/null || true' EXIT
           ready=0
