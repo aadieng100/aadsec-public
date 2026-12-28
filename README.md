@@ -4,7 +4,7 @@
 
 **Local-first security scanner and target-engine patch verifier for code, secrets, dependencies, IaC, and AI coding agents.**
 
-[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.7.2-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.7.3-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-AADSec-blue)](https://github.com/marketplace?query=AADSec)
 [![Benchmark](https://img.shields.io/badge/Benchmark-11_OSS_repos-green)](benchmarks/v0.7.2-raid-11-oss/)
 
@@ -29,6 +29,12 @@ AADSec solves this locally on your machine: zero source-code bytes leave your co
 - **Free developer workflow:** pre-commit hooks and the basic GitHub Action.
 
 See [current pricing](https://www.aadsec.xyz/pricing): **Agency Solo** adds white-label Executive PDFs without the Free watermark and Ed25519 Evidence Bundles; **Studio** adds BYOK or private VPC AI connectivity and the CI Policy Gate. Hosted remediation credits and plan limits are detailed on that page.
+
+### New in v0.7.3
+
+- **BYOK fix timeout & prompt parity:** dedicated `300s` HTTP client for BYOK fix calls (preserving `/api/byok/test` at `10s` and SSRF/TLS/no-redirect guards), Attempt 1 BYOK prompt parity with bounded redacted finding context and project context, and immediate cancellation propagation on baseline scans.
+- **Studio UI, cancel workflow & WYSIWYS preview:** authenticated `X-AADSec-Token` Executive PDF export, global fix locks with `POST /api/fix/cancel` (`0` credit charged) and polling loss recovery, WYSIWYS read-only project context preview, deduplicated Attack Chains view, Overview layout fixes, and Antigravity/IDE MCP status hydration.
+- **Feedback engines & unchanged runner:** added `govulncheck` and `zizmor` feedback reporting support, persisted recent-project scan records on completion, and reused `ghcr.io/aadieng100/aadsec-runner:0.7.0` and the `v0.7.0` `aadsec` scanner CLI without requiring a new container image pull.
 
 ### New in v0.7.2
 

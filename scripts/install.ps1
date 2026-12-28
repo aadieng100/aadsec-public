@@ -25,7 +25,7 @@
     powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 .PARAMETER Version
-  Version to install. Default: env AADSEC_VERSION, else 0.7.2.
+  Version to install. Default: env AADSEC_VERSION, else 0.7.3.
 
 .PARAMETER BaseUrl
   Base URL (or local path / file:// URI for testing) hosting the assets.
@@ -55,13 +55,13 @@ try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     } catch {}
 
-$DefaultVersion = '0.7.2'
+$DefaultVersion = '0.7.3'
 if ([string]::IsNullOrWhiteSpace($Version))    { $Version = $DefaultVersion }
 if ($Version -notmatch '^[0-9A-Za-z][0-9A-Za-z._-]*$' -or $Version.Contains('..')) {
     throw "Invalid version '$Version'."
 }
 $ExpectedCliVersion = $Version
-if ($Version -eq '0.7.1' -or $Version -eq '0.7.2') { $ExpectedCliVersion = '0.7.0' }
+if ($Version -eq '0.7.1' -or $Version -eq '0.7.2' -or $Version -eq '0.7.3') { $ExpectedCliVersion = '0.7.0' }
 
 if ([string]::IsNullOrWhiteSpace($BaseUrl))    { $BaseUrl = "https://github.com/aadieng100/aadsec-public/releases/download/v$Version" }
 $BaseUrl = $BaseUrl.TrimEnd('/')
