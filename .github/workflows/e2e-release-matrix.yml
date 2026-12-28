@@ -92,9 +92,13 @@ jobs:
           for kind in cli agent; do
             (cd "$RUNNER_TEMP/assets/$kind" && sha256sum -c --ignore-missing SHA256SUMS) | tee -a "$RUNNER_TEMP/checksums.log"
           done
+          if grep -Fq ': FAILED' "$RUNNER_TEMP/checksums.log"; then exit 1; fi
+          grep -Fx 'install.sh: OK' "$RUNNER_TEMP/checksums.log"
           grep -Fx "$CLI_ASSET: OK" "$RUNNER_TEMP/checksums.log"
           grep -Fx "$AGENT_ASSET: OK" "$RUNNER_TEMP/checksums.log"
-          test "$(grep -c ': OK$' "$RUNNER_TEMP/checksums.log")" -eq 3
+          grep -Eq '^aadsec_[^[:space:]]*_linux_arm64: OK$' "$RUNNER_TEMP/checksums.log"
+          grep -Eq '^aadsec-agent_[^[:space:]]*_linux_arm64: OK$' "$RUNNER_TEMP/checksums.log"
+          test "$(grep -c ': OK$' "$RUNNER_TEMP/checksums.log")" -ge 3
 
       - name: Install isolated release binaries
         env:
@@ -310,9 +314,13 @@ jobs:
           for kind in cli agent; do
             (cd "$RUNNER_TEMP/assets/$kind" && shasum -a 256 -c --ignore-missing SHA256SUMS) | tee -a "$RUNNER_TEMP/checksums.log"
           done
+          if grep -Fq ': FAILED' "$RUNNER_TEMP/checksums.log"; then exit 1; fi
+          grep -Fx 'install.sh: OK' "$RUNNER_TEMP/checksums.log"
           grep -Fx "$CLI_ASSET: OK" "$RUNNER_TEMP/checksums.log"
           grep -Fx "$AGENT_ASSET: OK" "$RUNNER_TEMP/checksums.log"
-          test "$(grep -c ': OK$' "$RUNNER_TEMP/checksums.log")" -eq 3
+          grep -Eq '^aadsec_[^[:space:]]*_darwin_arm64: OK$' "$RUNNER_TEMP/checksums.log"
+          grep -Eq '^aadsec-agent_[^[:space:]]*_darwin_arm64: OK$' "$RUNNER_TEMP/checksums.log"
+          test "$(grep -c ': OK$' "$RUNNER_TEMP/checksums.log")" -ge 3
       - name: Install isolated macOS binaries and check versions
         env:
           AADSEC_VERSION: ${{ inputs.expected_aadsec_version }}
