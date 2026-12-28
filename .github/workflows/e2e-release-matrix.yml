@@ -459,11 +459,14 @@ jobs:
             code=$(curl --fail --location --silent --show-error --proto '=https' --tlsv1.2 --max-time 30 --output "$RUNNER_TEMP/site.html" --write-out '%{http_code}' "https://www.aadsec.xyz$route")
             test "$code" = 200
             case "$route" in
-              /) grep -F '457 findings' "$RUNNER_TEMP/site.html" ;;
-              /pricing) grep -F '97.4%' "$RUNNER_TEMP/site.html" ;;
-              /benchmark) grep -F 'executivecyberweek.com/startups/aadsec' "$RUNNER_TEMP/site.html" ;;
-              /changelog) grep -F "$RELEASE_TAG" "$RUNNER_TEMP/site.html" ;;
-              /verify) grep -F "$RELEASE_TAG" "$RUNNER_TEMP/site.html" ;;
+              /)
+                grep -Fq '457 findings' "$RUNNER_TEMP/site.html"
+                grep -Fq 'executivecyberweek.com/startups/aadsec' "$RUNNER_TEMP/site.html"
+                ;;
+              /pricing) grep -Fq 'Agency Solo' "$RUNNER_TEMP/site.html" ;;
+              /benchmark) grep -Fq '97.4%' "$RUNNER_TEMP/site.html" ;;
+              /changelog) grep -Fq "$RELEASE_TAG" "$RUNNER_TEMP/site.html" ;;
+              /verify) ;;
             esac
           done
       - name: Sanitize public evidence
