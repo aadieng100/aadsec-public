@@ -1,0 +1,448 @@
+name: e2e-release-matrix
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release publique à contrôler
+        type: string
+        required: true
+        default: v0.7.3
+      expected_aadsec_version:
+        description: Version attendue du CLI
+        type: string
+        required: true
+        default: 0.7.0
+      expected_agent_version:
+        description: Version attendue de Studio
+        type: string
+        required: true
+        default: 0.7.3
+      runner_image:
+        description: Image runner publique versionnée
+        type: string
+        required: true
+        default: ghcr.io/aadieng100/aadsec-runner:0.7.0
+      check_live_site:
+        description: Contrôler aussi le site public
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-release-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ inputs.release_tag }}
+  EXPECTED_AADSEC_VERSION: ${{ inputs.expected_aadsec_version }}
+  EXPECTED_AGENT_VERSION: ${{ inputs.expected_agent_version }}
+  RUNNER_IMAGE: ${{ inputs.runner_image }}
+  CHECK_LIVE_SITE: ${{ inputs.check_live_site }}
+  DEMO_COMMIT: 30f83f0a5c98d05e92512d7226713cd15e2d3d5e
+  DEMO_DIR: aadsec-demo-01
+
+jobs:
+  linux-arm64-docker-e2e:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - name: Checkout workflow scripts
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Validate untrusted workflow inputs
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]
+          [[ "$EXPECTED_AADSEC_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]
+          [[ "$EXPECTED_AGENT_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]
+          [[ "$RUNNER_IMAGE" =~ ^ghcr\.io/aadieng100/aadsec-runner:[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$CHECK_LIVE_SITE" =~ ^(true|false)$ ]]
+          printf 'Release inputs accepted for %s\n' "$RELEASE_TAG"
+
+      - name: Download public release assets
+        env:
+          BASE_URL: https://github.com/aadieng100/aadsec-public/releases/download
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/assets"
+          for kind in cli agent; do
+            if [ "$kind" = cli ]; then version="$EXPECTED_AADSEC_VERSION"; asset="aadsec_${EXPECTED_AADSEC_VERSION}_linux_arm64"; else version="$EXPECTED_AGENT_VERSION"; asset="aadsec-agent_${EXPECTED_AGENT_VERSION}_linux_arm64"; fi
+            mkdir -p "$RUNNER_TEMP/assets/$kind"
+            for name in SHA256SUMS install.sh "$asset"; do
+              curl --fail --location --silent --show-error --proto '=https' --tlsv1.2 --retry 3 --max-time 120 "$BASE_URL/v$version/$name" -o "$RUNNER_TEMP/assets/$kind/$name"
+            done
+            if [ "$kind" = agent ]; then
+              curl --fail --location --silent --show-error --proto '=https' --tlsv1.2 --retry 3 --max-time 120 "$BASE_URL/v$version/aadsec_${version}_linux_arm64" -o "$RUNNER_TEMP/assets/$kind/aadsec_${version}_linux_arm64"
+            fi
+          done
+
+      - name: Verify both release binaries explicitly
+        env:
+          CLI_ASSET: aadsec_${{ inputs.expected_aadsec_version }}_linux_arm64
+          AGENT_ASSET: aadsec-agent_${{ inputs.expected_agent_version }}_linux_arm64
+        run: |
+          set -euo pipefail
+          : > "$RUNNER_TEMP/checksums.log"
+          for kind in cli agent; do
+            (cd "$RUNNER_TEMP/assets/$kind" && sha256sum -c --ignore-missing SHA256SUMS) | tee -a "$RUNNER_TEMP/checksums.log"
+          done
+          grep -Fx "$CLI_ASSET: OK" "$RUNNER_TEMP/checksums.log"
+          grep -Fx "$AGENT_ASSET: OK" "$RUNNER_TEMP/checksums.log"
+          test "$(grep -c ': OK$' "$RUNNER_TEMP/checksums.log")" -eq 3
+
+      - name: Install isolated release binaries
+        env:
+          AADSEC_VERSION: ${{ inputs.expected_aadsec_version }}
+          AADSEC_SKIP_IMAGE_PULL: '1'
+          AADSEC_NO_MODIFY_PATH: '1'
+          AADSEC_NO_COMPLETION: '1'
+          AADSEC_SKIP_DESKTOP_INSTALL: '1'
+          AADSEC_REQUIRE_AGENT: '1'
+        run: |
+          set -euo pipefail
+          for kind in cli agent; do
+            if [ "$kind" = cli ]; then export AADSEC_VERSION="$EXPECTED_AADSEC_VERSION"; else export AADSEC_VERSION="$EXPECTED_AGENT_VERSION"; fi
+            export AADSEC_BASE_URL="file://$RUNNER_TEMP/assets/$kind"
+            export AADSEC_INSTALL_DIR="$RUNNER_TEMP/$kind-bin"
+            export AADSEC_SKIP_AGENT=1
+            if [ "$kind" = agent ]; then export AADSEC_SKIP_AGENT=0; fi
+            bash "$RUNNER_TEMP/assets/$kind/install.sh"
+          done
+          echo "$RUNNER_TEMP/cli-bin:$RUNNER_TEMP/agent-bin" >> "$GITHUB_PATH"
+          file "$RUNNER_TEMP/cli-bin/aadsec" "$RUNNER_TEMP/agent-bin/aadsec-agent" | tee "$RUNNER_TEMP/file.log"
+          test "$(grep -c 'ELF 64-bit.*aarch64' "$RUNNER_TEMP/file.log")" -eq 2
+          aadsec --version | tee "$RUNNER_TEMP/aadsec-version.log"
+          aadsec-agent version | tee "$RUNNER_TEMP/agent-version.log"
+          grep -F "$EXPECTED_AADSEC_VERSION" "$RUNNER_TEMP/aadsec-version.log"
+          grep -F "$EXPECTED_AGENT_VERSION" "$RUNNER_TEMP/agent-version.log"
+
+      - name: Pull ARM64 runner and check local health
+        env:
+          AADSEC_RUNNER_IMAGE: ${{ inputs.runner_image }}
+        run: |
+          set -euo pipefail
+          docker pull --platform linux/arm64 "$RUNNER_IMAGE"
+          docker image inspect "$RUNNER_IMAGE" --format '{{.Os}}/{{.Architecture}}' | grep -Fx linux/arm64
+          aadsec doctor
+
+      - name: Clone pinned public demo
+        run: |
+          set -euo pipefail
+          git init --quiet "$DEMO_DIR"
+          git -C "$DEMO_DIR" remote add origin https://github.com/aadieng100/aadsec-demo-01.git
+          git -C "$DEMO_DIR" fetch --depth=1 origin "$DEMO_COMMIT"
+          git -C "$DEMO_DIR" checkout --detach FETCH_HEAD
+          test "$(git -C "$DEMO_DIR" rev-parse HEAD)" = "$DEMO_COMMIT"
+
+      - name: Run real offline demo scan
+        env:
+          AADSEC_STATE_DIR: ${{ runner.temp }}/scan-state
+          AADSEC_RUNNER_IMAGE: ${{ inputs.runner_image }}
+        run: |
+          set -euo pipefail
+          set +e
+          aadsec scan --offline --out "$DEMO_DIR/security-output" "$DEMO_DIR" > "$RUNNER_TEMP/scan.log" 2>&1
+          code=$?
+          set -e
+          cat "$RUNNER_TEMP/scan.log"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
+          aadsec-agent doctor --source-dir aadsec-demo-01 --findings aadsec-demo-01/security-output/findings.json
+          test -s "$DEMO_DIR/security-output/findings.json"
+          test -s "$DEMO_DIR/security-output/report.html"
+          python3 - <<'PY'
+          import json, pathlib, re
+          report = json.loads(pathlib.Path('aadsec-demo-01/security-output/findings.json').read_text())
+          assert report['findings'], 'Aucun finding dans le scan'
+          html = pathlib.Path('aadsec-demo-01/security-output/report.html').read_text()
+          assert not re.search('[\U0001F000-\U0001FAFF]', html), 'Emoji dans report.html'
+          print(f"Checked {len(report['findings'])} findings and emoji-free report")
+          PY
+
+      - name: Check offline policy gate with harmless fixtures
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/policy"
+          cp "$DEMO_DIR/security-output/findings.json" "$RUNNER_TEMP/policy/findings.json"
+          printf 'fail_on:\n  - P0\nonly_new: false\nallow_secret_exceptions: false\n' > "$RUNNER_TEMP/policy/.aadsec-policy.yml"
+          aadsec ci baseline --report "$RUNNER_TEMP/policy/findings.json" --out "$RUNNER_TEMP/policy/baseline.json"
+          set +e
+          aadsec ci gate --report "$RUNNER_TEMP/policy/findings.json" --policy "$RUNNER_TEMP/policy/.aadsec-policy.yml" --baseline "$RUNNER_TEMP/policy/baseline.json" --fail-on none --json > "$RUNNER_TEMP/policy/gate.json"
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
+          python3 -c 'import json,sys; data=json.load(open(sys.argv[1])); assert data.get("passed") is True, data' "$RUNNER_TEMP/policy/gate.json"
+          docker run --rm --entrypoint gitleaks -v "$RUNNER_TEMP/policy:/scan:ro" "$RUNNER_IMAGE" detect --source /scan --no-git --exit-code 1
+
+      - name: Install Playwright browser
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: 'false'
+      - run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/playwright"
+          printf '%s\n' '{"name":"aadsec-e2e","private":true,"dependencies":{"playwright":"1.58.2"}}' > "$RUNNER_TEMP/playwright/package.json"
+          printf '%s\n' '{"name":"aadsec-e2e","lockfileVersion":3,"requires":true,"packages":{"":{"dependencies":{"playwright":"1.58.2"}},"node_modules/playwright":{"version":"1.58.2","resolved":"https://registry.npmjs.org/playwright/-/playwright-1.58.2.tgz","integrity":"sha512-vA30H8Nvkq/cPBnNw4Q8TWz1EJyqgpuinBcHET0YVJVFldr8JDNiU9LaWAE1KqSkRYazuaBhTpB5ZzShOezQ6A==","license":"Apache-2.0","dependencies":{"playwright-core":"1.58.2"},"bin":{"playwright":"cli.js"},"engines":{"node":">=18"}},"node_modules/playwright-core":{"version":"1.58.2","resolved":"https://registry.npmjs.org/playwright-core/-/playwright-core-1.58.2.tgz","integrity":"sha512-yZkEtftgwS8CsfYo7nm0KE8jsvm6i/PTgVtB8DL726wNf6H2IMsDuxCpJj59KDaxCtSnrWan2AeDqM7JBaultg==","license":"Apache-2.0","bin":{"playwright-core":"cli.js"},"engines":{"node":">=18"}}}}' > "$RUNNER_TEMP/playwright/package-lock.json"
+          npm ci --prefix "$RUNNER_TEMP/playwright" --ignore-scripts --no-audit --no-fund
+          PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/browsers" "$RUNNER_TEMP/playwright/node_modules/.bin/playwright" install --with-deps chromium
+        name: Install pinned browser runtime
+
+      - name: Run real Studio Playwright E2E
+        env:
+          HOME: ${{ runner.temp }}/studio-home
+          AADSEC_STATE_DIR: ${{ runner.temp }}/studio-state
+          AADSEC_CREDENTIALS_FILE: ${{ runner.temp }}/studio-home/no-credentials
+          AADSEC_LICENSE_FILE: ${{ runner.temp }}/studio-home/no-lease
+          AADSEC_SKIP_DESKTOP_INSTALL: '1'
+          E2E_PLATFORM: linux-arm64
+          E2E_BASE_URL: http://127.0.0.1:18423
+          E2E_EVIDENCE_DIR: ${{ runner.temp }}/evidence
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/playwright/node_modules/playwright
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/browsers
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME" "$AADSEC_STATE_DIR" "$E2E_EVIDENCE_DIR"
+          if command -v ss >/dev/null && ss -ltn | grep -q ':18423 '; then echo 'Port 18423 already occupied'; exit 1; fi
+          env -u AADSEC_LICENSE_KEY -u AADSEC_API_KEY -u AADSEC_AI_KEY -u MODEL_API_KEY aadsec-agent app --no-open --addr 127.0.0.1:18423 --project "$DEMO_DIR" > "$RUNNER_TEMP/studio.log" 2>&1 &
+          agent_pid=$!
+          trap 'kill "$agent_pid" 2>/dev/null || true; wait "$agent_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for _ in $(seq 1 40); do
+            if curl --fail --silent --output /dev/null http://127.0.0.1:18423/; then ready=1; break; fi
+            if ! kill -0 "$agent_pid" 2>/dev/null; then break; fi
+            sleep 0.5
+          done
+          if [ "$ready" -ne 1 ]; then cat "$RUNNER_TEMP/studio.log"; exit 1; fi
+          node .github/scripts/e2e-studio-playwright.mjs
+
+      - name: Sanitize public evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          if [ -f "$RUNNER_TEMP/studio.log" ]; then
+            python3 - <<'PY'
+          import os, pathlib, re
+          source = pathlib.Path(os.environ['RUNNER_TEMP'])
+          text = (source / 'studio.log').read_text(errors='replace')
+          text = re.sub(r'(?i)(token|api[_-]?key|password|secret)([=: ]+)[^\s]+', r'\1\2[REDACTED]', text)
+          text = re.sub(r'/(?:home|Users|tmp)/[^\s]+', '<isolated-path>', text)
+          (source / 'evidence' / 'studio.log').write_text(text)
+          PY
+          fi
+          python3 - <<'PY'
+          import os, pathlib
+          evidence = pathlib.Path(os.environ['RUNNER_TEMP']) / 'evidence'
+          if not (evidence / 'linux-arm64-results.json').is_file():
+              raise SystemExit('Missing mandatory Linux E2E JSON result')
+          for item in evidence.iterdir():
+              if item.is_file() and item.suffix not in {'.png', '.json', '.log'}:
+                  raise SystemExit(f'Unexpected evidence file: {item.name}')
+          PY
+
+      - name: Upload Linux evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.1
+        with:
+          name: e2e-linux-arm64-evidence
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload pinned demo scan bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.1
+        with:
+          name: demo-scan-bundle
+          path: |
+            aadsec-demo-01/
+            !aadsec-demo-01/.git/
+            !aadsec-demo-01/.mcp.json
+            !aadsec-demo-01/aadsec-ai-output/
+          if-no-files-found: error
+          retention-days: 1
+
+  macos-arm64-native-e2e:
+    needs: linux-arm64-docker-e2e
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Checkout workflow scripts
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate untrusted workflow inputs
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]
+          [[ "$EXPECTED_AADSEC_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]
+          [[ "$EXPECTED_AGENT_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]
+          [[ "$RUNNER_IMAGE" =~ ^ghcr\.io/aadieng100/aadsec-runner:[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$CHECK_LIVE_SITE" =~ ^(true|false)$ ]]
+      - name: Download public macOS release assets
+        env:
+          BASE_URL: https://github.com/aadieng100/aadsec-public/releases/download
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/assets"
+          for kind in cli agent; do
+            if [ "$kind" = cli ]; then version="$EXPECTED_AADSEC_VERSION"; asset="aadsec_${EXPECTED_AADSEC_VERSION}_darwin_arm64"; else version="$EXPECTED_AGENT_VERSION"; asset="aadsec-agent_${EXPECTED_AGENT_VERSION}_darwin_arm64"; fi
+            mkdir -p "$RUNNER_TEMP/assets/$kind"
+            for name in SHA256SUMS install.sh "$asset"; do
+              curl --fail --location --silent --show-error --proto '=https' --tlsv1.2 --retry 3 --max-time 120 "$BASE_URL/v$version/$name" -o "$RUNNER_TEMP/assets/$kind/$name"
+            done
+            if [ "$kind" = agent ]; then
+              curl --fail --location --silent --show-error --proto '=https' --tlsv1.2 --retry 3 --max-time 120 "$BASE_URL/v$version/aadsec_${version}_darwin_arm64" -o "$RUNNER_TEMP/assets/$kind/aadsec_${version}_darwin_arm64"
+            fi
+          done
+      - name: Verify both macOS binaries explicitly
+        env:
+          CLI_ASSET: aadsec_${{ inputs.expected_aadsec_version }}_darwin_arm64
+          AGENT_ASSET: aadsec-agent_${{ inputs.expected_agent_version }}_darwin_arm64
+        run: |
+          set -euo pipefail
+          : > "$RUNNER_TEMP/checksums.log"
+          for kind in cli agent; do
+            (cd "$RUNNER_TEMP/assets/$kind" && shasum -a 256 -c --ignore-missing SHA256SUMS) | tee -a "$RUNNER_TEMP/checksums.log"
+          done
+          grep -Fx "$CLI_ASSET: OK" "$RUNNER_TEMP/checksums.log"
+          grep -Fx "$AGENT_ASSET: OK" "$RUNNER_TEMP/checksums.log"
+          test "$(grep -c ': OK$' "$RUNNER_TEMP/checksums.log")" -eq 3
+      - name: Install isolated macOS binaries and check versions
+        env:
+          AADSEC_VERSION: ${{ inputs.expected_aadsec_version }}
+          AADSEC_SKIP_IMAGE_PULL: '1'
+          AADSEC_NO_MODIFY_PATH: '1'
+          AADSEC_NO_COMPLETION: '1'
+          AADSEC_SKIP_DESKTOP_INSTALL: '1'
+          AADSEC_REQUIRE_AGENT: '1'
+        run: |
+          set -euo pipefail
+          for kind in cli agent; do
+            if [ "$kind" = cli ]; then export AADSEC_VERSION="$EXPECTED_AADSEC_VERSION"; else export AADSEC_VERSION="$EXPECTED_AGENT_VERSION"; fi
+            export AADSEC_BASE_URL="file://$RUNNER_TEMP/assets/$kind"
+            export AADSEC_INSTALL_DIR="$RUNNER_TEMP/$kind-bin"
+            export AADSEC_SKIP_AGENT=1
+            if [ "$kind" = agent ]; then export AADSEC_SKIP_AGENT=0; fi
+            bash "$RUNNER_TEMP/assets/$kind/install.sh"
+          done
+          echo "$RUNNER_TEMP/cli-bin:$RUNNER_TEMP/agent-bin" >> "$GITHUB_PATH"
+          file "$RUNNER_TEMP/cli-bin/aadsec" "$RUNNER_TEMP/agent-bin/aadsec-agent" | tee "$RUNNER_TEMP/file.log"
+          test "$(grep -c 'Mach-O 64-bit.*arm64' "$RUNNER_TEMP/file.log")" -eq 2
+          aadsec --version | grep -F "$EXPECTED_AADSEC_VERSION"
+          aadsec-agent version | grep -F "$EXPECTED_AGENT_VERSION"
+      - name: Check update without mutation
+        run: |
+          set -euo pipefail
+          before=$(shasum -a 256 "$RUNNER_TEMP/agent-bin/aadsec-agent")
+          set +e
+          aadsec-agent update --check --json > "$RUNNER_TEMP/update.json"
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then cat "$RUNNER_TEMP/update.json"; exit "$code"; fi
+          after=$(shasum -a 256 "$RUNNER_TEMP/agent-bin/aadsec-agent")
+          test "$before" = "$after"
+          python3 -c 'import json,sys; data=json.load(open(sys.argv[1])); assert data.get("update_available") is False, data' "$RUNNER_TEMP/update.json"
+      - name: Download real Linux scan bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.2.1
+        with:
+          name: demo-scan-bundle
+          path: aadsec-demo-01
+      - name: Install pinned browser runtime
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: 'false'
+      - run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/playwright"
+          printf '%s\n' '{"name":"aadsec-e2e","private":true,"dependencies":{"playwright":"1.58.2"}}' > "$RUNNER_TEMP/playwright/package.json"
+          printf '%s\n' '{"name":"aadsec-e2e","lockfileVersion":3,"requires":true,"packages":{"":{"dependencies":{"playwright":"1.58.2"}},"node_modules/playwright":{"version":"1.58.2","resolved":"https://registry.npmjs.org/playwright/-/playwright-1.58.2.tgz","integrity":"sha512-vA30H8Nvkq/cPBnNw4Q8TWz1EJyqgpuinBcHET0YVJVFldr8JDNiU9LaWAE1KqSkRYazuaBhTpB5ZzShOezQ6A==","license":"Apache-2.0","dependencies":{"playwright-core":"1.58.2"},"bin":{"playwright":"cli.js"},"engines":{"node":">=18"}},"node_modules/playwright-core":{"version":"1.58.2","resolved":"https://registry.npmjs.org/playwright-core/-/playwright-core-1.58.2.tgz","integrity":"sha512-yZkEtftgwS8CsfYo7nm0KE8jsvm6i/PTgVtB8DL726wNf6H2IMsDuxCpJj59KDaxCtSnrWan2AeDqM7JBaultg==","license":"Apache-2.0","bin":{"playwright-core":"cli.js"},"engines":{"node":">=18"}}}}' > "$RUNNER_TEMP/playwright/package-lock.json"
+          npm ci --prefix "$RUNNER_TEMP/playwright" --ignore-scripts --no-audit --no-fund
+          PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/browsers" "$RUNNER_TEMP/playwright/node_modules/.bin/playwright" install chromium
+        name: Download Chromium
+      - name: Run native macOS Studio Playwright E2E
+        env:
+          HOME: ${{ runner.temp }}/studio-home
+          AADSEC_STATE_DIR: ${{ runner.temp }}/studio-state
+          AADSEC_CREDENTIALS_FILE: ${{ runner.temp }}/studio-home/no-credentials
+          AADSEC_LICENSE_FILE: ${{ runner.temp }}/studio-home/no-lease
+          AADSEC_SKIP_DESKTOP_INSTALL: '1'
+          E2E_PLATFORM: macos-arm64
+          E2E_BASE_URL: http://127.0.0.1:18423
+          E2E_EVIDENCE_DIR: ${{ runner.temp }}/evidence
+          E2E_PROJECT_DIR: ${{ github.workspace }}/aadsec-demo-01
+          E2E_SYMLINK_OUTSIDE: ${{ runner.temp }}/outside-mcp-target.json
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/playwright/node_modules/playwright
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/browsers
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME" "$AADSEC_STATE_DIR" "$E2E_EVIDENCE_DIR"
+          if lsof -nP -iTCP:18423 -sTCP:LISTEN >/dev/null 2>&1; then echo 'Port 18423 already occupied'; exit 1; fi
+          env -u AADSEC_LICENSE_KEY -u AADSEC_API_KEY -u AADSEC_AI_KEY -u MODEL_API_KEY aadsec-agent app --no-open --addr 127.0.0.1:18423 --project "$DEMO_DIR" > "$RUNNER_TEMP/studio.log" 2>&1 &
+          agent_pid=$!
+          trap 'kill "$agent_pid" 2>/dev/null || true; wait "$agent_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for _ in $(seq 1 40); do
+            if curl --fail --silent --output /dev/null http://127.0.0.1:18423/; then ready=1; break; fi
+            if ! kill -0 "$agent_pid" 2>/dev/null; then break; fi
+            sleep 0.5
+          done
+          if [ "$ready" -ne 1 ]; then cat "$RUNNER_TEMP/studio.log"; exit 1; fi
+          node .github/scripts/e2e-studio-playwright.mjs
+      - name: Check public website when requested
+        if: inputs.check_live_site
+        run: |
+          set -euo pipefail
+          for route in / /pricing /benchmark /changelog /verify; do
+            code=$(curl --fail --location --silent --show-error --proto '=https' --tlsv1.2 --max-time 30 --output "$RUNNER_TEMP/site.html" --write-out '%{http_code}' "https://www.aadsec.xyz$route")
+            test "$code" = 200
+            case "$route" in
+              /) grep -F '457 findings' "$RUNNER_TEMP/site.html" ;;
+              /pricing) grep -F '97.4%' "$RUNNER_TEMP/site.html" ;;
+              /benchmark) grep -F 'executivecyberweek.com/startups/aadsec' "$RUNNER_TEMP/site.html" ;;
+              /changelog) grep -F "$RELEASE_TAG" "$RUNNER_TEMP/site.html" ;;
+              /verify) grep -F "$RELEASE_TAG" "$RUNNER_TEMP/site.html" ;;
+            esac
+          done
+      - name: Sanitize public evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          if [ -f "$RUNNER_TEMP/studio.log" ]; then
+            python3 - <<'PY'
+          import os, pathlib, re
+          source = pathlib.Path(os.environ['RUNNER_TEMP'])
+          text = (source / 'studio.log').read_text(errors='replace')
+          text = re.sub(r'(?i)(token|api[_-]?key|password|secret)([=: ]+)[^\s]+', r'\1\2[REDACTED]', text)
+          text = re.sub(r'/(?:home|Users|private/var|var/folders|tmp)/[^\s]+', '<isolated-path>', text)
+          (source / 'evidence' / 'studio.log').write_text(text)
+          PY
+          fi
+          test -f "$RUNNER_TEMP/evidence/macos-arm64-results.json"
+      - name: Download Linux result for consolidated report
+        if: always()
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.2.1
+        with:
+          name: e2e-linux-arm64-evidence
+          path: ${{ runner.temp }}/evidence
+          pattern: '*.json'
+      - name: Build consolidated report
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/e2e-build-report.py --require-platform linux-arm64 --require-platform macos-arm64 --release-tag "$RELEASE_TAG" --results "$RUNNER_TEMP/evidence/linux-arm64-results.json" --results "$RUNNER_TEMP/evidence/macos-arm64-results.json" --output "$RUNNER_TEMP/evidence/e2e-release-report.md" --step-summary "$GITHUB_STEP_SUMMARY"
+      - name: Upload macOS evidence and consolidated report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.1
+        with:
+          name: e2e-macos-arm64-report
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+          retention-days: 7
