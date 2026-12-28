@@ -370,15 +370,41 @@ jobs:
       - name: Check update without mutation
         run: |
           set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
           before=$(shasum -a 256 "$RUNNER_TEMP/agent-bin/aadsec-agent")
           set +e
-          aadsec-agent update --check --json > "$RUNNER_TEMP/update.json"
+          aadsec-agent update --check --json > "$RUNNER_TEMP/update.json" 2> "$RUNNER_TEMP/update.err"
           code=$?
           set -e
-          if [ "$code" -ne 0 ]; then cat "$RUNNER_TEMP/update.json"; exit "$code"; fi
           after=$(shasum -a 256 "$RUNNER_TEMP/agent-bin/aadsec-agent")
           test "$before" = "$after"
-          python3 -c 'import json,sys; data=json.load(open(sys.argv[1])); assert data.get("update_available") is False, data' "$RUNNER_TEMP/update.json"
+          if [ "$code" -eq 0 ]; then
+            python3 - <<'PY'
+          import json, os, pathlib
+          rt = pathlib.Path(os.environ['RUNNER_TEMP'])
+          data = json.loads((rt / 'update.json').read_text(encoding='utf-8'))
+          assert data.get('update_available') is False, data
+          (rt / 'evidence' / 'macos-update-check.json').write_text(
+              json.dumps({'status': 'CONFORME', 'update_available': False, 'binary_unchanged': True}, indent=2) + '\n',
+              encoding='utf-8',
+          )
+          PY
+          elif grep -Eq 'HTTP (403|429)' "$RUNNER_TEMP/update.err"; then
+            cat "$RUNNER_TEMP/update.err"
+            echo "::warning::aadsec-agent update --check hit GitHub API rate limit (HTTP 403/429); marked NON PROUVÉ without blocking macOS E2E"
+            python3 - <<'PY'
+          import json, os, pathlib
+          rt = pathlib.Path(os.environ['RUNNER_TEMP'])
+          (rt / 'evidence' / 'macos-update-check.json').write_text(
+              json.dumps({'status': 'NON PROUVÉ', 'reason': 'GitHub API HTTP 403/429 rate limit on shared macOS runner', 'binary_unchanged': True}, ensure_ascii=False, indent=2) + '\n',
+              encoding='utf-8',
+          )
+          PY
+          else
+            cat "$RUNNER_TEMP/update.err"
+            cat "$RUNNER_TEMP/update.json" || true
+            exit "$code"
+          fi
       - name: Download real Linux scan bundle
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.2.1
         with:
