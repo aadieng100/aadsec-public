@@ -7,7 +7,7 @@ on:
         description: Release publique à contrôler
         type: string
         required: true
-        default: v0.7.3
+        default: v0.7.4
       expected_aadsec_version:
         description: Version attendue du CLI
         type: string
@@ -17,7 +17,7 @@ on:
         description: Version attendue de Studio
         type: string
         required: true
-        default: 0.7.3
+        default: 0.7.4
       runner_image:
         description: Image runner publique versionnée
         type: string

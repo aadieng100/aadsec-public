@@ -4,7 +4,7 @@
 
 **Local-first security scanner and target-engine patch verifier for code, secrets, dependencies, IaC, and AI coding agents.**
 
-[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.7.3-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.7.4-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-AADSec-blue)](https://github.com/marketplace?query=AADSec)
 [![Benchmark](https://img.shields.io/badge/Benchmark-11_OSS_repos-green)](benchmarks/v0.7.2-raid-11-oss/)
 
@@ -29,6 +29,12 @@ AADSec solves this locally on your machine: zero source-code bytes leave your co
 - **Free developer workflow:** pre-commit hooks and the basic GitHub Action.
 
 See [current pricing](https://www.aadsec.xyz/pricing): **Agency Solo** adds white-label Executive PDFs without the Free watermark and Ed25519 Evidence Bundles; **Studio** adds BYOK or private VPC AI connectivity and the CI Policy Gate. Hosted remediation credits and plan limits are detailed on that page.
+
+### New in v0.7.4
+
+- **Studio delivery & workflow polish:** 1-click `Copy Agency Ed25519 Public Key` (`hex`/`PEM` + `key_id` for `www.aadsec.xyz/verify`, public key only), split-scroll `Findings`, `Report unfixed case` lock (`ValidFindingID`), `DiffStudio` isolation, `iframe` auto-print Executive PDFs, `Filter priority signals`, `Solo`/`Studio` badges, deduplicated `Reported cases` (`×N`), and emoji-free theme toggle controls.
+- **Remediation & CI/Go verification guards:** pure-Go Git Smart HTTP v2 GitHub Actions SHA pre-resolution with anti-hallucination and anti-removal guards on `uses:` steps, resilient `go/parser` Go toolchain compile guard, fixed local test-regression false verdicts, synchronous `90s` `docker create` timeout cleanup, bounded `409` conflict retry, and anti-403 `selfupdate` fallback.
+- **Scanner CLI precision & unchanged runner:** token-boundary catalog rule matching (`CKV2_AWS_6` vs `CKV2_AWS_60`), deterministic P3 noise autotriage and Checkov deduplication in `aadsec`, and unchanged `ghcr.io/aadieng100/aadsec-runner:0.7.0` container image (no new image pull required).
 
 ### New in v0.7.3
 

@@ -8,7 +8,7 @@ if (!/^(linux-arm64|macos-arm64|local-linux-amd64)$/.test(platform)) throw new E
 const baseURL = process.env.E2E_BASE_URL || 'http://127.0.0.1:18423';
 const origin = new URL(baseURL);
 if (origin.protocol !== 'http:' || !['127.0.0.1', 'localhost', '::1'].includes(origin.hostname)) throw new Error('E2E_BASE_URL must be loopback HTTP');
-const expectedVersion = process.env.EXPECTED_AGENT_VERSION || '0.7.3';
+const expectedVersion = process.env.EXPECTED_AGENT_VERSION || '0.7.4';
 if (!/^\d+\.\d+\.\d+(?:[.-][0-9A-Za-z.-]+)?$/.test(expectedVersion)) throw new Error('Invalid expected version');
 const evidence = process.env.E2E_EVIDENCE_DIR;
 if (!evidence || !path.isAbsolute(evidence)) throw new Error('E2E_EVIDENCE_DIR must be absolute');

@@ -12,7 +12,7 @@ inputs:
   version:
     description: AADSec release version to download
     required: false
-    default: "0.7.3"
+    default: "0.7.4"
   path:
     description: Directory to scan
     required: false
