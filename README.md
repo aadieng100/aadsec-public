@@ -10,6 +10,14 @@
 
 [Website](https://www.aadsec.xyz) · [Install](https://www.aadsec.xyz/install) · [Live Demo Report](https://www.aadsec.xyz/demo/report-demo.html) · [Trust Pack](https://www.aadsec.xyz/trust) · [MCP & Agents](plugins/README.md)
 
+<br>
+
+<a href="https://www.aadsec.xyz/demo">
+  <img src="assets/aadsec-demo-30s.gif" alt="AADSec 30-second product demo" width="840">
+</a>
+
+<sub>Watch the full 4-minute chaptered walkthrough &amp; interactive reports on <a href="https://www.aadsec.xyz/demo">aadsec.xyz/demo</a>.</sub>
+
 </div>
 
 ## Why I built AADSec
