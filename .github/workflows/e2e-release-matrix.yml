@@ -42,7 +42,7 @@ env:
   EXPECTED_AGENT_VERSION: ${{ inputs.expected_agent_version }}
   RUNNER_IMAGE: ${{ inputs.runner_image }}
   CHECK_LIVE_SITE: ${{ inputs.check_live_site }}
-  DEMO_COMMIT: 30f83f0a5c98d05e92512d7226713cd15e2d3d5e
+  DEMO_COMMIT: f26d8b7d119f5f28a9b134a9a51ae44e3a94c0b9
   DEMO_DIR: aadsec-demo-01
 
 jobs:
