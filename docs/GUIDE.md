@@ -1,27 +1,24 @@
-# Quickstart guide
+# Quickstart guide — AADSec Local-First Code Security Scanner
 
-Welcome to AADSec. This guide gets you from install to your
+Welcome to AADSec, a **local-first code security scanner**. This guide gets you from install to your
 first report in ~15 minutes, and shows how to send useful feedback.
 
-AADSec is a **local-first DevSecOps audit**: it orchestrates recognized
-open-source scanners, prioritizes the results, and produces a readable report.
+AADSec orchestrates **4 parallel native open-source engines** (`Opengrep 2.2.0`, `Trivy 0.77.0` `vuln+misconfig`, `Gitleaks 8.30.1`, `zizmor 1.33.1`), prioritizes the results, and produces a readable report.
 **Your code never leaves your machine.**
 
 ---
 
 ## What AADSec scans (and doesn't)
 
-| Domain | Tool | Included |
+| Domain | Engine | Included |
 |---|---|---|
-| Secrets | Gitleaks | ✅ |
-| Dependencies (SCA) | Trivy (filesystem) | ✅ |
-| SAST | Opengrep (329 clean-room local rules in the current source tree), gosec, Bandit | ✅ |
-| IaC (terraform, kubernetes, dockerfile, cloudformation, github_actions) | Checkov | ✅ |
-| CI/CD workflows | zizmor | ✅ |
-| Go vulnerabilities | govulncheck | ✅ |
-| Container image | Trivy (`--image`) | ✅ |
+| Secrets | Gitleaks 8.30.1 | ✅ |
+| Dependencies (SCA) & IaC (`terraform`, `kubernetes`, `dockerfile`, `helm`, `kustomize`, `bicep`, `cloudformation`, `ansible`) | Trivy 0.77.0 (`vuln+misconfig`) | ✅ |
+| SAST (multi-language + intrafile taint analysis) | Opengrep 2.2.0 (388 clean-room local rules) | ✅ |
+| CI/CD workflows (GitHub Actions) | zizmor 1.33.1 | ✅ |
+| Container image | Trivy 0.77.0 (`--image` / `--image-tar`) | ✅ |
 
-The current source tree adds 8 AI/MCP rules and 5 Supabase rules, for 329 Opengrep rules. The published v0.4.0 runner described below embeds 316; use a release that reports the current rule set before relying on the 13 additional checks.
+The **388 clean-room Opengrep rules** include intrafile taint analysis and dedicated coverage for **Next.js / IDOR**, **AI / MCP**, **Kotlin**, **Swift**, **Bash**, **SQL**, and **GitLab CI**, alongside Go, Python, JavaScript/TypeScript, Java, PHP, C#, Rust, Ruby, and YAML.
 
 - **Outputs:** `findings.json` (normalized, prioritized P0–P3) + `report.html`
   (executive + developer views, self-contained).
@@ -40,7 +37,7 @@ The current source tree adds 8 AI/MCP rules and 5 Supabase rules, for 329 Opengr
 - **No LLM processing** of your code without your explicit consent.
 - The runner container is **ephemeral** (`--rm`), mounts your project
   **read-only**, and **never mounts `docker.sock`**.
-- During scans, the `aadsec` CLI runs with `--pull=never` and never executes `docker pull` or `docker login` on its own (the installer `install.sh` / `install.ps1` can pull `ghcr.io/aadieng100/aadsec-runner:0.4.0` at install time unless `AADSEC_SKIP_IMAGE_PULL=1` is set).
+- During scans, the `aadsec` CLI runs with `--pull=never` and never executes `docker pull` or `docker login` on its own (the installer `install.sh` / `install.ps1` can pull `ghcr.io/aadieng100/aadsec-runner:0.8.0` at install time unless `AADSEC_SKIP_IMAGE_PULL=1` is set).
 
 ---
 
@@ -54,12 +51,12 @@ The current source tree adds 8 AI/MCP rules and 5 Supabase rules, for 329 Opengr
 
 ## Download & install
 
-The current build is `v0.4.0` on the [**Releases**](https://github.com/aadieng100/aadsec-public/releases) page.
+The current release is `v0.8.0` on the [**Releases**](https://github.com/aadieng100/aadsec-public/releases) page.
 The installer checks `SHA256SUMS` in fail-closed mode before writing anything to disk and installs both **`aadsec` and `aadsec-agent`** into `~/.local/bin` (or `%LOCALAPPDATA%\aadsec` on Windows):
 
 - **macOS / Linux (`install.sh`)**: automatically configures `PATH` and loads shell completions (`bash`, `zsh`, `fish`) via `~/.aadsec/completions/` (disable with `AADSEC_NO_MODIFY_PATH=1` / `AADSEC_NO_COMPLETION=1`).
 - **Windows (`install.ps1`, experimental)**: updates `User Path` and generates PowerShell completion scripts in `%LOCALAPPDATA%\aadsec\completions\` (`aadsec.ps1` and `aadsec-agent.ps1`).
-- **Runner image**: the installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.4.0`, multi-architecture (`linux/amd64` + `linux/arm64`), with eight open-source engines and 316 local Opengrep rules. If Docker is running during installation, the installer verifies or pulls it (disable with `AADSEC_SKIP_IMAGE_PULL=1` / `-SkipImagePull`). Offline vulnerability and exploitability snapshots are included; online scans can refresh local caches.
+- **Runner image**: the installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.8.0` (`~846 MB`, `-42 %`), multi-architecture (`linux/amd64` + `linux/arm64`), running **4 parallel native engines** (`Opengrep 2.2.0` with intrafile taint analysis and `388` local clean-room rules, `Trivy 0.77.0` `vuln+misconfig`, `Gitleaks 8.30.1`, `zizmor 1.33.1`) on Alpine 3.24 (`33` system packages, `0` Python runtime). If Docker is running during installation, the installer verifies or pulls it (disable with `AADSEC_SKIP_IMAGE_PULL=1` / `-SkipImagePull`). Offline vulnerability, `trivy-checks`, and exploitability snapshots are included; online scans can refresh local caches.
 
 **macOS / Linux**
 
@@ -95,7 +92,7 @@ aadsec-agent --version
 
 ```bash
 # If Docker was not running during install (or AADSEC_SKIP_IMAGE_PULL=1 was set), pull the runner image:
-docker pull ghcr.io/aadieng100/aadsec-runner:0.4.0
+docker pull ghcr.io/aadieng100/aadsec-runner:0.8.0
 
 # Verify everything is aligned:
 aadsec doctor        # should show "Runner status: ✅ present … (matches CLI)"
@@ -115,19 +112,19 @@ open security-output/report.html      # macOS — on Linux: xdg-open
 
 Output is English by default; add `--lang fr` for French (or toggle `EN | FR` in the AADSec Local topbar).
 
-> AADSec is proprietary software — all rights reserved (see [PROPRIETARY.md](../PROPRIETARY.md) and https://aadsec.xyz/terms).
+> AADSec is proprietary software — all rights reserved (see [PROPRIETARY.md](../PROPRIETARY.md) and https://www.aadsec.xyz/terms).
 
 ---
 
 ## Evaluation & licensing
 
-- **Free (`$0`) — Scanner CLI (`aadsec`), Local MCP (`aadsec-agent mcp`) & local Gitleaks fixes**: **`0` AI credit included**, unlimited local scans, exports, and free local Gitleaks secret fixes (`0` credit). `aadsec scan .` and `aadsec-agent mcp` require no account, license key, or payment card. In `AADSec Local` (`aadsec-agent app`), your **first full local scan requires no account**; a free email sign-in (6-digit code, no payment card) unlocks unlimited Desktop scans, exports (JSON/CSV/Markdown/HTML, SARIF 2.1.0, OpenVEX and executive PDF), and 1-click updates. If a technology is not yet covered or you need license support, write to `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`).
-- **AADSec Remediation Agent (`aadsec-agent`) — Prepaid Non-Expiring Credit Packs**: available at **[https://aadsec.xyz](https://aadsec.xyz)** with **no expiration**:
+- **Free (`$0`) — Scanner CLI (`aadsec`), Local MCP (`aadsec-agent mcp`) & local Gitleaks fixes**: **`0` AI credit included**, unlimited local 4-engine scans, exports, and free local Gitleaks secret fixes (`0` credit). `aadsec scan .` and `aadsec-agent mcp` require no account, license key, or payment card. In `AADSec Local` (`aadsec-agent app`), your **first full local scan requires no account**; a free email sign-in (6-digit code, no payment card) unlocks unlimited Desktop scans, exports (JSON/CSV/Markdown/HTML, SARIF 2.1.0, OpenVEX and executive PDF), and 1-click updates. If a technology is not yet covered or you need license support, write to `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`).
+- **AADSec Remediation Agent (`aadsec-agent`) — Prepaid Non-Expiring Credit Packs**: available at **[https://www.aadsec.xyz](https://www.aadsec.xyz)** with **no expiration**:
   - **Starter (`$15`)**: `5` credits (`30` attempts/month, individual key)
   - **Developer (`$29`)**: `12` credits (`60` attempts/month, individual key)
   - **Agency (`$49`)**: `30` credits (`120` attempts/month, **one shareable key** across multiple team workstations on a shared wallet)
   - **Key-preserving top-ups**: `+5` credits (`$9`), `+10` credits (`$16`), `+25` credits (`$35`) without changing your key.
-  - **Accounting & connectivity rule**: **Offline (`0 credit`)**: local scans, exports, and Gitleaks secrets (`0 credit — local`) run entirely offline. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back to AI models when needed (Internet required, zero code retention), before local verification inside `--network none` Docker (`0 credit` on failure, `discard`, or `TESTS_REGRESSED`). It supports all 8 open-source engines. The v0.4.0 agent uses this runner as its internal default, so the commands here need no explicit runner selection. Agent/Desktop patches can include the target and up to three reviewed related files; `--test-cmd auto` can run project tests, and a regression blocks `apply` at `0` credit. See [Known limitations](KNOWN_LIMITATIONS.md) for Trivy `DoubleScan` manifest scope versus lockfile `dependency-verify`. Activate and run verified remediation locally:
+  - **Accounting & connectivity rule**: **Offline (`0 credit`)**: local scans, exports, and Gitleaks secrets (`0 credit — local`) run entirely offline. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back to AI models when needed (Internet required, zero code retention), before local verification inside `--network none` Docker (`0 credit` on failure, `discard`, or `TESTS_REGRESSED`). It supports all 4 native open-source engines (`Opengrep 2.2.0`, `Trivy 0.77.0` `vuln+misconfig`, `Gitleaks 8.30.1`, `zizmor 1.33.1`). The v0.8.0 agent uses `ghcr.io/aadieng100/aadsec-runner:0.8.0` as its internal default, so the commands here need no explicit runner selection. Agent/Desktop patches can include the target and up to four reviewed related files; `--test-cmd auto` can run project tests, and a regression blocks `apply` at `0` credit. See [Known limitations](KNOWN_LIMITATIONS.md) for Trivy `DoubleScan` manifest scope versus lockfile `dependency-verify`. Activate and run verified remediation locally:
   ```bash
   aadsec-agent app  # graphical Desktop UI (uses deferred credit accounting)
   aadsec-agent activate               # or activate via CLI
@@ -143,7 +140,7 @@ Output is English by default; add `--lang fr` for French (or toggle `EN | FR` in
   aadsec-agent export-bundle --from security-output --out ./evidence-bundle.tar.gz
   aadsec-agent verify-bundle --json ./evidence-bundle.tar.gz
   ```
-- **Proprietary software**: all rights reserved — see [PROPRIETARY.md](../PROPRIETARY.md) and [https://aadsec.xyz/terms](https://aadsec.xyz/terms).
+- **Proprietary software**: all rights reserved — see [PROPRIETARY.md](../PROPRIETARY.md) and [https://www.aadsec.xyz/terms](https://www.aadsec.xyz/terms).
 
 ---
 
@@ -173,7 +170,7 @@ aadsec uninstall --yes    # skip the confirmation
 
 It deletes only AADSec-owned paths — the installed `aadsec` binary, the companion `aadsec-agent` binary, the config directory, the `aadsec` and `aadsec-agent` caches, and `~/.aadsec` (including `~/.aadsec/completions/`). The `# >>> aadsec initialize >>>` block in shell configuration files remains harmless and can be removed manually if desired.
 Per-project `security-output/` folders and the Docker runner image are left
-untouched — remove those yourself (`docker rmi ghcr.io/aadieng100/aadsec-runner:0.4.0`).
+untouched — remove those yourself (`docker rmi ghcr.io/aadieng100/aadsec-runner:0.8.0`).
 
 ---
 
@@ -194,9 +191,9 @@ The most useful things to tell us:
 
 ## Demo reports
 
-Inspect the public, anonymized reports in [English](https://aadieng100.github.io/aadsec-public/examples/report-demo.html) or [French](https://aadieng100.github.io/aadsec-public/examples/report-demo-fr.html). The [demo notes](../examples/README.md) explain their origin and anonymization.
+Inspect the public, anonymized historical demo reports in [English](https://aadieng100.github.io/aadsec-public/examples/report-demo.html) or [French](https://aadieng100.github.io/aadsec-public/examples/report-demo-fr.html). The [demo notes](../examples/README.md) explain their origin and anonymization.
 
-The reference demo contains 101 deduplicated findings (126 before deduplication): 64 Trivy, 33 Checkov, 2 Gitleaks, and 2 Opengrep findings. Its vulnerability and exploitability databases are dated 2026-12-04; counts vary with the local database version.
+That historical reference demo contains 101 deduplicated findings (126 before deduplication) generated with an earlier engine set and vulnerability databases dated `2026-12-04`; counts vary with the engine version and local database date.
 
 ## More documentation
 
@@ -206,6 +203,6 @@ The reference demo contains 101 deduplicated findings (126 before deduplication)
 - [Local `/aadsec` integrations](../plugins/README.md) and [MCP reference](../mcp/README.md)
 - [FAQ](FAQ.md), [sharing](SHARING.md), and [known limitations](KNOWN_LIMITATIONS.md)
 - [Security policy](../SECURITY.md), [proprietary terms](../PROPRIETARY.md), and [third-party notices](../THIRD_PARTY_NOTICES.md)
-- [Commercial terms](https://aadsec.xyz/terms) and [AADSec on LinkedIn](https://www.linkedin.com/company/aadsec/)
+- [Commercial terms](https://www.aadsec.xyz/terms) and [AADSec on LinkedIn](https://www.linkedin.com/company/aadsec/)
 
 For support or stack requests, email support@aadsec.xyz. For general inquiries, email contact@aadsec.xyz.

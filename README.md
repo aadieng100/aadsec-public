@@ -1,10 +1,10 @@
 <div align="center">
 
-# AADSec
+# AADSec — Local-First Code Security Scanner
 
-**Local-first security scanner and target-engine patch verifier for code, secrets, dependencies, IaC, and AI coding agents.**
+**Local-first code security scanner and target-engine patch verifier for code, secrets, dependencies, IaC, and AI coding agents.**
 
-[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.7.4-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.8.0-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-AADSec-blue)](https://github.com/marketplace?query=AADSec)
 [![Benchmark](https://img.shields.io/badge/Benchmark-11_OSS_repos-green)](benchmarks/v0.7.2-raid-11-oss/)
 
@@ -27,45 +27,29 @@ While auditing apps as a DevSecOps engineer, I kept hitting the same three walls
 2. **Juggling separate tools** (SAST, SCA, secrets, Terraform, Docker, GitHub Actions) produces hundreds of duplicate warnings.
 3. **AI coding agents grade their own homework** — sometimes silencing a rule (`# nosec`, empty `catch`) instead of fixing the underlying issue.
 
-AADSec solves this locally on your machine: zero source-code bytes leave your computer during scanning, findings are deduplicated and prioritized offline with CISA KEV + EPSS, and each proposed patch is re-scanned in isolation with its target engine before you apply it.
+AADSec is a local-first code security scanner that solves this on your machine: zero source-code bytes leave your computer during scanning, findings are deduplicated and prioritized offline with CISA KEV + EPSS, and each proposed patch is re-scanned in isolation with its target engine before you apply it.
 
 ## What you get locally (free)
 
-- **8 isolated engines in one pass (`--network none`, read-only rootfs):** Opengrep (`300+` clean-room rules updated biweekly), Trivy, Gitleaks, Checkov, gosec, Bandit, zizmor, and govulncheck.
+- **4 parallel native engines in one pass (`--network none`, read-only rootfs, `~846 MB` image, `-42 %`):**
+  - **Opengrep 2.2.0:** intrafile taint analysis + `388` clean-room local rules covering Next.js/IDOR, AI/MCP, Kotlin, Swift, Bash, SQL, GitLab CI, Go, Python, JavaScript/TypeScript, Java, PHP, C#, Rust, Ruby, and YAML.
+  - **Trivy 0.77.0 (`vuln+misconfig`):** dependency SCA, IaC misconfigurations (Terraform, Kubernetes, Dockerfile, Helm, Kustomize, Bicep, CloudFormation, Ansible via preloaded `trivy-checks`), and local container images.
+  - **Gitleaks 8.30.1:** secret detection with strict local redaction and opt-in `--history`.
+  - **zizmor 1.33.1:** offline GitHub Actions workflow security audit.
 - **Deterministic offline reports (no AI):** interactive Light/Dark HTML, JSON, SARIF, and Executive PDF with a Free watermark in English and French — zero client code sent to an LLM during scans or report generation.
 - **Local MCP server (`/aadsec`):** connect **Claude Code, Cursor, Codex, or Antigravity** for real local scans and isolated, target-engine double scans of single-file patches.
 - **Free developer workflow:** pre-commit hooks and the basic GitHub Action.
 
 See [current pricing](https://www.aadsec.xyz/pricing): **Agency Solo** adds white-label Executive PDFs without the Free watermark and Ed25519 Evidence Bundles; **Studio** adds BYOK or private VPC AI connectivity and the CI Policy Gate. Hosted remediation credits and plan limits are detailed on that page.
 
-### New in v0.7.4
+### New in v0.8.0 (`2026-12-31`)
 
-- **Studio delivery & workflow polish:** 1-click `Copy Agency Ed25519 Public Key` (`hex`/`PEM` + `key_id` for `www.aadsec.xyz/verify`, public key only), split-scroll `Findings`, `Report unfixed case` lock (`ValidFindingID`), `DiffStudio` isolation, `iframe` auto-print Executive PDFs, `Filter priority signals`, `Solo`/`Studio` badges, deduplicated `Reported cases` (`×N`), and emoji-free theme toggle controls.
-- **Remediation & CI/Go verification guards:** pure-Go Git Smart HTTP v2 GitHub Actions SHA pre-resolution with anti-hallucination and anti-removal guards on `uses:` steps, resilient `go/parser` Go toolchain compile guard, fixed local test-regression false verdicts, synchronous `90s` `docker create` timeout cleanup, bounded `409` conflict retry, and anti-403 `selfupdate` fallback.
-- **Scanner CLI precision & unchanged runner:** token-boundary catalog rule matching (`CKV2_AWS_6` vs `CKV2_AWS_60`), deterministic P3 noise autotriage and Checkov deduplication in `aadsec`, and unchanged `ghcr.io/aadieng100/aadsec-runner:0.7.0` container image (no new image pull required).
+- **4 parallel native engines & `~846 MB` runner (`-42 %`):** `ghcr.io/aadieng100/aadsec-runner:0.8.0` runs **Opengrep 2.2.0**, **Trivy 0.77.0** (`vuln+misconfig`), **Gitleaks 8.30.1**, and **zizmor 1.33.1** concurrently on Alpine 3.24 (`33` system packages, `0` Python runtime).
+- **Intrafile taint analysis & `388` clean-room rules:** expanded Opengrep ruleset with taint tracking and new packs for Next.js/IDOR, AI/MCP coding agents and configs, Kotlin, Swift, Bash, SQL, and GitLab CI alongside Go and Python rule ports.
+- **Trivy `vuln+misconfig` & JS/Next.js scan reliability:** preloaded `trivy-checks` (`2.3.0`) for offline IaC coverage, automatic exclusion of `node_modules` and build directories in `trivy fs` scans, Windows drive path sanitization, and AVD ID normalization on isolated rescans.
+- **Studio & CLI polish:** 4-engine label alignment, Helm chart rescan copy, safe TypeScript compile guard, deterministic P3 noise autotriage, and OpenVEX timestamp parsing.
 
-### New in v0.7.3
-
-- **BYOK fix timeout & prompt parity:** dedicated `300s` HTTP client for BYOK fix calls (preserving `/api/byok/test` at `10s` and SSRF/TLS/no-redirect guards), Attempt 1 BYOK prompt parity with bounded redacted finding context and project context, and immediate cancellation propagation on baseline scans.
-- **Studio UI, cancel workflow & WYSIWYS preview:** authenticated `X-AADSec-Token` Executive PDF export, global fix locks with `POST /api/fix/cancel` (`0` credit charged) and polling loss recovery, WYSIWYS read-only project context preview, deduplicated Attack Chains view, Overview layout fixes, and Antigravity/IDE MCP status hydration.
-- **Feedback engines & unchanged runner:** added `govulncheck` and `zizmor` feedback reporting support, persisted recent-project scan records on completion, and reused `ghcr.io/aadieng100/aadsec-runner:0.7.0` and the `v0.7.0` `aadsec` scanner CLI without requiring a new container image pull.
-
-### New in v0.7.2
-
-- **AI patch reliability & rescan parity:** exact-coordinate and bounded fuzzy edit anchoring, structured retry memory with finding messages and adjacent rules, local syntax pre-checks (`.tf`, `.ts`/`.tsx`/`.jsx`, `Dockerfile`), full 316-rule Opengrep ruleset parity on isolated re-scans, and transient gateway error escalation.
-- **Studio UI, MCP & export hardening:** live 5-step fix workflow, paginated history lists, inline `print=1` Executive HTML/PDF exports, hardened macOS MCP path resolution, and stricter double-apply and undo safeguards.
-- **Pinned v0.7.0 8-engine runner reused unchanged:** `v0.7.2` updates `aadsec-agent` while reusing `ghcr.io/aadieng100/aadsec-runner:0.7.0` and the `v0.7.0` `aadsec` scanner CLI without requiring a new container image pull.
-
-### New in v0.7.1
-
-- **Studio UI, MCP & self-update hardening:** improved macOS MCP configuration handling and conflict diagnostics, semver-aware update checks (`aadsec-agent update`), SSE stream lifecycle cleanup, KEV/EPSS display polish, and rebalanced 170s hosted AI escalation budgets.
-- **Pinned v0.7.0 8-engine runner reused unchanged:** `v0.7.1` updates `aadsec-agent` while reusing `ghcr.io/aadieng100/aadsec-runner:0.7.0` and the `v0.7.0` `aadsec` scanner CLI without requiring a new container image pull.
-
-### New in v0.7.0
-
-- **AADSec Studio:** the desktop UI is bundled with Go `embed.FS`, and Evidence Bundles include `VERIFY.html` for local checks or [aadsec.xyz/verify](https://www.aadsec.xyz/verify).
-- **CI Policy Gate and PR Inline:** add policy gating and inline pull-request review comments on GitHub without GitHub Advanced Security, or on GitLab without GitLab Ultimate.
-- **Updated 8-engine runner:** current engine and ruleset revisions, with OCI `zstd` compression reducing the image by about **30%** compared with the previous gzip image.
+See [CHANGELOG.md](CHANGELOG.md) for previous releases (`v0.7.0`–`v0.7.4`).
 
 ## Quick Start
 
@@ -95,4 +79,4 @@ Plan capabilities (white-label client reports, Evidence Bundles, BYOK/VPC, hoste
 
 ## License
 
-AADSec CLI, desktop app, and core orchestrator are proprietary software (free for local scanning) — see [`LICENSE`](LICENSE). The eight orchestrated third-party engines remain governed by their respective open-source licenses.
+AADSec CLI, desktop app, and core orchestrator are proprietary software (free for local scanning) — see [`LICENSE`](LICENSE). The four orchestrated third-party native engines (`Opengrep`, `Trivy`, `Gitleaks`, `zizmor`) remain governed by their respective open-source licenses; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

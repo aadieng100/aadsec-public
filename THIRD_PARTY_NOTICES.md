@@ -1,6 +1,6 @@
 # THIRD-PARTY SOFTWARE NOTICES AND LICENSES
 
-**AADSec is proprietary software.** The AADSec CLI, desktop application, and core orchestrator are licensed under the proprietary terms in [`LICENSE`](LICENSE). This notice does not grant an open-source license to AADSec itself. The separately distributed third-party components listed below retain their own copyrights and licenses.
+**AADSec v0.8.0 release notices**
 
 This document contains third-party software notices, licenses, and source code offers
 for open-source components incorporated into or redistributed alongside the AADSec CLI
@@ -17,10 +17,6 @@ The following Go modules are compiled directly into the `aadsec` and `aadsec-run
 | `github.com/spf13/cobra` | v1.8.1 | Apache-2.0 | https://github.com/spf13/cobra |
 | `github.com/spf13/pflag` | v1.0.5 | BSD-3-Clause | https://github.com/spf13/pflag |
 | `github.com/inconshreveable/mousetrap` | v1.1.0 | Apache-2.0 | https://github.com/inconshreveable/mousetrap |
-| `github.com/cpuguy83/go-md2man/v2` | v2.0.4 | MIT | https://github.com/cpuguy83/go-md2man |
-| `github.com/russross/blackfriday/v2` | v2.1.0 | BSD-2-Clause | https://github.com/russross/blackfriday |
-| `gopkg.in/yaml.v3` | v3.0.1 | MIT / Apache-2.0 | https://github.com/go-yaml/yaml |
-| `gopkg.in/check.v1` | v0.0.0-20161208181325-20d25e280405 | BSD-2-Clause | https://github.com/go-check/check |
 
 ---
 
@@ -33,22 +29,17 @@ The AADSec container runner image orchestrates the following standalone security
 | **Gitleaks** | 8.30.1 | MIT | https://github.com/gitleaks/gitleaks |
 | **Trivy** | 0.77.0 | Apache-2.0 | https://github.com/aquasecurity/trivy |
 | **Opengrep** | 2.2.0 | LGPL-2.1 | https://github.com/opengrep/opengrep |
-| **gosec** | 2.31.0 | Apache-2.0 | https://github.com/securego/gosec |
-| **Bandit** | 1.9.4 | Apache-2.0 | https://github.com/PyCQA/bandit |
-| **Checkov** | 3.4.17 | Apache-2.0 | https://github.com/bridgecrewio/checkov |
 | **zizmor** | 1.33.1 | MIT | https://github.com/zizmorcore/zizmor |
-| **govulncheck** | 1.11.0 | BSD-3-Clause | https://github.com/golang/vuln |
 
 Additional attribution notices:
 - zizmor: Copyright (c) 2024 William Woodruff <william @ yossarian.net>.
-- govulncheck: Copyright 2009 The Go Authors.
-- Go runtime (`go` `1.26.12`, BSD-3-Clause, https://go.dev/): extracted from pinned Alpine `go=1.26.12-r0` without `gcc`/`binutils`/`musl-dev` for `gosec` and `govulncheck` `go list` support. Copyright 2009 The Go Authors.
+- Trivy checks bundle 2.3.0: Apache-2.0, https://github.com/aquasecurity/trivy-checks; OCI digest `sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058` preloaded for offline IaC analysis.
 
 ---
 
-## 3. Alpine Linux System Packages (Alpine 3.24 Runtime — 49 Packages)
+## 3. Alpine Linux System Packages (Alpine 3.24 Runtime — 33 Packages)
 
-The runner image runs on an Alpine Linux 3.24 base (`VERSION_ID=3.24.2`). The following 49 packages are installed via `apk`:
+The runner image runs on an Alpine Linux 3.24 base (`VERSION_ID=3.24.2`). The following 33 packages are installed via `apk`:
 
 <!-- BEGIN GENERATED SYSTEM PACKAGES TABLE -->
 
@@ -66,41 +57,25 @@ The runner image runs on an Alpine Linux 3.24 base (`VERSION_ID=3.24.2`). The fo
 | `ca-certificates` | 20261020-r0 | MPL-2.0 AND MIT | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/ca-certificates |
 | `ca-certificates-bundle` | 20260909-r0 | MPL-2.0 AND MIT | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/ca-certificates |
 | `gcompat` | 1.1.0-r4 | NCSA | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/gcompat |
-| `gdbm` | 1.26-r0 | GPL-3.0-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/gdbm |
 | `git` | 2.54.1-r0 | GPL-2.0-only | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/git |
 | `git-init-template` | 2.54.1-r0 | GPL-2.0-only | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/git |
 | `libapk` | 3.0.8-r0 | GPL-2.0-only | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/apk-tools |
-| `libbz2` | 1.0.8-r6 | bzip2-1.0.6 | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/bzip2 |
 | `libcrypto3` | 3.5.8-r0 | Apache-2.0 | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/openssl |
 | `libcurl` | 8.23.0-r0 | curl | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/curl |
 | `libexpat` | 2.11.0-r0 | MIT | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/expat |
-| `libffi` | 3.8.3-r0 | MIT | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/libffi |
 | `libgcc` | 15.2.0-r5 | GPL-2.0-or-later AND LGPL-2.1-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/gcc |
 | `libidn2` | 2.3.8-r0 | GPL-2.0-or-later OR LGPL-3.0-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/libidn2 |
-| `libncursesw` | 6.6_p20260516-r0 | X11 | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/ncurses |
-| `libpanelw` | 6.6_p20260516-r0 | X11 | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/ncurses |
 | `libpsl` | 0.21.5-r3 | MIT | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/libpsl |
 | `libssl3` | 3.5.8-r0 | Apache-2.0 | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/openssl |
-| `libstdc++` | 15.2.0-r5 | GPL-2.0-or-later AND LGPL-2.1-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/gcc |
 | `libucontext` | 1.5.1-r0 | ISC | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/libucontext |
 | `libunistring` | 1.4.2-r0 | GPL-2.0-or-later OR LGPL-3.0-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/libunistring |
-| `mpdecimal` | 4.0.1-r0 | BSD-2-Clause | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/mpdecimal |
 | `musl` | 1.2.6-r2 | MIT | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/musl |
 | `musl-obstack` | 1.2.3-r2 | GPL-2.0-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/musl-obstack |
 | `musl-utils` | 1.2.6-r2 | MIT AND BSD-2-Clause AND GPL-2.0-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/musl |
-| `ncurses-terminfo-base` | 6.6_p20260516-r0 | X11 | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/ncurses |
 | `nghttp2-libs` | 1.70.0-r0 | MIT | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/nghttp2 |
 | `pcre2` | 10.49-r0 | BSD-3-Clause | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/pcre2 |
-| `pyc` | 3.14.11-r0 | PSF-2.0 | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/python3 |
-| `python3` | 3.14.11-r0 | PSF-2.0 | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/python3 |
-| `python3-ndbm` | 3.14.11-r0 | PSF-2.0 | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/python3-extra |
-| `python3-pyc` | 3.14.11-r0 | PSF-2.0 | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/python3 |
-| `python3-pycache-pyc0` | 3.14.11-r0 | PSF-2.0 | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/python3 |
-| `readline` | 8.3.3-r1 | GPL-3.0-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/readline |
 | `scanelf` | 1.3.9-r1 | GPL-2.0-only | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/pax-utils |
-| `sqlite-libs` | 3.54.1-r1 | blessing | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/sqlite |
 | `ssl_client` | 1.37.0-r31 | GPL-2.0-only | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/busybox |
-| `xz-libs` | 5.8.5-r0 | GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/xz |
 | `zlib` | 1.3.2-r0 | Zlib | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/zlib |
 | `zstd-libs` | 1.6.0-r1 | BSD-3-Clause OR GPL-2.0-or-later | https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable/main/zstd |
 
@@ -108,117 +83,14 @@ The runner image runs on an Alpine Linux 3.24 base (`VERSION_ID=3.24.2`). The fo
 
 ---
 
-## 4. Python Runtime Packages (103 Distributions)
+## 4. Python Runtime Packages (0 Distributions)
 
-The Python 3.14 environment in the runner container contains Checkov, Bandit, and their dependencies:
+The native runner has no Python interpreter or Python distribution. Opengrep remains a standalone upstream self-extracting binary.
 
 <!-- BEGIN GENERATED PYTHON PACKAGES TABLE -->
 
 | Package | Version | License | Official Upstream / PyPI |
 | :--- | :--- | :--- | :--- |
-| `aiodns` | 3.6.1 | MIT | https://pypi.org/project/aiodns/ |
-| `aiohappyeyeballs` | 2.7.1 | PSF-2.0 | https://pypi.org/project/aiohappyeyeballs/ |
-| `aiohttp` | 3.14.5 | Apache-2.0 AND MIT | https://pypi.org/project/aiohttp/ |
-| `aiomultiprocess` | 0.9.1 | MIT | https://pypi.org/project/aiomultiprocess/ |
-| `aiosignal` | 1.4.0 | Apache 2.0 | https://pypi.org/project/aiosignal/ |
-| `annotated-types` | 0.8.0 | MIT | https://pypi.org/project/annotated-types/ |
-| `argcomplete` | 3.9.3 | Apache Software License | https://pypi.org/project/argcomplete/ |
-| `asteval` | 1.0.6 | MIT | https://pypi.org/project/asteval/ |
-| `attrs` | 26.1.0 | MIT | https://pypi.org/project/attrs/ |
-| `bandit` | 1.9.4 | Apache-2.0 | https://pypi.org/project/bandit/ |
-| `bc-detect-secrets` | 1.5.55 | Apache License 2.0 | https://pypi.org/project/bc-detect-secrets/ |
-| `bc-jsonpath-ng` | 1.6.1 | Apache License 2.0 | https://pypi.org/project/bc-jsonpath-ng/ |
-| `bc-python-hcl2` | 0.4.5 | MIT | https://pypi.org/project/bc-python-hcl2/ |
-| `beartype` | 0.23.1 | MIT | https://pypi.org/project/beartype/ |
-| `beautifulsoup4` | 4.15.0 | MIT License | https://pypi.org/project/beautifulsoup4/ |
-| `boolean.py` | 5.0 | BSD-2-Clause | https://pypi.org/project/boolean.py/ |
-| `boto3` | 1.35.49 | Apache License 2.0 | https://pypi.org/project/boto3/ |
-| `botocore` | 1.35.99 | Apache License 2.0 | https://pypi.org/project/botocore/ |
-| `cached-property` | 2.0.1 | BSD | https://pypi.org/project/cached-property/ |
-| `cachetools` | 5.5.2 | MIT | https://pypi.org/project/cachetools/ |
-| `certifi` | 2026.11.20 | MPL-2.0 | https://pypi.org/project/certifi/ |
-| `cffi` | 2.1.1 | MIT-0 | https://pypi.org/project/cffi/ |
-| `charset-normalizer` | 3.5.3 | MIT | https://pypi.org/project/charset-normalizer/ |
-| `checkov` | 3.4.17 | Apache License 2.0 | https://pypi.org/project/checkov/ |
-| `click` | 8.5.1 | BSD-3-Clause | https://pypi.org/project/click/ |
-| `click-option-group` | 0.5.10 | BSD-3-Clause | https://pypi.org/project/click-option-group/ |
-| `cloudsplaining` | 0.7.0 | BSD-3-Clause | https://pypi.org/project/cloudsplaining/ |
-| `colorama` | 0.4.6 | BSD-3-Clause | https://pypi.org/project/colorama/ |
-| `ConfigArgParse` | 1.10.2 | MIT | https://pypi.org/project/ConfigArgParse/ |
-| `contextlib2` | 21.6.0 | PSF License | https://pypi.org/project/contextlib2/ |
-| `cyclonedx-python-lib` | 11.14.0 | Apache-2.0 | https://pypi.org/project/cyclonedx-python-lib/ |
-| `decorator` | 5.3.2 | BSD-2-Clause | https://pypi.org/project/decorator/ |
-| `defusedxml` | 0.7.1 | PSFL | https://pypi.org/project/defusedxml/ |
-| `docker` | 7.2.0 | Apache-2.0 | https://pypi.org/project/docker/ |
-| `dockerfile-parse` | 2.0.1 | BSD | https://pypi.org/project/dockerfile-parse/ |
-| `dpath` | 2.1.3 | MIT | https://pypi.org/project/dpath/ |
-| `ecdsa` | 0.19.2 | MIT | https://pypi.org/project/ecdsa/ |
-| `frozenlist` | 1.8.0 | Apache-2.0 | https://pypi.org/project/frozenlist/ |
-| `gitdb` | 4.0.12 | BSD License | https://pypi.org/project/gitdb/ |
-| `GitPython` | 3.2.1 | BSD-3-Clause | https://pypi.org/project/GitPython/ |
-| `idna` | 3.22 | BSD-3-Clause | https://pypi.org/project/idna/ |
-| `importlib_metadata` | 7.2.1 | Apache-2.0 | https://pypi.org/project/importlib_metadata/ |
-| `Jinja2` | 3.1.6 | BSD-3-Clause | https://pypi.org/project/Jinja2/ |
-| `jmespath` | 1.1.0 | MIT | https://pypi.org/project/jmespath/ |
-| `jsonschema` | 4.26.0 | MIT | https://pypi.org/project/jsonschema/ |
-| `jsonschema-specifications` | 2025.9.1 | MIT | https://pypi.org/project/jsonschema-specifications/ |
-| `junit-xml` | 1.9 | MIT | https://pypi.org/project/junit-xml/ |
-| `lark` | 1.3.1 | MIT | https://pypi.org/project/lark/ |
-| `license-expression` | 30.4.4 | Apache-2.0 | https://pypi.org/project/license-expression/ |
-| `Markdown` | 3.11.5 | BSD-3-Clause | https://pypi.org/project/Markdown/ |
-| `markdown-it-py` | 4.4.0 | MIT | https://pypi.org/project/markdown-it-py/ |
-| `MarkupSafe` | 3.0.4 | BSD-3-Clause | https://pypi.org/project/MarkupSafe/ |
-| `mdurl` | 0.1.2 | MIT | https://pypi.org/project/mdurl/ |
-| `multidict` | 7.3.0 | Apache-2.0 | https://pypi.org/project/multidict/ |
-| `networkx` | 2.6.3 | BSD-3-Clause | https://pypi.org/project/networkx/ |
-| `numpy` | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | https://pypi.org/project/numpy/ |
-| `orjson` | 3.13.0 | MPL-2.0 AND (Apache-2.0 OR MIT) | https://pypi.org/project/orjson/ |
-| `packageurl-python` | 0.13.4 | MIT | https://pypi.org/project/packageurl-python/ |
-| `packaging` | 23.2 | Apache-2.0 / BSD-3-Clause | https://pypi.org/project/packaging/ |
-| `platformdirs` | 4.16.0 | MIT | https://pypi.org/project/platformdirs/ |
-| `ply` | 3.11 | BSD | https://pypi.org/project/ply/ |
-| `policy_sentry` | 0.13.2 | MIT | https://pypi.org/project/policy_sentry/ |
-| `prettytable` | 3.19.0 | BSD-3-Clause | https://pypi.org/project/prettytable/ |
-| `propcache` | 0.5.4 | Apache-2.0 | https://pypi.org/project/propcache/ |
-| `py-serializable` | 2.2.0 | Apache-2.0 | https://pypi.org/project/py-serializable/ |
-| `pycares` | 4.11.0 | MIT | https://pypi.org/project/pycares/ |
-| `pycep-parser` | 0.5.1 | Apache-2.0 | https://pypi.org/project/pycep-parser/ |
-| `pycparser` | 3.12 | BSD-3-Clause | https://pypi.org/project/pycparser/ |
-| `pydantic` | 2.14.4 | MIT | https://pypi.org/project/pydantic/ |
-| `pydantic_core` | 2.50.5 | MIT | https://pypi.org/project/pydantic_core/ |
-| `Pygments` | 2.21.1 | BSD-2-Clause | https://pypi.org/project/Pygments/ |
-| `pyparsing` | 3.3.4 | MIT | https://pypi.org/project/pyparsing/ |
-| `python-dateutil` | 2.9.0.post0 | Apache-2.0 OR BSD-3-Clause | https://pypi.org/project/python-dateutil/ |
-| `PyYAML` | 6.0.5 | MIT | https://pypi.org/project/PyYAML/ |
-| `rdflib` | 7.6.0 | BSD-3-Clause | https://pypi.org/project/rdflib/ |
-| `referencing` | 0.37.0 | MIT | https://pypi.org/project/referencing/ |
-| `regex` | 2026.12.23 | Apache-2.0 AND CNRI-Python | https://pypi.org/project/regex/ |
-| `requests` | 2.34.2 | Apache-2.0 | https://pypi.org/project/requests/ |
-| `rich` | 15.0.0 | MIT | https://pypi.org/project/rich/ |
-| `rpds-py` | 2026.12.2 | MIT | https://pypi.org/project/rpds-py/ |
-| `rustworkx` | 0.18.1 | Apache-2.0 | https://pypi.org/project/rustworkx/ |
-| `s3transfer` | 0.10.4 | Apache License 2.0 | https://pypi.org/project/s3transfer/ |
-| `schema` | 0.7.5 | MIT | https://pypi.org/project/schema/ |
-| `semantic-version` | 2.10.0 | BSD | https://pypi.org/project/semantic-version/ |
-| `setuptools` | 71.1.0 | MIT | https://pypi.org/project/setuptools/ |
-| `six` | 1.17.0 | MIT | https://pypi.org/project/six/ |
-| `smmap` | 5.0.3 | BSD-3-Clause | https://pypi.org/project/smmap/ |
-| `sortedcontainers` | 2.4.0 | Apache 2.0 | https://pypi.org/project/sortedcontainers/ |
-| `soupsieve` | 4.1.6 | MIT | https://pypi.org/project/soupsieve/ |
-| `spdx-tools` | 0.8.5 | Apache-2.0 | https://pypi.org/project/spdx-tools/ |
-| `stevedore` | 5.10.0 | Apache-2.0 | https://pypi.org/project/stevedore/ |
-| `tabulate` | 0.9.0 | MIT | https://pypi.org/project/tabulate/ |
-| `termcolor` | 2.3.0 | MIT | https://pypi.org/project/termcolor/ |
-| `tqdm` | 4.70.2 | MPL-2.0 AND MIT | https://pypi.org/project/tqdm/ |
-| `typing-inspection` | 0.4.5 | MIT | https://pypi.org/project/typing-inspection/ |
-| `typing_extensions` | 4.16.0 | PSF-2.0 | https://pypi.org/project/typing_extensions/ |
-| `unidiff` | 1.0.1 | MIT | https://pypi.org/project/unidiff/ |
-| `uritools` | 7.0.3 | MIT | https://pypi.org/project/uritools/ |
-| `urllib3` | 2.8.1 | MIT | https://pypi.org/project/urllib3/ |
-| `wcwidth` | 0.9.6 | MIT | https://pypi.org/project/wcwidth/ |
-| `xmltodict` | 1.1.1 | MIT | https://pypi.org/project/xmltodict/ |
-| `yarl` | 1.25.1 | Apache-2.0 | https://pypi.org/project/yarl/ |
-| `zipp` | 4.1.2 | MIT | https://pypi.org/project/zipp/ |
 
 <!-- END GENERATED PYTHON PACKAGES TABLE -->
 
@@ -673,7 +545,7 @@ Mozilla Public License Version 2.0
     means any form of the work other than Source Code Form.
 
 1.7. "Larger Work"
-    means a work that combines Covered Software with other material, in
+    means a work that combines Covered Software with other material, in 
     a separate file or files, that is not Covered Software.
 
 1.8. "License"

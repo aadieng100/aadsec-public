@@ -1,11 +1,11 @@
-# Usage guide
+# Usage guide — AADSec Local-First Code Security Scanner
 
-A short, practical guide to running AADSec. For installation and setup,
+A short, practical guide to running AADSec, a **local-first code security scanner**. For installation and setup,
 see the [Quickstart guide](GUIDE.md).
 
 ## Current release & installation
 
-The current release is **v0.4.0**. Install `aadsec` and `aadsec-agent` from the latest release assets:
+The current release is **v0.8.0**. Install `aadsec` and `aadsec-agent` from the latest release assets:
 
 ```bash
 curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh | sh
@@ -15,7 +15,7 @@ curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/
 irm https://github.com/aadieng100/aadsec-public/releases/latest/download/install.ps1 | iex
 ```
 
-The installer uses `ghcr.io/aadieng100/aadsec-runner:0.4.0` by default: a multi-architecture (`linux/amd64` + `linux/arm64`) image with **316 clean-room Opengrep rules**, `zizmor`, and `govulncheck`. Offline vulnerability and exploitability snapshots are included; online scans can refresh local caches.
+The installer uses `ghcr.io/aadieng100/aadsec-runner:0.8.0` (`~846 MB`, `-42 %`) by default: a multi-architecture (`linux/amd64` + `linux/arm64`) Alpine 3.24 image (`33` system packages, `0` Python runtime) running **4 parallel native engines**: **Opengrep 2.2.0** (intrafile taint analysis + **388 clean-room local rules** covering Next.js/IDOR, AI/MCP, Kotlin, Swift, Bash, SQL, and GitLab CI), **Trivy 0.77.0** (`vuln+misconfig` with preloaded `trivy-checks` `2.3.0`), **Gitleaks 8.30.1**, and **zizmor 1.33.1**. Offline vulnerability and exploitability snapshots are included; online scans can refresh local caches.
 
 ---
 
@@ -114,7 +114,7 @@ Work findings top-down (P0 → P3), then re-scan to confirm your fixes.
 
 The companion agent (`aadsec-agent`) reads `security-output/findings.json` and `security-output/audit-metadata.json` read-only and writes all remediation artifacts under `./aadsec-ai-output/`.
 
-The **Free (`$0`)** tier includes **`0` AI credit**, unlimited local scans, exports, and local Gitleaks secret fixes (`0` credit). Prepaid non-expiring remediation packs are **Starter `$15` / `5` credits**, **Developer `$29` / `12` credits**, and **Agency `$49` / `30` credits**; only an accepted and applied verified fix consumes `1` credit.
+The **Free (`$0`)** tier includes **`0` AI credit**, unlimited local 4-engine scans, exports, and local Gitleaks secret fixes (`0` credit). Prepaid non-expiring remediation packs are **Starter `$15` / `5` credits**, **Developer `$29` / `12` credits**, and **Agency `$49` / `30` credits**; only an accepted and applied verified fix consumes `1` credit.
 
 ### Activation
 
@@ -136,19 +136,19 @@ aadsec-agent doctor
 
 ### Verified remediation loop & atomic apply / discard / undo
 
-`aadsec-agent` supports all 8 open-source scanner engines (`checkov` including `github_actions`, `opengrep` with `316` clean-room rules, `gosec`, `bandit`, `trivy`, `gitleaks`, `zizmor`, and `govulncheck`). The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.4.0`; the v0.4.0 agent uses this runner as its internal default, so agent/MCP commands need no explicit runner selection. **Offline (`0 credit`)**: local scans and Gitleaks secrets (`0 credit — local`) run entirely offline without network calls. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back transparently to AI models when needed (Internet connection required, zero code retention), before verifying the patch locally inside offline Docker (`--network none`). Run `aadsec scan .` (or use `aadsec-agent app`) for free beforehand to inspect coverage on your stack; if a technology is missing or you need license support, write to `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`).
+`aadsec-agent` supports all **4 parallel native engines** (`Opengrep 2.2.0` with intrafile taint analysis and `388` clean-room rules, `Trivy 0.77.0` `vuln+misconfig`, `Gitleaks 8.30.1`, and `zizmor 1.33.1`). The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.8.0`; the v0.8.0 agent uses this runner as its internal default, so agent/MCP commands need no explicit runner selection. **Offline (`0 credit`)**: local scans and Gitleaks secrets (`0 credit — local`) run entirely offline without network calls. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back transparently to AI models when needed (Internet connection required, zero code retention), before verifying the patch locally inside offline Docker (`--network none`). Run `aadsec scan .` (or use `aadsec-agent app`) for free beforehand to inspect coverage on your stack; if a technology is missing or you need license support, write to `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`).
 
 Specify `--finding-rule <RULE_ID>` or `--finding-id <ID>` (required). On the default gateway, `--consent` supports `step` (default) or `scoped` (`metadata` is reserved for `--provider custom`). Pass `--defer-result-report` to defer credit reporting until you explicitly run `apply` (`1 credit`) or `discard` (`0 credit`):
 
 ```bash
 aadsec-agent --findings security-output/findings.json \
-  --finding-rule CKV_AWS_20 \
+  --finding-rule AVD-AWS-0086 \
   --consent step \
   --test-cmd auto \
   --defer-result-report
 ```
 
-Automatic `--test-cmd` detection asks for one-click consent before running the detected project test command. If tests regress, the result is `TESTS_REGRESSED`: `apply` is blocked and the attempt consumes **`0` credit**. In the agent CLI/Desktop workflow, coordinated patches can cover the target and up to three related files selected during review; the separate MCP `aadsec_verify_patch` tool remains single-file.
+Automatic `--test-cmd` detection asks for one-click consent before running the detected project test command. If tests regress, the result is `TESTS_REGRESSED`: `apply` is blocked and the attempt consumes **`0` credit**. In the agent CLI/Desktop workflow, coordinated patches can cover the target and up to four related files selected during review; the separate MCP `aadsec_verify_patch` tool remains single-file.
 
 Apply a verified patch atomically to your workspace (`1 credit`, with an out-of-tree backup), discard a proposed patch (`0 credit`), or revert an applied patch with `undo`. Apply, rollback and undo are atomic across the whole patch set:
 
@@ -239,4 +239,4 @@ aadsec uninstall          # lists what will be deleted, then asks to confirm
 aadsec uninstall --yes    # skip the confirmation
 ```
 
-The `# >>> aadsec initialize >>>` block in shell configuration files remains harmless and can be removed manually if desired. Per-project scan outputs (`security-output/`) and the Docker runner image are left untouched.
+The `# >>> aadsec initialize >>>` block in shell configuration files remains harmless and can be removed manually if desired. Per-project scan outputs (`security-output/`) and the Docker runner image (`ghcr.io/aadieng100/aadsec-runner:0.8.0`) are left untouched.

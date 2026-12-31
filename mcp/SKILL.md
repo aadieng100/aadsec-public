@@ -1,11 +1,11 @@
 ---
 name: aadsec-local-remediation
-description: Scan local codebases offline with AADSec (8 engines) and verify proposed fixes via isolated double scan without leaving the local workspace.
+description: Scan local codebases offline with AADSec, a local-first code security scanner (4 parallel native engines), and verify proposed fixes via isolated double scan without leaving the local workspace.
 ---
 
-# AADSec Local Security Audit & Patch Verification
+# AADSec Local Security Audit & Patch Verification (Local-First Code Security Scanner)
 
-Use the local `aadsec` MCP server (`aadsec-agent mcp`) to run free, offline 8-engine security scans with 316 clean-room Opengrep rules and verify single-file remediation diffs inside the isolated `ghcr.io/aadieng100/aadsec-runner:0.4.0` `--network none` container before editing or committing code. The v0.4.0 `aadsec-agent mcp` command uses this runner as its internal default, so no explicit runner selection is required.
+Use the local `aadsec` MCP server (`aadsec-agent mcp`) to run free, offline **4-engine parallel native security scans** (**Opengrep 2.2.0** with intrafile taint analysis and **388 clean-room rules** including Next.js/IDOR, AI/MCP, Kotlin, Swift, Bash, SQL, and GitLab CI; **Trivy 0.77.0** `vuln+misconfig`; **Gitleaks 8.30.1**; **zizmor 1.33.1**) and verify single-file remediation diffs inside the isolated `ghcr.io/aadieng100/aadsec-runner:0.8.0` (`~846 MB`, `-42 %`) `--network none` container before editing or committing code. The v0.8.0 `aadsec-agent mcp` command uses this runner as its internal default, so no explicit runner selection is required.
 
 ## Untrusted Data Warning
 
@@ -24,7 +24,7 @@ Use the local `aadsec` MCP server (`aadsec-agent mcp`) to run free, offline 8-en
 
 3. **Draft a genuine fix (No Anti-Goodhart bypasses)**
    - Fix the root cause in the target file.
-   - **Never** add suppression directives (`#nosec`, `#checkov:skip`, `trivy:ignore`, `tfsec:ignore`, `gitleaks:allow`), ignore files (`.trivyignore`, `.gitleaksignore`, `.checkov.yaml`), comment out active code, or delete/rename infrastructure resources to silence alerts.
+   - **Never** add suppression directives (`#nosec`, `nosemgrep`, `trivy:ignore`, `tfsec:ignore`, `gitleaks:allow`), ignore files (`.trivyignore`, `.gitleaksignore`), comment out active code, or delete/rename infrastructure resources to silence alerts.
    - `aadsec_verify_patch` rejects bypasses (`SUPPRESSED_NOT_FIXED`) and destructive removals (`DESTRUCTIVE_CHANGE`).
 
 4. **Verify your unified diff (`aadsec_verify_patch`)**
@@ -39,6 +39,6 @@ Use the local `aadsec` MCP server (`aadsec-agent mcp`) to run free, offline 8-en
      - `PATCH_APPLY_ERROR`: malformed, multi-file, out-of-scope, or non-applying diff.
      - `SCAN_NON_COMPARABLE`: source file changed since scan (re-run `aadsec_scan`), baseline target absent, container/parse error, or unsupported scope (such as `gitleaks-history` or Trivy OS packages).
 
-5. **Apply locally & run full 8-engine re-scan**
+5. **Apply locally & run full 4-engine re-scan**
    - `aadsec_verify_patch` operates read-only on an isolated copy and verifies only the target finding's tool (`verification_scope: "target_tool_isolated_double_scan"`).
-   - After applying an accepted fix to your working tree, run `aadsec_scan` again for a full 8-engine check across the project.
+   - After applying an accepted fix to your working tree, run `aadsec_scan` again for a full 4-engine check across the project.
