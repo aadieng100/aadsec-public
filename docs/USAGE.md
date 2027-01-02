@@ -5,7 +5,7 @@ see the [Quickstart guide](GUIDE.md).
 
 ## Current release & installation
 
-The current release is **v0.8.0**. Install `aadsec` and `aadsec-agent` from the latest release assets:
+The current release is **v0.8.1**. Install `aadsec` and `aadsec-agent` from the latest release assets:
 
 ```bash
 curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh | sh
@@ -15,7 +15,7 @@ curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/
 irm https://github.com/aadieng100/aadsec-public/releases/latest/download/install.ps1 | iex
 ```
 
-The installer uses `ghcr.io/aadieng100/aadsec-runner:0.8.0` (`~846 MB`, `-42 %`) by default: a multi-architecture (`linux/amd64` + `linux/arm64`) Alpine 3.24 image (`33` system packages, `0` Python runtime) running **4 parallel native engines**: **Opengrep 2.2.0** (intrafile taint analysis + **388 clean-room local rules** covering Next.js/IDOR, AI/MCP, Kotlin, Swift, Bash, SQL, and GitLab CI), **Trivy 0.77.0** (`vuln+misconfig` with preloaded `trivy-checks` `2.3.0`), **Gitleaks 8.30.1**, and **zizmor 1.33.1**. Offline vulnerability and exploitability snapshots are included; online scans can refresh local caches.
+The installer uses `ghcr.io/aadieng100/aadsec-runner:0.8.1` (`~846 MB`, `-42 %`) by default: a multi-architecture (`linux/amd64` + `linux/arm64`) Alpine 3.24 image (`33` system packages, `0` Python runtime) running **4 parallel native engines**: **Opengrep 2.2.0** (intrafile taint analysis + **398 clean-room local rules** covering Next.js/IDOR, AI/MCP, Kotlin, Swift, Bash, SQL, and GitLab CI), **Trivy 0.77.0** (`vuln+misconfig` with preloaded `trivy-checks` `2.3.0`), **Gitleaks 8.30.1**, and **zizmor 1.33.1**. Offline vulnerability and exploitability snapshots are included; online scans can refresh local caches.
 
 ---
 
@@ -136,7 +136,7 @@ aadsec-agent doctor
 
 ### Verified remediation loop & atomic apply / discard / undo
 
-`aadsec-agent` supports all **4 parallel native engines** (`Opengrep 2.2.0` with intrafile taint analysis and `388` clean-room rules, `Trivy 0.77.0` `vuln+misconfig`, `Gitleaks 8.30.1`, and `zizmor 1.33.1`). The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.8.0`; the v0.8.0 agent uses this runner as its internal default, so agent/MCP commands need no explicit runner selection. **Offline (`0 credit`)**: local scans and Gitleaks secrets (`0 credit — local`) run entirely offline without network calls. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back transparently to AI models when needed (Internet connection required, zero code retention), before verifying the patch locally inside offline Docker (`--network none`). Run `aadsec scan .` (or use `aadsec-agent app`) for free beforehand to inspect coverage on your stack; if a technology is missing or you need license support, write to `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`).
+`aadsec-agent` supports all **4 parallel native engines** (`Opengrep 2.2.0` with intrafile taint analysis and `398` clean-room rules, `Trivy 0.77.0` `vuln+misconfig`, `Gitleaks 8.30.1`, and `zizmor 1.33.1`). The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.8.1`; the v0.8.1 agent uses this runner as its internal default, so agent/MCP commands need no explicit runner selection. **Offline (`0 credit`)**: local scans and Gitleaks secrets (`0 credit — local`) run entirely offline without network calls. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back transparently to AI models when needed (Internet connection required, zero code retention), before verifying the patch locally inside offline Docker (`--network none`). Run `aadsec scan .` (or use `aadsec-agent app`) for free beforehand to inspect coverage on your stack; if a technology is missing or you need license support, write to `support@aadsec.xyz` (general inquiries: `contact@aadsec.xyz`).
 
 Specify `--finding-rule <RULE_ID>` or `--finding-id <ID>` (required). On the default gateway, `--consent` supports `step` (default) or `scoped` (`metadata` is reserved for `--provider custom`). Pass `--defer-result-report` to defer credit reporting until you explicitly run `apply` (`1 credit`) or `discard` (`0 credit`):
 
@@ -239,4 +239,4 @@ aadsec uninstall          # lists what will be deleted, then asks to confirm
 aadsec uninstall --yes    # skip the confirmation
 ```
 
-The `# >>> aadsec initialize >>>` block in shell configuration files remains harmless and can be removed manually if desired. Per-project scan outputs (`security-output/`) and the Docker runner image (`ghcr.io/aadieng100/aadsec-runner:0.8.0`) are left untouched.
+The `# >>> aadsec initialize >>>` block in shell configuration files remains harmless and can be removed manually if desired. Per-project scan outputs (`security-output/`) and the Docker runner image (`ghcr.io/aadieng100/aadsec-runner:0.8.1`) are left untouched.

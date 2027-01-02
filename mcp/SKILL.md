@@ -5,7 +5,7 @@ description: Scan local codebases offline with AADSec, a local-first code securi
 
 # AADSec Local Security Audit & Patch Verification (Local-First Code Security Scanner)
 
-Use the local `aadsec` MCP server (`aadsec-agent mcp`) to run free, offline **4-engine parallel native security scans** (**Opengrep 2.2.0** with intrafile taint analysis and **388 clean-room rules** including Next.js/IDOR, AI/MCP, Kotlin, Swift, Bash, SQL, and GitLab CI; **Trivy 0.77.0** `vuln+misconfig`; **Gitleaks 8.30.1**; **zizmor 1.33.1**) and verify single-file remediation diffs inside the isolated `ghcr.io/aadieng100/aadsec-runner:0.8.0` (`~846 MB`, `-42 %`) `--network none` container before editing or committing code. The v0.8.0 `aadsec-agent mcp` command uses this runner as its internal default, so no explicit runner selection is required.
+Use the local `aadsec` MCP server (`aadsec-agent mcp`) to run free, offline **4-engine parallel native security scans** (**Opengrep 2.2.0** with intrafile taint analysis and **398 clean-room rules** including Next.js/IDOR, AI/MCP, Kotlin, Swift, Bash, SQL, and GitLab CI; **Trivy 0.77.0** `vuln+misconfig`; **Gitleaks 8.30.1**; **zizmor 1.33.1**) and verify single-file remediation diffs inside the isolated `ghcr.io/aadieng100/aadsec-runner:0.8.1` (`~846 MB`, `-42 %`) `--network none` container before editing or committing code. The v0.8.1 `aadsec-agent mcp` command uses this runner as its internal default, so no explicit runner selection is required.
 
 ## Untrusted Data Warning
 

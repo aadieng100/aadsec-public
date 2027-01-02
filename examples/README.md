@@ -8,15 +8,15 @@ Public, anonymized AADSec audit reports. Open them in any browser — self-conta
 ## What it is
 
 It was produced by scanning an **intentionally vulnerable** demo project with the
-six filesystem scanners AADSec orchestrates (Gitleaks, Trivy, Opengrep, gosec, Bandit, Checkov).
+four parallel native open-source engines AADSec orchestrates (Opengrep, Trivy, Gitleaks, zizmor).
 It illustrates the report format:
 
 - an **executive view** — risk decision, counts by priority (P0–P3), top risks;
 - a **developer view** — file, evidence, business impact, and a concrete fix.
 
-## Current v0.3.0 snapshots
+## Current v0.8.1 snapshots
 
-Both reports were regenerated offline on **2026-12-06** with `ghcr.io/aadieng100/aadsec-runner:0.3.0` and the demo repository pinned at `fa975d76b0b54fcb2c78c171f26d626d8f6084fe`. The Trivy, KEV and EPSS snapshots are dated **2026-12-04**. Each report contains **101 deduplicated findings** (`126` before deduplication): **64 Trivy**, **33 Checkov**, **2 Gitleaks**, and **2 Opengrep**. These counts can change with later scanner databases.
+Both reports were regenerated offline on **2027-01-02** with `aadsec-runner:0.8.1-dev` (4 native engines). The Trivy snapshot is dated **2026-12-25** and CISA KEV / FIRST EPSS snapshots are dated **2026-12-23**. Each report contains **10 deduplicated findings** (`10` raw): **4 Opengrep**, **3 zizmor**, **2 Trivy**, and **1 Gitleaks** (`1` P0, `5` P1, `3` P2, `1` P3). These counts can change with later scanner databases.
 
 ## Anonymization
 

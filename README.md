@@ -4,7 +4,7 @@
 
 **Local-first code security scanner and target-engine patch verifier for code, secrets, dependencies, IaC, and AI coding agents.**
 
-[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.8.0-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Latest_Release-v0.8.1-blue)](https://github.com/aadieng100/aadsec-public/releases/latest)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-AADSec-blue)](https://github.com/marketplace?query=AADSec)
 [![Benchmark](https://img.shields.io/badge/Benchmark-11_OSS_repos-green)](benchmarks/v0.7.2-raid-11-oss/)
 
@@ -32,7 +32,7 @@ AADSec is a local-first code security scanner that solves this on your machine: 
 ## What you get locally (free)
 
 - **4 parallel native engines in one pass (`--network none`, read-only rootfs, `~846 MB` image, `-42 %`):**
-  - **Opengrep 2.2.0:** intrafile taint analysis + `388` clean-room local rules covering Next.js/IDOR, AI/MCP, Kotlin, Swift, Bash, SQL, GitLab CI, Go, Python, JavaScript/TypeScript, Java, PHP, C#, Rust, Ruby, and YAML.
+  - **Opengrep 2.2.0:** intrafile taint analysis + `398` clean-room local rules covering Next.js/IDOR, AI/MCP, Anti-Agent Exposure, Kotlin, Swift, Bash, SQL, GitLab CI, Go, Python, JavaScript/TypeScript, Java, PHP, C#, Rust, Ruby, and YAML.
   - **Trivy 0.77.0 (`vuln+misconfig`):** dependency SCA, IaC misconfigurations (Terraform, Kubernetes, Dockerfile, Helm, Kustomize, Bicep, CloudFormation, Ansible via preloaded `trivy-checks`), and local container images.
   - **Gitleaks 8.30.1:** secret detection with strict local redaction and opt-in `--history`.
   - **zizmor 1.33.1:** offline GitHub Actions workflow security audit.
@@ -42,14 +42,14 @@ AADSec is a local-first code security scanner that solves this on your machine: 
 
 See [current pricing](https://www.aadsec.xyz/pricing): **Agency Solo** adds white-label Executive PDFs without the Free watermark and Ed25519 Evidence Bundles; **Studio** adds BYOK or private VPC AI connectivity and the CI Policy Gate. Hosted remediation credits and plan limits are detailed on that page.
 
-### New in v0.8.0 (`2026-12-31`)
+### New in v0.8.1 (`2027-01-02`)
 
-- **4 parallel native engines & `~846 MB` runner (`-42 %`):** `ghcr.io/aadieng100/aadsec-runner:0.8.0` runs **Opengrep 2.2.0**, **Trivy 0.77.0** (`vuln+misconfig`), **Gitleaks 8.30.1**, and **zizmor 1.33.1** concurrently on Alpine 3.24 (`33` system packages, `0` Python runtime).
-- **Intrafile taint analysis & `388` clean-room rules:** expanded Opengrep ruleset with taint tracking and new packs for Next.js/IDOR, AI/MCP coding agents and configs, Kotlin, Swift, Bash, SQL, and GitLab CI alongside Go and Python rule ports.
-- **Trivy `vuln+misconfig` & JS/Next.js scan reliability:** preloaded `trivy-checks` (`2.3.0`) for offline IaC coverage, automatic exclusion of `node_modules` and build directories in `trivy fs` scans, Windows drive path sanitization, and AVD ID normalization on isolated rescans.
-- **Studio & CLI polish:** 4-engine label alignment, Helm chart rescan copy, safe TypeScript compile guard, deterministic P3 noise autotriage, and OpenVEX timestamp parsing.
+- **4 parallel native engines & `~846 MB` runner (`-42 %`):** `ghcr.io/aadieng100/aadsec-runner:0.8.1` runs **Opengrep 2.2.0**, **Trivy 0.77.0** (`vuln+misconfig`), **Gitleaks 8.30.1**, and **zizmor 1.33.1** concurrently on Alpine 3.24 (`33` system packages, `0` Python runtime).
+- **Cross-file taint helpers & `398` clean-room rules:** extends taint analysis into cross-file helpers and adds 10 clean-room Anti-Agent Exposure rules alongside Next.js/IDOR, AI/MCP coding agents and configs, Kotlin, Swift, Bash, SQL, and GitLab CI packs.
+- **Trivy `vuln+misconfig` & Helm template support:** preloaded `trivy-checks` (`2.3.0`) for offline IaC coverage including Helm templates, automatic exclusion of `node_modules` and build directories in `trivy fs` scans, Windows drive path sanitization, and AVD ID normalization on isolated rescans.
+- **macOS UX hotfix & report alignment:** refined Desktop scan progress and report labels, aligned CLI/Studio/HTML coverage on the 4 native engines, safe TypeScript compile guard, deterministic P3 noise autotriage, and OpenVEX timestamp parsing.
 
-See [CHANGELOG.md](CHANGELOG.md) for previous releases (`v0.7.0`–`v0.7.4`).
+See [CHANGELOG.md](CHANGELOG.md) for previous releases (`v0.7.0`–`v0.8.0`).
 
 ## Quick Start
 

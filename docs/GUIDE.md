@@ -14,11 +14,11 @@ AADSec orchestrates **4 parallel native open-source engines** (`Opengrep 2.2.0`,
 |---|---|---|
 | Secrets | Gitleaks 8.30.1 | ✅ |
 | Dependencies (SCA) & IaC (`terraform`, `kubernetes`, `dockerfile`, `helm`, `kustomize`, `bicep`, `cloudformation`, `ansible`) | Trivy 0.77.0 (`vuln+misconfig`) | ✅ |
-| SAST (multi-language + intrafile taint analysis) | Opengrep 2.2.0 (388 clean-room local rules) | ✅ |
+| SAST (multi-language + intrafile taint analysis) | Opengrep 2.2.0 (398 clean-room local rules) | ✅ |
 | CI/CD workflows (GitHub Actions) | zizmor 1.33.1 | ✅ |
 | Container image | Trivy 0.77.0 (`--image` / `--image-tar`) | ✅ |
 
-The **388 clean-room Opengrep rules** include intrafile taint analysis and dedicated coverage for **Next.js / IDOR**, **AI / MCP**, **Kotlin**, **Swift**, **Bash**, **SQL**, and **GitLab CI**, alongside Go, Python, JavaScript/TypeScript, Java, PHP, C#, Rust, Ruby, and YAML.
+The **398 clean-room Opengrep rules** include intrafile taint analysis and dedicated coverage for **Next.js / IDOR**, **AI / MCP**, **Kotlin**, **Swift**, **Bash**, **SQL**, and **GitLab CI**, alongside Go, Python, JavaScript/TypeScript, Java, PHP, C#, Rust, Ruby, and YAML.
 
 - **Outputs:** `findings.json` (normalized, prioritized P0–P3) + `report.html`
   (executive + developer views, self-contained).
@@ -37,7 +37,7 @@ The **388 clean-room Opengrep rules** include intrafile taint analysis and dedic
 - **No LLM processing** of your code without your explicit consent.
 - The runner container is **ephemeral** (`--rm`), mounts your project
   **read-only**, and **never mounts `docker.sock`**.
-- During scans, the `aadsec` CLI runs with `--pull=never` and never executes `docker pull` or `docker login` on its own (the installer `install.sh` / `install.ps1` can pull `ghcr.io/aadieng100/aadsec-runner:0.8.0` at install time unless `AADSEC_SKIP_IMAGE_PULL=1` is set).
+- During scans, the `aadsec` CLI runs with `--pull=never` and never executes `docker pull` or `docker login` on its own (the installer `install.sh` / `install.ps1` can pull `ghcr.io/aadieng100/aadsec-runner:0.8.1` at install time unless `AADSEC_SKIP_IMAGE_PULL=1` is set).
 
 ---
 
@@ -51,12 +51,12 @@ The **388 clean-room Opengrep rules** include intrafile taint analysis and dedic
 
 ## Download & install
 
-The current release is `v0.8.0` on the [**Releases**](https://github.com/aadieng100/aadsec-public/releases) page.
+The current release is `v0.8.1` on the [**Releases**](https://github.com/aadieng100/aadsec-public/releases) page.
 The installer checks `SHA256SUMS` in fail-closed mode before writing anything to disk and installs both **`aadsec` and `aadsec-agent`** into `~/.local/bin` (or `%LOCALAPPDATA%\aadsec` on Windows):
 
 - **macOS / Linux (`install.sh`)**: automatically configures `PATH` and loads shell completions (`bash`, `zsh`, `fish`) via `~/.aadsec/completions/` (disable with `AADSEC_NO_MODIFY_PATH=1` / `AADSEC_NO_COMPLETION=1`).
 - **Windows (`install.ps1`, experimental)**: updates `User Path` and generates PowerShell completion scripts in `%LOCALAPPDATA%\aadsec\completions\` (`aadsec.ps1` and `aadsec-agent.ps1`).
-- **Runner image**: the installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.8.0` (`~846 MB`, `-42 %`), multi-architecture (`linux/amd64` + `linux/arm64`), running **4 parallel native engines** (`Opengrep 2.2.0` with intrafile taint analysis and `388` local clean-room rules, `Trivy 0.77.0` `vuln+misconfig`, `Gitleaks 8.30.1`, `zizmor 1.33.1`) on Alpine 3.24 (`33` system packages, `0` Python runtime). If Docker is running during installation, the installer verifies or pulls it (disable with `AADSEC_SKIP_IMAGE_PULL=1` / `-SkipImagePull`). Offline vulnerability, `trivy-checks`, and exploitability snapshots are included; online scans can refresh local caches.
+- **Runner image**: the installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.8.1` (`~846 MB`, `-42 %`), multi-architecture (`linux/amd64` + `linux/arm64`), running **4 parallel native engines** (`Opengrep 2.2.0` with intrafile taint analysis and `398` local clean-room rules, `Trivy 0.77.0` `vuln+misconfig`, `Gitleaks 8.30.1`, `zizmor 1.33.1`) on Alpine 3.24 (`33` system packages, `0` Python runtime). If Docker is running during installation, the installer verifies or pulls it (disable with `AADSEC_SKIP_IMAGE_PULL=1` / `-SkipImagePull`). Offline vulnerability, `trivy-checks`, and exploitability snapshots are included; online scans can refresh local caches.
 
 **macOS / Linux**
 
@@ -92,7 +92,7 @@ aadsec-agent --version
 
 ```bash
 # If Docker was not running during install (or AADSEC_SKIP_IMAGE_PULL=1 was set), pull the runner image:
-docker pull ghcr.io/aadieng100/aadsec-runner:0.8.0
+docker pull ghcr.io/aadieng100/aadsec-runner:0.8.1
 
 # Verify everything is aligned:
 aadsec doctor        # should show "Runner status: ✅ present … (matches CLI)"
@@ -124,7 +124,7 @@ Output is English by default; add `--lang fr` for French (or toggle `EN | FR` in
   - **Developer (`$29`)**: `12` credits (`60` attempts/month, individual key)
   - **Agency (`$49`)**: `30` credits (`120` attempts/month, **one shareable key** across multiple team workstations on a shared wallet)
   - **Key-preserving top-ups**: `+5` credits (`$9`), `+10` credits (`$16`), `+25` credits (`$35`) without changing your key.
-  - **Accounting & connectivity rule**: **Offline (`0 credit`)**: local scans, exports, and Gitleaks secrets (`0 credit — local`) run entirely offline. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back to AI models when needed (Internet required, zero code retention), before local verification inside `--network none` Docker (`0 credit` on failure, `discard`, or `TESTS_REGRESSED`). It supports all 4 native open-source engines (`Opengrep 2.2.0`, `Trivy 0.77.0` `vuln+misconfig`, `Gitleaks 8.30.1`, `zizmor 1.33.1`). The v0.8.0 agent uses `ghcr.io/aadieng100/aadsec-runner:0.8.0` as its internal default, so the commands here need no explicit runner selection. Agent/Desktop patches can include the target and up to four reviewed related files; `--test-cmd auto` can run project tests, and a regression blocks `apply` at `0` credit. See [Known limitations](KNOWN_LIMITATIONS.md) for Trivy `DoubleScan` manifest scope versus lockfile `dependency-verify`. Activate and run verified remediation locally:
+  - **Accounting & connectivity rule**: **Offline (`0 credit`)**: local scans, exports, and Gitleaks secrets (`0 credit — local`) run entirely offline. **Online via the AADSec gateway (`1 credit` on verified `Apply`)**: `Fix with AADSec` consults AADSec's online verified recipes on the AADSec gateway first and falls back to AI models when needed (Internet required, zero code retention), before local verification inside `--network none` Docker (`0 credit` on failure, `discard`, or `TESTS_REGRESSED`). It supports all 4 native open-source engines (`Opengrep 2.2.0`, `Trivy 0.77.0` `vuln+misconfig`, `Gitleaks 8.30.1`, `zizmor 1.33.1`). The v0.8.1 agent uses `ghcr.io/aadieng100/aadsec-runner:0.8.1` as its internal default, so the commands here need no explicit runner selection. Agent/Desktop patches can include the target and up to four reviewed related files; `--test-cmd auto` can run project tests, and a regression blocks `apply` at `0` credit. See [Known limitations](KNOWN_LIMITATIONS.md) for Trivy `DoubleScan` manifest scope versus lockfile `dependency-verify`. Activate and run verified remediation locally:
   ```bash
   aadsec-agent app  # graphical Desktop UI (uses deferred credit accounting)
   aadsec-agent activate               # or activate via CLI
@@ -170,7 +170,7 @@ aadsec uninstall --yes    # skip the confirmation
 
 It deletes only AADSec-owned paths — the installed `aadsec` binary, the companion `aadsec-agent` binary, the config directory, the `aadsec` and `aadsec-agent` caches, and `~/.aadsec` (including `~/.aadsec/completions/`). The `# >>> aadsec initialize >>>` block in shell configuration files remains harmless and can be removed manually if desired.
 Per-project `security-output/` folders and the Docker runner image are left
-untouched — remove those yourself (`docker rmi ghcr.io/aadieng100/aadsec-runner:0.8.0`).
+untouched — remove those yourself (`docker rmi ghcr.io/aadieng100/aadsec-runner:0.8.1`).
 
 ---
 

@@ -4,9 +4,9 @@
 
 > **In plain English (30 seconds)**: Your coding assistant (**Claude Code**, **Cursor**, or **Codex**) writes code and proposes fixes. AADSec, a **local-first code security scanner**, runs local scans and checks a proposed single-file patch with anti-Goodhart rules and an isolated double scan using only the finding's target engine — with zero cloud upload, no account, and no credit card.
 
-Run free, unlimited, offline **4-engine parallel native security scans** (**Opengrep 2.2.0** with intrafile taint analysis and **388 clean-room rules** including Next.js/IDOR, AI/MCP, Kotlin, Swift, Bash, SQL, and GitLab CI; **Trivy 0.77.0** `vuln+misconfig`; **Gitleaks 8.30.1**; **zizmor 1.33.1**) and isolated patch verification directly from **Claude Code**, **Cursor**, or **Codex** over stdio MCP (JSON-RPC 2.0) — with no account, no license key, and no network calls. **Free (`$0`)** includes local 4-engine scans, HTML/JSON/SARIF exports, the Executive PDF with a Free watermark, and this local MCP server; it includes no hosted AI credits. [Agency Solo and Studio](https://www.aadsec.xyz/pricing) add the delivery and team capabilities listed on the pricing page.
+Run free, unlimited, offline **4-engine parallel native security scans** (**Opengrep 2.2.0** with intrafile taint analysis and **398 clean-room rules** including Next.js/IDOR, AI/MCP, Kotlin, Swift, Bash, SQL, and GitLab CI; **Trivy 0.77.0** `vuln+misconfig`; **Gitleaks 8.30.1**; **zizmor 1.33.1**) and isolated patch verification directly from **Claude Code**, **Cursor**, or **Codex** over stdio MCP (JSON-RPC 2.0) — with no account, no license key, and no network calls. **Free (`$0`)** includes local 4-engine scans, HTML/JSON/SARIF exports, the Executive PDF with a Free watermark, and this local MCP server; it includes no hosted AI credits. [Agency Solo and Studio](https://www.aadsec.xyz/pricing) add the delivery and team capabilities listed on the pricing page.
 
-The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.8.0` (`~846 MB`, `-42 %`), which supports `linux/amd64` and `linux/arm64` on Alpine 3.24 (`33` system packages, `0` Python runtime), four parallel native engines, intrafile taint analysis, the 388-rule Opengrep set, and preloaded `trivy-checks` (`2.3.0`). The v0.8.0 agent uses this runner as its internal default; the command and all three client configurations below therefore need no explicit runner selection. Offline vulnerability and exploitability snapshots are included; online scans can refresh local caches.
+The installer and this documentation use `ghcr.io/aadieng100/aadsec-runner:0.8.1` (`~846 MB`, `-42 %`), which supports `linux/amd64` and `linux/arm64` on Alpine 3.24 (`33` system packages, `0` Python runtime), four parallel native engines, intrafile taint analysis, the 398-rule Opengrep set, and preloaded `trivy-checks` (`2.3.0`). The v0.8.1 agent uses this runner as its internal default; the command and all three client configurations below therefore need no explicit runner selection. Offline vulnerability and exploitability snapshots are included; online scans can refresh local caches.
 
 Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).
 
@@ -14,7 +14,7 @@ Learn more about AADSec at [https://www.aadsec.xyz](https://www.aadsec.xyz).
 
 ## 30-Second Setup
 
-1. **Install `aadsec` and `aadsec-agent`** (the installer fetches both binaries and checks `SHA256SUMS`; requires Docker running locally with `ghcr.io/aadieng100/aadsec-runner:0.8.0`):
+1. **Install `aadsec` and `aadsec-agent`** (the installer fetches both binaries and checks `SHA256SUMS`; requires Docker running locally with `ghcr.io/aadieng100/aadsec-runner:0.8.1`):
    ```bash
    curl -fsSL https://github.com/aadieng100/aadsec-public/releases/latest/download/install.sh | sh
    aadsec-agent --version
