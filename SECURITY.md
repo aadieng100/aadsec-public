@@ -1,5 +1,5 @@
 # Security policy / Politique de sécurité
-Version du 24/10/2026. Contact sécurité : contact@aadsec.xyz · Support client & licences : support@aadsec.xyz.
+Version v0.8.1 du 02/01/2027. Contact sécurité : contact@aadsec.xyz · Support client & licences : support@aadsec.xyz.
 
 ## English
 
@@ -15,7 +15,7 @@ If you find a security vulnerability in AADSec, please report it privately. Do n
 - The local-first isolation mechanisms (no accidental code leakage, no credential exfiltration, no container escape).
 
 ### Out of scope
-- Vulnerabilities inside Gitleaks, Trivy, Opengrep, gosec, Bandit, Checkov, zizmor, or govulncheck: report them to their maintainers, unless AADSec's invocation parameters cause the issue.
+- Vulnerabilities inside Opengrep, Trivy, Gitleaks, or zizmor (the four native engines, with 398 clean-room rules for Opengrep): report them to their maintainers, unless AADSec's invocation parameters cause the issue.
 - Issues in underlying Linux or Python packages that do not affect AADSec's container isolation.
 - Attacks that require local root or a manipulated Docker daemon socket.
 
@@ -38,7 +38,7 @@ Si vous trouvez une vulnérabilité de sécurité dans AADSec, signalez-la en pr
 - Les mécanismes d'isolation local-first (pas de fuite accidentelle de code, pas d'exfiltration d'identifiants, pas d'évasion de conteneur).
 
 ### Hors périmètre
-- Les vulnérabilités de Gitleaks, Trivy, Opengrep, gosec, Bandit, Checkov, zizmor ou govulncheck : signalez-les à leurs mainteneurs, sauf si les paramètres d'appel d'AADSec en sont la cause.
+- Les vulnérabilités d'Opengrep, Trivy, Gitleaks ou zizmor (les quatre moteurs natifs, avec 398 règles clean-room pour Opengrep) : signalez-les à leurs mainteneurs, sauf si les paramètres d'appel d'AADSec en sont la cause.
 - Les problèmes de paquets Linux ou Python sous-jacents qui n'affectent pas l'isolation du conteneur d'AADSec.
 - Les attaques qui supposent un accès root local ou un socket Docker manipulé.
 

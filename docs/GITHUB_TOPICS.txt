@@ -15,6 +15,6 @@ openvex
 trivy
 opengrep
 gitleaks
-checkov
+zizmor
 supabase
 security-scanner
