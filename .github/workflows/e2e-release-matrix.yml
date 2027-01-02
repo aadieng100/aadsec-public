@@ -206,7 +206,7 @@ jobs:
           docker run --rm --entrypoint gitleaks -v "$RUNNER_TEMP/policy:/scan:ro" "$RUNNER_IMAGE" detect --source /scan --no-git --exit-code 1
 
       - name: Install Playwright browser
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
       - run: |
@@ -411,7 +411,7 @@ jobs:
           name: demo-scan-bundle
           path: aadsec-demo-01
       - name: Install pinned browser runtime
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
       - run: |
