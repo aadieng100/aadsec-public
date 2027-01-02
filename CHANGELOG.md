@@ -4,6 +4,19 @@ All notable releases of AADSec (`aadsec`, `aadsec-agent`, and `ghcr.io/aadieng10
 
 ---
 
+## [0.8.1] - 2027-01-02
+
+### macOS Workflow & Taint Analysis
+- **macOS runner-only workflow:** added a runner-only mode, automatic runner-image pulling, and a Home shortcut for the macOS desktop workflow.
+- **Cross-file taint helpers:** added six helpers for tracking tainted data across file boundaries.
+
+### Rule Coverage & Noise Reduction
+- **Anti-Agent Exposure:** added 10 Anti-Agent Exposure rules, bringing the local catalog to 14 packs and 398 rules.
+- **Zero-Noise Lots 1–4:** expanded deterministic noise reduction with Go SSRF guard-clause sanitizers and static zizmor `cache-poisoning` fix guidance.
+- **Four native engines:** harmonized Opengrep, Trivy, Gitleaks, and zizmor behavior across scanning and reporting workflows.
+
+---
+
 ## [0.8.0] — 2026-12-31
 
 ### 4 Parallel Native Engines & Lean Runner (`~846 MB`, `-42 %`)
